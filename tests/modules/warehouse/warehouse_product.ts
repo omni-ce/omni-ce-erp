@@ -75,4 +75,13 @@ const insertNewWarehouseProduct = async (
 
   // check is from supplier
   await buttonClick(page, ".field-checkbox-is_from_supplier");
+
+  // select supplier_id
+  await selectSearchOption(page, "supplier_id", "global");
+
+  await inputFill(page, ".field-text-reference", "IPX2026001");
+  await inputFill(page, ".field-number-qty", "2");
+  await inputFill(page, ".field-textarea-note", "Test Inserted Product");
+
+  await buttonClick(page, ".product-item-in-save", 1000);
 };

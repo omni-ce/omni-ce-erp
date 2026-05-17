@@ -393,7 +393,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
               {language({ id: "Batal", en: "Cancel" })}
             </Button>
             <Button
-              className="bg-neon-green text-dark-950 hover:bg-neon-green/90 disabled:opacity-50"
+              className="product-item-in-save bg-neon-green text-dark-950 hover:bg-neon-green/90 disabled:opacity-50"
               disabled={
                 !isDynamicFormValid(inFormFields, inForm, undefined, inErrors)
               }
