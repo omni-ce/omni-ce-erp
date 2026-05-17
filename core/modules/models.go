@@ -61,5 +61,6 @@ func Models() []interface{} {
 		&supplier.SupplierProduct{},
 		&warehouse.WarehouseLocation{},
 		&warehouse.WarehouseProduct{},
+		&warehouse.WarehouseHistory{},
 	}
 }

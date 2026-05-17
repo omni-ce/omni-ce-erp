@@ -44,16 +44,8 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
   const [selectedHistory, setSelectedHistory] =
     useState<WarehouseHistory | null>(null);
   const [inErrors, setInErrors] = useState<Record<string, string | null>>({});
-  const dummyHistory = useMemo(() => dummyProductHistory, []);
+  const [historyList, setHistoryList] = useState<WarehouseHistory[]>(dummyProductHistory);
 
-  const mockSuppliers = useMemo(
-    () => [
-      { value: "1", label: "Supplier A" },
-      { value: "2", label: "Supplier B" },
-      { value: "3", label: "Supplier C" },
-    ],
-    [],
-  );
 
   const inFormFields = useMemo(
     (): DynamicFormField[] => [
@@ -93,7 +85,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
         col: 12,
       },
     ],
-    [language, mockSuppliers],
+    [language],
   );
 
   return (
@@ -243,7 +235,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
             </div>
 
             <div className="max-h-200 overflow-y-auto custom-scrollbar pr-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {dummyHistory
+              {historyList
                 .filter((h) => h.type === historyFilter)
                 .map((h) => (
                   <div
@@ -314,6 +306,26 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
                     </div>
 
                     <div className="space-y-3 mt-4 pt-4 border-t border-dark-600/20">
+                      {h.is_from_supplier && (
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <IconComponent
+                              iconName="Hi/HiOutlineTruck"
+                              size={12}
+                              className="text-dark-500"
+                            />
+                            <span className="text-[11px] text-dark-400">
+                              {language({
+                                id: "Supplier:",
+                                en: "Supplier:",
+                              })}
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-bold text-foreground">
+                            {h.supplier_name ?? h.supplier?.name ?? `Supplier ID: ${h.supplier_id}`}
+                          </span>
+                        </div>
+                      )}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <IconComponent
@@ -398,7 +410,26 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
                 !isDynamicFormValid(inFormFields, inForm, undefined, inErrors)
               }
               onClick={() => {
-                // Handle submit logic
+                const newHistoryItem: WarehouseHistory = {
+                  id: historyList.length + 1,
+                  type: "IN",
+                  qty: Number(inForm.qty),
+                  date: new Date().toISOString(),
+                  reference: inForm.reference,
+                  notes: inForm.note,
+                  user: "Admin",
+                  is_from_supplier: inForm.is_from_supplier,
+                  supplier_id: inForm.supplier_id ? Number(inForm.supplier_id) : undefined,
+                  supplier_name: inForm.is_from_supplier ? "Global Supplier" : undefined,
+                };
+                setHistoryList([newHistoryItem, ...historyList]);
+                setInForm({
+                  is_from_supplier: false,
+                  supplier_id: "",
+                  reference: "",
+                  qty: "",
+                  note: "",
+                });
                 setShowInModal(false);
               }}
             >

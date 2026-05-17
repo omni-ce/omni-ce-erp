@@ -52,4 +52,11 @@ export interface WarehouseHistory {
   reference: string;
   notes: string;
   user: string;
+  is_from_supplier?: boolean;
+  supplier_id?: number;
+  supplier_name?: string;
+  supplier?: {
+    id: number;
+    name: string;
+  };
 }
