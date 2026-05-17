@@ -45,6 +45,7 @@ import type {
 } from "@/components/DynamicForm";
 import DynamicForm, {
   type DynamicFormFieldNormal,
+  isDynamicFormValid,
 } from "@/components/DynamicForm";
 import { IconComponent } from "@/components/ui/IconSelector";
 import type { RuleType } from "@/stores/ruleStore";
@@ -788,109 +789,7 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
   };
 
   const isFormValid = useCallback(() => {
-    const flatFields = flattenFields(filteredFields);
-    for (const field of flatFields) {
-      const isCreate = !editingRow;
-      if (field.only === "create" && !isCreate) continue;
-      if (field.only === "update" && isCreate) continue;
-
-      const showOnTrue = (field as DynamicFormFieldNormal).showOnTrue;
-      if (showOnTrue) {
-        const val = formData[showOnTrue];
-        if (val !== true && val !== "true" && val !== 1 && val !== "1") {
-          continue;
-        }
-      }
-
-      if (field.type === "array") {
-        const arr = (formData[field.key] ?? []) as Record<string, unknown>[];
-        if (field.required && arr.length === 0) return false;
-        if (field.minLength !== undefined && arr.length < field.minLength)
-          return false;
-        if (field.strict && field.children) {
-          const childKeys = field.children.map((child) => child.key);
-          const stringified = arr.map((item) => {
-            const relevantData: Record<string, unknown> = {};
-            for (const key of childKeys) {
-              if (key) relevantData[key] = item[key];
-            }
-            return JSON.stringify(relevantData);
-          });
-          const unique = new Set(stringified);
-          if (unique.size !== arr.length) return false;
-        }
-        if (field.children) {
-          for (const item of arr) {
-            for (const child of field.children) {
-              const key = child.key;
-              if (!key) continue;
-              const val = item[key] ?? "";
-              if (
-                (child as DynamicFormFieldNormal).required &&
-                !(
-                  typeof val === "string" ||
-                  typeof val === "number" ||
-                  typeof val === "boolean" ||
-                  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-                  (typeof val === "object" && val !== null)
-                    ? // eslint-disable-next-line @typescript-eslint/no-base-to-string
-                      String(val)
-                    : ""
-                ).trim()
-              )
-                return false;
-            }
-          }
-        }
-      } else {
-        const val = formData[(field as DynamicFormFieldNormal).key] ?? "";
-        if (
-          (field as DynamicFormFieldNormal).required &&
-          !(
-            typeof val === "string" ||
-            typeof val === "number" ||
-            typeof val === "boolean" ||
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            (typeof val === "object" && val !== null)
-              ? // eslint-disable-next-line @typescript-eslint/no-base-to-string
-                String(val)
-              : ""
-          ).trim()
-        )
-          return false;
-
-        if (
-          field.type === "weight" &&
-          (field as DynamicFormFieldNormal).required
-        ) {
-          const unitKey = `${(field as DynamicFormFieldNormal).key}_unit_id`;
-          const unitVal = formData[unitKey] ?? "";
-          if (
-            !(
-              typeof unitVal === "string" || typeof unitVal === "number"
-                ? String(unitVal)
-                : ""
-            ).trim()
-          )
-            return false;
-        }
-
-        if (typeof val === "string") {
-          if (
-            (field as DynamicFormFieldNormal).minLength &&
-            val.length < ((field as DynamicFormFieldNormal).minLength ?? 0)
-          )
-            return false;
-          if (
-            (field as DynamicFormFieldNormal).maxLength &&
-            val.length > ((field as DynamicFormFieldNormal).maxLength ?? 0)
-          )
-            return false;
-        }
-      }
-      if (field.key && fieldErrors[field.key]) return false;
-    }
-    return true;
+    return isDynamicFormValid(filteredFields, formData, editingRow, fieldErrors);
   }, [filteredFields, formData, fieldErrors, editingRow]);
 
   const handleSave = async () => {

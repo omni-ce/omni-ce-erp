@@ -16,7 +16,10 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/Dialog";
-import DynamicForm, { type DynamicFormField } from "@/components/DynamicForm";
+import DynamicForm, {
+  type DynamicFormField,
+  isDynamicFormValid,
+} from "@/components/DynamicForm";
 
 interface Props {
   dataSelected: WarehouseProduct;
@@ -30,8 +33,8 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
 
   const [showInModal, setShowInModal] = useState(false);
   const [inForm, setInForm] = useState({
-    fromSupplier: false,
-    supplierId: "",
+    is_from_supplier: false,
+    supplier_id: "",
     reference: "",
     qty: "",
     note: "",
@@ -64,7 +67,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
         key: "supplier_id",
         label: language({ id: "Pilih Supplier", en: "Select Supplier" }),
         type: "select",
-        selectOptions: mockSuppliers,
+        selectOptions: "supplier-entities",
         required: true,
         col: 12,
         showOnTrue: "is_from_supplier",
@@ -186,7 +189,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="h-9 text-xs border-neon-green/30 text-neon-green hover:bg-neon-green/10 hover:border-neon-green/50 flex-1 sm:flex-none"
+                className="product-item-in h-9 text-xs border-neon-green/30 text-neon-green hover:bg-neon-green/10 hover:border-neon-green/50 flex-1 sm:flex-none"
                 onClick={() => setShowInModal(true)}
               >
                 <IconComponent
@@ -198,7 +201,7 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
               </Button>
               <Button
                 variant="outline"
-                className="h-9 text-xs border-neon-red/30 text-neon-red hover:bg-neon-red/10 hover:border-neon-red/50 flex-1 sm:flex-none"
+                className="product-item-out h-9 text-xs border-neon-red/30 text-neon-red hover:bg-neon-red/10 hover:border-neon-red/50 flex-1 sm:flex-none"
               >
                 <IconComponent
                   iconName="Hi/HiOutlineMinus"
@@ -390,7 +393,10 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
               {language({ id: "Batal", en: "Cancel" })}
             </Button>
             <Button
-              className="bg-neon-green text-dark-950 hover:bg-neon-green/90"
+              className="bg-neon-green text-dark-950 hover:bg-neon-green/90 disabled:opacity-50"
+              disabled={
+                !isDynamicFormValid(inFormFields, inForm, undefined, inErrors)
+              }
               onClick={() => {
                 // Handle submit logic
                 setShowInModal(false);

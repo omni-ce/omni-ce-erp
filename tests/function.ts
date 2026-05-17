@@ -76,6 +76,20 @@ export const selectOption = async (
   await page.waitForTimeout(delay);
 };
 
+export const selectSearchOption = async (
+  page: Page,
+  key: string,
+  value: string,
+  delay = 1000,
+) => {
+  await buttonClick(page, `#field-${key}`, delay);
+  await inputFill(page, `.field-${key}-searchable-select-input`, value);
+  await buttonClick(
+    page,
+    `#searchable-select-portal > div.overflow-y-auto.p-1.flex-1 > button:nth-child(1)`,
+  );
+};
+
 export const selectAddress = async (
   page: Page,
   province: string,
