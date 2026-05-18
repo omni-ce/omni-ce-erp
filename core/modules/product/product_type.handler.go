@@ -6,7 +6,6 @@ import (
 	product "react-go/core/modules/product/model"
 	"react-go/core/types"
 	"react-go/core/variable"
-	"strconv"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -23,19 +22,11 @@ func TypeCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID string `json:"category_id" validate:"required"`
+		CategoryID int    `json:"category_id" validate:"required"`
 		Name       string `json:"name" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
-	}
-
-	categoryID, err := strconv.Atoi(body.CategoryID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Kategori tidak ditemukan",
-			En: "Category not found",
-		}, nil)
 	}
 
 	key := generateKeyFromName(body.Name)
@@ -53,7 +44,7 @@ func TypeCreate(c *fiber.Ctx) error {
 	}
 
 	_type := product.ProductType{
-		CategoryID: uint(categoryID),
+		CategoryID: uint(body.CategoryID),
 		Key:        key,
 		Name:       body.Name,
 		CreatedBy:  currentUser.ID,
@@ -124,7 +115,7 @@ func TypeEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID string `json:"category_id" validate:"required"`
+		CategoryID int    `json:"category_id" validate:"required"`
 		Name       string `json:"name" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
@@ -157,9 +148,7 @@ func TypeEdit(c *fiber.Ctx) error {
 		}
 	}
 
-	if categoryID, err := strconv.Atoi(body.CategoryID); err == nil {
-		existing.CategoryID = uint(categoryID)
-	}
+	existing.CategoryID = uint(body.CategoryID)
 	existing.Key = key
 	existing.Name = body.Name
 	existing.UpdatedBy = currentUser.ID

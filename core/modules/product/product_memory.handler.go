@@ -23,29 +23,16 @@ func MemoryCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		Ram             string `json:"ram" validate:"required"`
-		InternalStorage string `json:"internal_storage" validate:"required"`
+		Ram             int `json:"ram" validate:"required"`
+		InternalStorage int `json:"internal_storage" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	ramInt, err := strconv.Atoi(body.Ram)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "RAM harus berupa angka",
-			En: "RAM must be an integer",
-		}, nil)
-	}
-	internalStorageInt, err := strconv.Atoi(body.InternalStorage)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Internal Storage harus berupa angka",
-			En: "Internal Storage must be an integer",
-		}, nil)
-	}
-
-	key := generateKeyFromName(body.Ram, body.InternalStorage)
+	ramStr := strconv.Itoa(body.Ram)
+	internalStorageStr := strconv.Itoa(body.InternalStorage)
+	key := generateKeyFromName(ramStr, internalStorageStr)
 
 	// Check duplicate key
 	var existing product.ProductMemory
@@ -61,8 +48,8 @@ func MemoryCreate(c *fiber.Ctx) error {
 
 	memory := product.ProductMemory{
 		Key:             key,
-		Ram:             ramInt,
-		InternalStorage: internalStorageInt,
+		Ram:             body.Ram,
+		InternalStorage: body.InternalStorage,
 		CreatedBy:       currentUser.ID,
 		UpdatedBy:       currentUser.ID,
 	}
@@ -126,27 +113,15 @@ func MemoryEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		Ram             string `json:"ram" validate:"required"`
-		InternalStorage string `json:"internal_storage" validate:"required"`
+		Ram             int `json:"ram" validate:"required"`
+		InternalStorage int `json:"internal_storage" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	ramInt, err := strconv.Atoi(body.Ram)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "RAM harus berupa angka",
-			En: "RAM must be an integer",
-		}, nil)
-	}
-	internalStorageInt, err := strconv.Atoi(body.InternalStorage)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Internal Storage harus berupa angka",
-			En: "Internal Storage must be an integer",
-		}, nil)
-	}
+	ramStr := strconv.Itoa(body.Ram)
+	internalStorageStr := strconv.Itoa(body.InternalStorage)
 
 	var existing product.ProductMemory
 	if err := variable.Db.
@@ -158,7 +133,7 @@ func MemoryEdit(c *fiber.Ctx) error {
 		}, nil)
 	}
 
-	key := generateKeyFromName(body.Ram, body.InternalStorage)
+	key := generateKeyFromName(ramStr, internalStorageStr)
 
 	// Check duplicate key if changed
 	if key != existing.Key {
@@ -175,8 +150,8 @@ func MemoryEdit(c *fiber.Ctx) error {
 	}
 
 	existing.Key = key
-	existing.Ram = ramInt
-	existing.InternalStorage = internalStorageInt
+	existing.Ram = body.Ram
+	existing.InternalStorage = body.InternalStorage
 	existing.UpdatedBy = currentUser.ID
 
 	if err := variable.Db.

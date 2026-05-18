@@ -84,6 +84,7 @@ export default function ProductMemoryPage({ ruleKey }: Props) {
         module="product/memory"
         fields={fields}
         ruleKey={ruleKey}
+        useIsActive={false}
       />
     </GuardLayout>
   );

@@ -165,9 +165,7 @@ export type DynamicFormField<T = unknown> = {
 
 const getColClass = (field: DynamicFormField | DynamicFormFieldNormal) => {
   const base =
-    (field as DynamicFormField).col ??
-    (field as DynamicFormField).row ??
-    12;
+    (field as DynamicFormField).col ?? (field as DynamicFormField).row ?? 12;
   const m = (field as DynamicFormField).colMobile ?? base;
   const t = (field as DynamicFormField).colTablet ?? base;
   const l = (field as DynamicFormField).colLaptop ?? base;
@@ -2031,9 +2029,7 @@ function DynamicFieldRenderer({
             checked={Boolean(formData[field.key])}
             onCheckedChange={(val) => onChange(field.key, val)}
             disabled={disabled}
-            className={cn(
-              `field-switch-${field.key}`,
-            )}
+            className={cn(`field-switch-${field.key}`)}
           />
         </div>
       ) : field.type === "checkbox" ? (
@@ -2082,7 +2078,6 @@ function DynamicFieldRenderer({
         <DynamicMapField
           field={field}
           value={(() => {
-            console.log("formData:", formData);
             return (
               (formData[field.key] as MapCoordinates | undefined) ??
               (formData.longitude !== undefined &&
@@ -2245,7 +2240,9 @@ export function isDynamicFormValid(
   editingRow?: unknown,
   fieldErrors: Record<string, string | null> = {},
 ): boolean {
-  const flattenFields = (fieldsList: DynamicFormField[]): DynamicFormField[] => {
+  const flattenFields = (
+    fieldsList: DynamicFormField[],
+  ): DynamicFormField[] => {
     const result: DynamicFormField[] = [];
     for (const field of fieldsList) {
       if (!field.key && field.children) {
@@ -2362,4 +2359,3 @@ export function isDynamicFormValid(
   }
   return true;
 }
-

@@ -25,7 +25,7 @@ func EntityCreate(c *fiber.Ctx) error {
 		Logo        string `json:"logo" validate:"required"`
 		Name        string `json:"name" validate:"required"`
 		NpwpCode    int    `json:"npwp_code" validate:"required"`
-		IsTaxPayer  bool   `json:"is_taxpayer"`
+		IsTaxPayer  bool   `json:"is_tax_payer"`
 		NpwpAlias   string `json:"npwp_alias"`
 		Address     string `json:"address" validate:"required"`
 		AddressCode string `json:"address_code" validate:"required"`
@@ -133,7 +133,7 @@ func EntityEdit(c *fiber.Ctx) error {
 		Logo        string `json:"logo"`
 		Name        string `json:"name"`
 		NpwpCode    int    `json:"npwp_code"`
-		IsTaxPayer  *bool  `json:"is_taxpayer"`
+		IsTaxPayer  *bool  `json:"is_tax_payer"`
 		NpwpAlias   string `json:"npwp_alias"`
 		Address     string `json:"address"`
 		AddressCode string `json:"address_code"`
@@ -166,7 +166,7 @@ func EntityEdit(c *fiber.Ctx) error {
 		updates["npwp_code"] = body.NpwpCode
 	}
 	if body.IsTaxPayer != nil {
-		updates["is_taxpayer"] = *body.IsTaxPayer
+		updates["is_tax_payer"] = *body.IsTaxPayer
 	}
 	if body.NpwpAlias != "" {
 		updates["npwp_alias"] = body.NpwpAlias
@@ -185,7 +185,9 @@ func EntityEdit(c *fiber.Ctx) error {
 		return dto.InternalServerError(c, types.Language{
 			Id: "Gagal memperbarui entity",
 			En: "Failed to update entity",
-		}, nil)
+		}, fiber.Map{
+			"error": err.Error(),
+		})
 	}
 
 	return dto.OK(c, types.Language{

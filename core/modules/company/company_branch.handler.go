@@ -7,7 +7,6 @@ import (
 	company "react-go/core/modules/company/model"
 	"react-go/core/types"
 	"react-go/core/variable"
-	"strconv"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -25,7 +24,7 @@ func BranchCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		EntityID    string `json:"entity_id" validate:"required"`
+		EntityID    int    `json:"entity_id" validate:"required"`
 		PicID       string `json:"pic_id" validate:"required"`
 		Code        string `json:"code" validate:"required"`
 		Name        string `json:"name" validate:"required"`
@@ -41,14 +40,6 @@ func BranchCreate(c *fiber.Ctx) error {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	entityID, err := strconv.Atoi(body.EntityID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Entity tidak valid",
-			En: "Invalid entity ID",
-		}, nil)
-	}
-
 	picID, err := uuid.Parse(body.PicID)
 	if err != nil {
 		return dto.BadRequest(c, types.Language{
@@ -58,7 +49,7 @@ func BranchCreate(c *fiber.Ctx) error {
 	}
 
 	branch := company.CompanyBranch{
-		EntityID:    uint(entityID),
+		EntityID:    uint(body.EntityID),
 		PicID:       picID,
 		Code:        body.Code,
 		Name:        body.Name,
@@ -167,7 +158,7 @@ func BranchEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		EntityID    string `json:"entity_id"`
+		EntityID    int    `json:"entity_id"`
 		PicID       string `json:"pic_id"`
 		Code        string `json:"code"`
 		Name        string `json:"name"`
@@ -197,15 +188,8 @@ func BranchEdit(c *fiber.Ctx) error {
 		"updated_by": currentUser.ID,
 	}
 
-	if body.EntityID != "" {
-		entityID, err := strconv.Atoi(body.EntityID)
-		if err != nil {
-			return dto.BadRequest(c, types.Language{
-				Id: "Entity tidak valid",
-				En: "Invalid entity ID",
-			}, nil)
-		}
-		updates["entity_id"] = uint(entityID)
+	if body.EntityID != 0 {
+		updates["entity_id"] = uint(body.EntityID)
 	}
 	if body.PicID != "" {
 		picID, err := uuid.Parse(body.PicID)

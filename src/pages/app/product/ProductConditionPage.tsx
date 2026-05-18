@@ -79,6 +79,7 @@ export default function ProductConditionPage({ ruleKey }: Props) {
         module="product/condition"
         fields={fields}
         ruleKey={ruleKey}
+        useIsActive={false}
       />
     </GuardLayout>
   );

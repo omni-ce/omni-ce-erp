@@ -13,7 +13,7 @@ type CompanyEntity struct {
 	Logo        string `json:"logo" gorm:"type:varchar(255);not null"`
 	Name        string `json:"name" gorm:"type:varchar(255);not null"`
 	NpwpCode    int    `json:"npwp_code" gorm:"type:integer;not null"`
-	IsTaxPayer  bool   `json:"is_taxpayer" gorm:"type:boolean;not null"`
+	IsTaxPayer  bool   `json:"is_tax_payer" gorm:"type:boolean;not null"`
 	NpwpAlias   string `json:"npwp_alias" gorm:"type:varchar(255);not null"`
 	Address     string `json:"address" gorm:"type:text;not null"`
 	AddressCode string `json:"address_code" gorm:"type:varchar(255);not null"`
@@ -36,7 +36,7 @@ func (s *CompanyEntity) Map() map[string]any {
 		"logo":         s.Logo,
 		"name":         s.Name,
 		"npwp_code":    s.NpwpCode,
-		"is_taxpayer":  s.IsTaxPayer,
+		"is_tax_payer": s.IsTaxPayer,
 		"npwp_alias":   s.NpwpAlias,
 		"address":      s.Address,
 		"address_code": s.AddressCode,

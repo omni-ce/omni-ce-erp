@@ -85,6 +85,7 @@ export default function ProductColorPage({ ruleKey }: Props) {
         module="product/color"
         fields={fields}
         ruleKey={ruleKey}
+        useIsActive={false}
       />
     </GuardLayout>
   );

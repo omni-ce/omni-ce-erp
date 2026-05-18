@@ -6,7 +6,6 @@ import (
 	product "react-go/core/modules/product/model"
 	"react-go/core/types"
 	"react-go/core/variable"
-	"strconv"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -23,29 +22,13 @@ func VariantCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		TypeID      string `json:"type_id" validate:"required"`
-		BrandID     string `json:"brand_id" validate:"required"`
+		TypeID      int    `json:"type_id" validate:"required"`
+		BrandID     int    `json:"brand_id" validate:"required"`
 		Name        string `json:"name" validate:"required"`
 		Description string `json:"description"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
-	}
-
-	typeID, err := strconv.Atoi(body.TypeID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Tipe tidak valid",
-			En: "Invalid type id",
-		}, nil)
-	}
-
-	brandID, err := strconv.Atoi(body.BrandID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Brand tidak valid",
-			En: "Invalid brand id",
-		}, nil)
 	}
 
 	key := generateKeyFromName(body.Name)
@@ -63,8 +46,8 @@ func VariantCreate(c *fiber.Ctx) error {
 	}
 
 	variant := product.ProductVariant{
-		TypeID:      uint(typeID),
-		BrandID:     uint(brandID),
+		TypeID:      uint(body.TypeID),
+		BrandID:     uint(body.BrandID),
 		Key:         key,
 		Name:        body.Name,
 		Description: body.Description,
@@ -148,11 +131,15 @@ func VariantPaginate(c *fiber.Ctx) error {
 
 	rows := make([]map[string]any, 0, len(variants))
 	for _, row := range variants {
+		category := categoryMap[typeMap[row.TypeID].CategoryID]
+		_type := typeMap[row.TypeID]
 
 		variant := row.Map()
-		variant["category_name"] = categoryMap[typeMap[row.TypeID].CategoryID].Name
-		variant["category_icon"] = categoryMap[typeMap[row.TypeID].CategoryID].Icon
-		variant["type_name"] = typeMap[row.TypeID].Name
+		variant["category_id"] = category.ID
+		variant["category_name"] = category.Name
+		variant["category_icon"] = category.Icon
+		variant["type_id"] = _type.ID
+		variant["type_name"] = _type.Name
 		variant["brand_name"] = row.Brand.Name
 		variant["brand_logo"] = row.Brand.Logo
 		rows = append(rows, variant)
@@ -178,8 +165,8 @@ func VariantEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		TypeID      string `json:"type_id" validate:"required"`
-		BrandID     string `json:"brand_id" validate:"required"`
+		TypeID      int    `json:"type_id" validate:"required"`
+		BrandID     int    `json:"brand_id" validate:"required"`
 		Name        string `json:"name" validate:"required"`
 		Description string `json:"description"`
 	}
@@ -213,12 +200,8 @@ func VariantEdit(c *fiber.Ctx) error {
 		}
 	}
 
-	if typeID, err := strconv.Atoi(body.TypeID); err == nil {
-		existing.TypeID = uint(typeID)
-	}
-	if brandID, err := strconv.Atoi(body.BrandID); err == nil {
-		existing.BrandID = uint(brandID)
-	}
+	existing.TypeID = uint(body.TypeID)
+	existing.BrandID = uint(body.BrandID)
 	existing.Key = key
 	existing.Name = body.Name
 	existing.Description = body.Description

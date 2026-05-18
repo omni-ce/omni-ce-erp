@@ -27,69 +27,26 @@ func ItemCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID   string `json:"category_id" validate:"required"`
-		TypeID       string `json:"type_id" validate:"required"`
-		BrandID      string `json:"brand_id" validate:"required"`
-		VariantID    string `json:"variant_id" validate:"required"`
-		MemoryID     string `json:"memory_id"`
-		ColorID      string `json:"color_id" validate:"required"`
-		ConditionID  string `json:"condition_id" validate:"required"`
+		CategoryID   int    `json:"category_id" validate:"required"`
+		TypeID       int    `json:"type_id" validate:"required"`
+		BrandID      int    `json:"brand_id" validate:"required"`
+		VariantID    int    `json:"variant_id" validate:"required"`
+		MemoryID     int    `json:"memory_id"`
+		ColorID      int    `json:"color_id" validate:"required"`
+		ConditionID  int    `json:"condition_id" validate:"required"`
 		Weight       string `json:"weight" validate:"required"`
-		WeightUnitID string `json:"weight_unit_id" validate:"required"`
+		WeightUnitID int    `json:"weight_unit_id" validate:"required"`
 		SKU          string `json:"sku" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	// Convert IDs
-	categoryID, err := strconv.Atoi(body.CategoryID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID kategori tidak valid",
-			En: "Invalid category ID",
-		}, nil)
-	}
-	typeID, err := strconv.Atoi(body.TypeID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID tipe tidak valid",
-			En: "Invalid type ID",
-		}, nil)
-	}
-	brandID, err := strconv.Atoi(body.BrandID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID brand tidak valid",
-			En: "Invalid brand ID",
-		}, nil)
-	}
-	variantID, err := strconv.Atoi(body.VariantID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID varian tidak valid",
-			En: "Invalid variant ID",
-		}, nil)
-	}
-	conditionID, err := strconv.Atoi(body.ConditionID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID kondisi tidak valid",
-			En: "Invalid condition ID",
-		}, nil)
-	}
 	weight, err := strconv.ParseFloat(body.Weight, 64)
 	if err != nil {
 		return dto.BadRequest(c, types.Language{
 			Id: "Berat tidak valid",
 			En: "Invalid weight",
-		}, nil)
-	}
-	weightUnitID, err := strconv.Atoi(body.WeightUnitID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID unit berat tidak valid",
-			En: "Invalid weight unit ID",
 		}, nil)
 	}
 
@@ -137,38 +94,34 @@ func ItemCreate(c *fiber.Ctx) error {
 	names = append(names, variant.Name)
 
 	var memoryID *uint
-	if body.MemoryID != "" {
-		if mid, err := strconv.Atoi(body.MemoryID); err == nil {
-			uMid := uint(mid)
-			memoryID = &uMid
-			var memory product.ProductMemory
-			if err := variable.Db.
-				First(&memory, "id = ?", body.MemoryID).
-				Error; err != nil {
-				return dto.NotFound(c, types.Language{
-					Id: "Memori tidak ditemukan",
-					En: "Memory not found",
-				}, nil)
-			}
-			names = append(names, fmt.Sprintf("%d GB / %d GB", memory.Ram, memory.InternalStorage))
+	if body.MemoryID != 0 {
+		uMid := uint(body.MemoryID)
+		memoryID = &uMid
+		var memory product.ProductMemory
+		if err := variable.Db.
+			First(&memory, "id = ?", body.MemoryID).
+			Error; err != nil {
+			return dto.NotFound(c, types.Language{
+				Id: "Memori tidak ditemukan",
+				En: "Memory not found",
+			}, nil)
 		}
+		names = append(names, fmt.Sprintf("%d GB / %d GB", memory.Ram, memory.InternalStorage))
 	}
 	var colorID *uint
-	if body.ColorID != "" {
-		if mid, err := strconv.Atoi(body.ColorID); err == nil {
-			uMid := uint(mid)
-			colorID = &uMid
-			var color product.ProductColor
-			if err := variable.Db.
-				First(&color, "id = ?", body.ColorID).
-				Error; err != nil {
-				return dto.NotFound(c, types.Language{
-					Id: "Warna tidak ditemukan",
-					En: "Color not found",
-				}, nil)
-			}
-			names = append(names, color.Name)
+	if body.ColorID != 0 {
+		uMid := uint(body.ColorID)
+		colorID = &uMid
+		var color product.ProductColor
+		if err := variable.Db.
+			First(&color, "id = ?", body.ColorID).
+			Error; err != nil {
+			return dto.NotFound(c, types.Language{
+				Id: "Warna tidak ditemukan",
+				En: "Color not found",
+			}, nil)
 		}
+		names = append(names, color.Name)
 	}
 
 	var condition product.ProductCondition
@@ -209,15 +162,15 @@ func ItemCreate(c *fiber.Ctx) error {
 
 	item := product.ProductItem{
 		Key:          key,
-		CategoryID:   uint(categoryID),
-		TypeID:       uint(typeID),
-		BrandID:      uint(brandID),
-		VariantID:    uint(variantID),
+		CategoryID:   uint(body.CategoryID),
+		TypeID:       uint(body.TypeID),
+		BrandID:      uint(body.BrandID),
+		VariantID:    uint(body.VariantID),
 		MemoryID:     memoryID,
 		ColorID:      colorID,
-		ConditionID:  uint(conditionID),
+		ConditionID:  uint(body.ConditionID),
 		Weight:       weight,
-		WeightUnitID: uint(weightUnitID),
+		WeightUnitID: uint(body.WeightUnitID),
 		SKU:          body.SKU,
 		CreatedBy:    currentUser.ID,
 		UpdatedBy:    currentUser.ID,
@@ -357,13 +310,13 @@ func ItemEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID  string `json:"category_id" validate:"required"`
-		TypeID      string `json:"type_id" validate:"required"`
-		BrandID     string `json:"brand_id" validate:"required"`
-		VariantID   string `json:"variant_id" validate:"required"`
-		MemoryID    string `json:"memory_id"`
-		ColorID     string `json:"color_id" validate:"required"`
-		ConditionID string `json:"condition_id" validate:"required"`
+		CategoryID  int    `json:"category_id" validate:"required"`
+		TypeID      int    `json:"type_id" validate:"required"`
+		BrandID     int    `json:"brand_id" validate:"required"`
+		VariantID   int    `json:"variant_id" validate:"required"`
+		MemoryID    int    `json:"memory_id"`
+		ColorID     int    `json:"color_id" validate:"required"`
+		ConditionID int    `json:"condition_id" validate:"required"`
 		SKU         string `json:"sku" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
@@ -395,64 +348,25 @@ func ItemEdit(c *fiber.Ctx) error {
 	}
 
 	// Update fields
-	catID, err := strconv.Atoi(body.CategoryID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID kategori tidak valid",
-			En: "Invalid category ID",
-		}, nil)
-	}
-	existing.CategoryID = uint(catID)
-	typeID, err := strconv.Atoi(body.TypeID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID tipe tidak valid",
-			En: "Invalid type ID",
-		}, nil)
-	}
-	existing.TypeID = uint(typeID)
-	brID, err := strconv.Atoi(body.BrandID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID brand tidak valid",
-			En: "Invalid brand ID",
-		}, nil)
-	}
-	existing.BrandID = uint(brID)
-	varID, err := strconv.Atoi(body.VariantID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID variant tidak valid",
-			En: "Invalid variant ID",
-		}, nil)
-	}
-	existing.VariantID = uint(varID)
+	existing.CategoryID = uint(body.CategoryID)
+	existing.TypeID = uint(body.TypeID)
+	existing.BrandID = uint(body.BrandID)
+	existing.VariantID = uint(body.VariantID)
 
-	if body.MemoryID != "" {
-		if mid, err := strconv.Atoi(body.MemoryID); err == nil {
-			uMid := uint(mid)
-			existing.MemoryID = &uMid
-		}
+	if body.MemoryID != 0 {
+		uMid := uint(body.MemoryID)
+		existing.MemoryID = &uMid
 	} else {
 		existing.MemoryID = nil
 	}
-	if body.ColorID != "" {
-		if mid, err := strconv.Atoi(body.ColorID); err == nil {
-			uMid := uint(mid)
-			existing.ColorID = &uMid
-		}
+	if body.ColorID != 0 {
+		uMid := uint(body.ColorID)
+		existing.ColorID = &uMid
 	} else {
 		existing.ColorID = nil
 	}
 
-	condID, err := strconv.Atoi(body.ConditionID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID kondisi tidak valid",
-			En: "Invalid condition ID",
-		}, nil)
-	}
-	existing.ConditionID = uint(condID)
+	existing.ConditionID = uint(body.ConditionID)
 
 	existing.SKU = body.SKU
 	existing.UpdatedBy = currentUser.ID

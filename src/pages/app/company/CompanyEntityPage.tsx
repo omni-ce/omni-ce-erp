@@ -48,7 +48,7 @@ export default function CompanyEntityPage({ ruleKey }: Props) {
         maxLength: 16,
       },
       {
-        key: "is_taxpayer",
+        key: "is_tax_payer",
         label: language({ id: "Wajib Pajak", en: "Taxpayer" }),
         type: "switch",
         required: true,
