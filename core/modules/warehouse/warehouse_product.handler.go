@@ -30,49 +30,28 @@ func ProductCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		WarehouseLocationID string `json:"warehouse_location_id" validate:"required"`
-		ProductID           string `json:"product_id" validate:"required"`
-		Qty                 int    `json:"qty"`
-		IsConverted         bool   `json:"is_converted"`
-		UnitIn              string `json:"unit_in"`
-		OutConversionQty    int    `json:"out_conversion_qty"`
-		UnitOut             string `json:"unit_out"`
+		WarehouseLocationID int  `json:"warehouse_location_id" validate:"required"`
+		ProductID           int  `json:"product_id" validate:"required"`
+		Qty                 int  `json:"qty"`
+		IsConverted         bool `json:"is_converted"`
+		UnitIn              int  `json:"unit_in"`
+		OutConversionQty    int  `json:"out_conversion_qty"`
+		UnitOut             int  `json:"unit_out"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	warehouseLocationId, err := strconv.Atoi(body.WarehouseLocationID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Gagal memvalidasi warehouse location ID",
-			En: "Failed to validate warehouse location ID",
-		}, nil)
-	}
-	productId, err := strconv.Atoi(body.ProductID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Gagal memvalidasi product ID",
-			En: "Failed to validate product ID",
-		}, nil)
-	}
-
 	var unitInVal *uint
-	if body.UnitIn != "" && body.UnitIn != "0" {
-		ui, _ := strconv.Atoi(body.UnitIn)
-		if ui > 0 {
-			val := uint(ui)
-			unitInVal = &val
-		}
+	if body.UnitIn > 0 {
+		val := uint(body.UnitIn)
+		unitInVal = &val
 	}
 
 	var unitOutVal *uint
-	if body.UnitOut != "" && body.UnitOut != "0" {
-		uo, _ := strconv.Atoi(body.UnitOut)
-		if uo > 0 {
-			val := uint(uo)
-			unitOutVal = &val
-		}
+	if body.UnitOut > 0 {
+		val := uint(body.UnitOut)
+		unitOutVal = &val
 	}
 
 	var outQtyVal *int
@@ -81,8 +60,8 @@ func ProductCreate(c *fiber.Ctx) error {
 	}
 
 	product := warehouse.WarehouseProduct{
-		WarehouseLocationID: uint(warehouseLocationId),
-		ProductID:           uint(productId),
+		WarehouseLocationID: uint(body.WarehouseLocationID),
+		ProductID:           uint(body.ProductID),
 		Qty:                 body.Qty,
 		IsActive:            true,
 		IsConverted:         body.IsConverted,
@@ -406,31 +385,16 @@ func ProductEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		WarehouseLocationID string `json:"warehouse_location_id"`
-		ProductID           string `json:"product_id"`
-		Qty                 int    `json:"qty"`
-		IsConverted         *bool  `json:"is_converted"`
-		UnitIn              string `json:"unit_in"`
-		OutConversionQty    int    `json:"out_conversion_qty"`
-		UnitOut             string `json:"unit_out"`
+		WarehouseLocationID int   `json:"warehouse_location_id"`
+		ProductID           int   `json:"product_id"`
+		Qty                 int   `json:"qty"`
+		IsConverted         *bool `json:"is_converted"`
+		UnitIn              int   `json:"unit_in"`
+		OutConversionQty    int   `json:"out_conversion_qty"`
+		UnitOut             int   `json:"unit_out"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
-	}
-
-	warehouseLocationId, err := strconv.Atoi(body.WarehouseLocationID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Gagal memvalidasi warehouse location ID",
-			En: "Failed to validate warehouse location ID",
-		}, nil)
-	}
-	productId, err := strconv.Atoi(body.ProductID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Gagal memvalidasi product ID",
-			En: "Failed to validate product ID",
-		}, nil)
 	}
 
 	var existing warehouse.WarehouseProduct
@@ -447,31 +411,25 @@ func ProductEdit(c *fiber.Ctx) error {
 		"updated_by": currentUser.ID,
 	}
 
-	if body.WarehouseLocationID != "" {
-		updates["warehouse_location_id"] = uint(warehouseLocationId)
+	if body.WarehouseLocationID > 0 {
+		updates["warehouse_location_id"] = uint(body.WarehouseLocationID)
 	}
-	if body.ProductID != "" {
-		updates["product_id"] = uint(productId)
+	if body.ProductID > 0 {
+		updates["product_id"] = uint(body.ProductID)
 	}
 	updates["qty"] = body.Qty
 
 	if body.IsConverted != nil {
 		updates["is_converted"] = *body.IsConverted
 		if *body.IsConverted {
-			if body.UnitIn != "" && body.UnitIn != "0" {
-				ui, _ := strconv.Atoi(body.UnitIn)
-				if ui > 0 {
-					updates["unit_in"] = uint(ui)
-				}
+			if body.UnitIn > 0 {
+				updates["unit_in"] = uint(body.UnitIn)
 			} else {
 				updates["unit_in"] = nil
 			}
 
-			if body.UnitOut != "" && body.UnitOut != "0" {
-				uo, _ := strconv.Atoi(body.UnitOut)
-				if uo > 0 {
-					updates["unit_out"] = uint(uo)
-				}
+			if body.UnitOut > 0 {
+				updates["unit_out"] = uint(body.UnitOut)
 			} else {
 				updates["unit_out"] = nil
 			}

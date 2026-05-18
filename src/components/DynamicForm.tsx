@@ -1189,10 +1189,9 @@ function DynamicWeight({
   disabled?: boolean;
 }) {
   const amount = field.key ? (formData[field.key] as string) : "";
+  const unitVal = formData[`${field.key}_unit_id`];
   const unitId =
-    typeof formData[`${field.key}_unit_id`] === "string"
-      ? formData[`${field.key}_unit_id`]
-      : "";
+    unitVal !== undefined && unitVal !== null ? String(unitVal as number) : "";
   const { language } = useLanguageStore();
 
   return (

@@ -27,8 +27,8 @@ func LocationCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		BranchID string `json:"branch_id" validate:"required"`
-		RoleID   string `json:"role_id" validate:"required"`
+		BranchID int    `json:"branch_id" validate:"required"`
+		RoleID   int    `json:"role_id" validate:"required"`
 		Name     string `json:"name" validate:"required"`
 		Map      struct {
 			Longitude float64 `json:"longitude"`
@@ -39,25 +39,9 @@ func LocationCreate(c *fiber.Ctx) error {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	branchId, err := strconv.Atoi(body.BranchID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID cabang tidak valid",
-			En: "Invalid branch ID",
-		}, nil)
-	}
-
-	roleID, err := strconv.Atoi(body.RoleID)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "ID Role tidak valid",
-			En: "Invalid Role ID",
-		}, nil)
-	}
-
 	location := warehouse.WarehouseLocation{
-		BranchID:  uint(branchId),
-		RoleID:    uint(roleID),
+		BranchID:  uint(body.BranchID),
+		RoleID:    uint(body.RoleID),
 		Name:      strings.TrimSpace(body.Name),
 		Longitude: body.Map.Longitude,
 		Latitude:  body.Map.Latitude,
@@ -204,8 +188,8 @@ func LocationEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		BranchID string `json:"branch_id"`
-		RoleID   string `json:"role_id"`
+		BranchID int    `json:"branch_id"`
+		RoleID   int    `json:"role_id"`
 		Name     string `json:"name"`
 		Map      struct {
 			Longitude float64 `json:"longitude"`
@@ -230,13 +214,11 @@ func LocationEdit(c *fiber.Ctx) error {
 		"updated_by": currentUser.ID,
 	}
 
-	if body.BranchID != "" {
-		branchId, _ := strconv.Atoi(body.BranchID)
-		updates["branch_id"] = uint(branchId)
+	if body.BranchID > 0 {
+		updates["branch_id"] = uint(body.BranchID)
 	}
-	if body.RoleID != "" {
-		roleId, _ := strconv.Atoi(body.RoleID)
-		updates["role_id"] = uint(roleId)
+	if body.RoleID > 0 {
+		updates["role_id"] = uint(body.RoleID)
 	}
 	name := strings.TrimSpace(body.Name)
 	if name != "" {

@@ -8,7 +8,6 @@ import (
 	supplier "react-go/core/modules/supplier/model"
 	"react-go/core/types"
 	"react-go/core/variable"
-	"strconv"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -24,19 +23,16 @@ func ProductCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		SupplierID string `json:"supplier_id" validate:"required"`
-		ProductID  string `json:"product_id" validate:"required"`
+		SupplierID int `json:"supplier_id" validate:"required"`
+		ProductID  int `json:"product_id" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	supplierID, _ := strconv.Atoi(body.SupplierID)
-	productID, _ := strconv.Atoi(body.ProductID)
-
 	// Check if supplier exists
 	var supplierExist supplier.SupplierEntity
-	if err := variable.Db.First(&supplierExist, "id = ?", supplierID).Error; err != nil {
+	if err := variable.Db.First(&supplierExist, "id = ?", body.SupplierID).Error; err != nil {
 		return dto.NotFound(c, types.Language{
 			Id: "Supplier tidak ditemukan",
 			En: "Supplier not found",
@@ -45,7 +41,7 @@ func ProductCreate(c *fiber.Ctx) error {
 
 	// Check if product exists
 	var productExist product.ProductItem
-	if err := variable.Db.First(&productExist, "id = ?", productID).Error; err != nil {
+	if err := variable.Db.First(&productExist, "id = ?", body.ProductID).Error; err != nil {
 		return dto.NotFound(c, types.Language{
 			Id: "Produk tidak ditemukan",
 			En: "Product not found",
@@ -54,7 +50,7 @@ func ProductCreate(c *fiber.Ctx) error {
 
 	// Check if already exists
 	var existing supplier.SupplierProduct
-	if err := variable.Db.Where("supplier_id = ? AND product_id = ?", supplierID, productID).First(&existing).Error; err == nil {
+	if err := variable.Db.Where("supplier_id = ? AND product_id = ?", body.SupplierID, body.ProductID).First(&existing).Error; err == nil {
 		return dto.BadRequest(c, types.Language{
 			Id: "Produk sudah terdaftar untuk supplier ini",
 			En: "Product already registered for this supplier",
@@ -62,8 +58,8 @@ func ProductCreate(c *fiber.Ctx) error {
 	}
 
 	row := supplier.SupplierProduct{
-		SupplierID: uint(supplierID),
-		ProductID:  uint(productID),
+		SupplierID: uint(body.SupplierID),
+		ProductID:  uint(body.ProductID),
 		IsActive:   true,
 		CreatedBy:  currentUser.ID,
 		UpdatedBy:  currentUser.ID,
@@ -161,15 +157,12 @@ func ProductEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		SupplierID string `json:"supplier_id" validate:"required"`
-		ProductID  string `json:"product_id" validate:"required"`
+		SupplierID int `json:"supplier_id" validate:"required"`
+		ProductID  int `json:"product_id" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
-
-	supplierID, _ := strconv.Atoi(body.SupplierID)
-	productID, _ := strconv.Atoi(body.ProductID)
 
 	var row supplier.SupplierProduct
 	if err := variable.Db.First(&row, "id = ?", id).Error; err != nil {
@@ -181,15 +174,15 @@ func ProductEdit(c *fiber.Ctx) error {
 
 	// Check if already exists for other records
 	var dup supplier.SupplierProduct
-	if err := variable.Db.Where("supplier_id = ? AND product_id = ? AND id != ?", supplierID, productID, id).First(&dup).Error; err == nil {
+	if err := variable.Db.Where("supplier_id = ? AND product_id = ? AND id != ?", body.SupplierID, body.ProductID, id).First(&dup).Error; err == nil {
 		return dto.BadRequest(c, types.Language{
 			Id: "Produk sudah terdaftar untuk supplier ini",
 			En: "Product already registered for this supplier",
 		}, nil)
 	}
 
-	row.SupplierID = uint(supplierID)
-	row.ProductID = uint(productID)
+	row.SupplierID = uint(body.SupplierID)
+	row.ProductID = uint(body.ProductID)
 	row.UpdatedBy = currentUser.ID
 
 	if err := variable.Db.Save(&row).Error; err != nil {

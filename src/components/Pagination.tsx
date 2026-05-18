@@ -729,6 +729,15 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
                 ? val
                 : "";
           }
+
+          if (field.type === "weight") {
+            const unitKey = `${key}_unit_id`;
+            const unitVal = (row as Record<string, unknown>)[unitKey];
+            data[unitKey] =
+              typeof unitVal === "string" || typeof unitVal === "number"
+                ? String(unitVal)
+                : "";
+          }
         } else {
           if (field.type === "array") {
             data[field.key] = [];
