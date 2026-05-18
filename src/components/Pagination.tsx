@@ -725,6 +725,8 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
             data[key] =
               typeof val === "string" || typeof val === "number"
                 ? String(val)
+                : typeof val === "boolean"
+                ? val
                 : "";
           }
         } else {
