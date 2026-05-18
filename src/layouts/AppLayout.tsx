@@ -11,7 +11,7 @@ import { useSidebarStore } from "@/stores/sidebarStore";
 import { useRuleStore } from "@/stores/ruleStore";
 import Loading from "@/components/Loading";
 import version from "@/version";
-import { no_auth_navigate } from "@/constant";
+import { auth_login_navigate } from "@/constant";
 import type { LanguageCode } from "@/stores/languageStore";
 import { useLanguageStore } from "@/stores/languageStore";
 import AppIconSvg from "@/assets/react_go.svg";
@@ -30,6 +30,7 @@ import {
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
 import { cn } from "@/lib/utils";
+import { VITE_FORCE_LOGIN } from "@/environment";
 
 export interface ISidebarLink extends Omit<Partial<RouteObject>, "children"> {
   show_hr?: boolean;
@@ -241,7 +242,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
     const checkAuth = async () => {
       const { isValid, rules } = await validateToken();
       if (!isValid) {
-        navigate(no_auth_navigate, { replace: true });
+        navigate(auth_login_navigate, { replace: true });
         return;
       }
       if (rules) {
@@ -308,7 +309,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
   const handleLogout = () => {
     clearRoleSelected();
     logout();
-    navigate(no_auth_navigate, { replace: true });
+    navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, { replace: true });
   };
 
   const handleNavClick = (path: string) => {

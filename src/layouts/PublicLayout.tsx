@@ -7,6 +7,7 @@ import ControlButton from "@/components/ControlButton";
 import { IconComponent } from "@/components/ui/IconSelector";
 import { useAuthStore } from "@/stores/authStore";
 import Image from "@/components/Image";
+import { auth_login_navigate } from "@/constant";
 
 export default function MainLayout() {
   const navigate = useNavigate();
@@ -100,7 +101,7 @@ export default function MainLayout() {
               </div>
             ) : (
               <button
-                onClick={() => navigate("/login")}
+                onClick={() => navigate(auth_login_navigate)}
                 className="px-4 py-2 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98]"
               >
                 {language({ id: "Masuk", en: "Login" })}

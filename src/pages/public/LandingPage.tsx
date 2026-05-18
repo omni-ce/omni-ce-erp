@@ -3,6 +3,7 @@ import { useLanguageStore } from "@/stores/languageStore";
 import { Fragment } from "react/jsx-runtime";
 import { IconComponent } from "@/components/ui/IconSelector";
 import { useAuthStore } from "@/stores/authStore";
+import { auth_login_navigate } from "@/constant";
 
 const features = [
   {
@@ -165,7 +166,7 @@ export default function LandingPage() {
             style={{ animationDelay: "0.3s" }}
           >
             <Link
-              to={isAuthenticated ? "/app/dashboard" : "/login"}
+              to={isAuthenticated ? "/app/dashboard" : auth_login_navigate}
               className="flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98]"
             >
               {isAuthenticated
@@ -404,7 +405,7 @@ export default function LandingPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              to={isAuthenticated ? "/app/dashboard" : "/login"}
+              to={isAuthenticated ? "/app/dashboard" : auth_login_navigate}
               className="flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25"
             >
               {isAuthenticated

@@ -11,3 +11,5 @@ if (window.location.hostname.includes("192.168.")) {
 }
 
 export const VITE_SECRET = env.VITE_SECRET || "-";
+export const VITE_FORCE_LOGIN =
+  env.VITE_FORCE_LOGIN === "true" || env.VITE_FORCE_LOGIN === "1" || false;

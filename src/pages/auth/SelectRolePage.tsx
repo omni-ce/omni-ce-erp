@@ -9,6 +9,8 @@ import Loading from "@/components/Loading";
 import RoleStepper from "@/components/RoleStepper";
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
+import { VITE_FORCE_LOGIN } from "@/environment";
+import { auth_login_navigate } from "@/constant";
 
 export default function SelectRolePage() {
   const navigate = useNavigate();
@@ -21,7 +23,9 @@ export default function SelectRolePage() {
     const check = async () => {
       const { isValid, rules } = await validateToken();
       if (!isValid) {
-        navigate("/login", { replace: true });
+        navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, {
+          replace: true,
+        });
       }
       if (rules) {
         setRules(rules);

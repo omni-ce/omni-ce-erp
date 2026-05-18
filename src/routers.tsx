@@ -26,6 +26,7 @@ import DocPage from "@/pages/doc";
 // Errors
 import ErrorBoundaryPage from "@/pages/error/ErrorBoundaryPage";
 import NotFoundPage from "@/pages/error/NotFoundPage";
+import { VITE_FORCE_LOGIN } from "./environment";
 
 export const sidebarSystemLinks: ISidebarLink[] = [
   {
@@ -43,30 +44,38 @@ export const sidebarSystemLinks: ISidebarLink[] = [
   },
 ];
 
+const forceLogin = [
+  {
+    path: VITE_FORCE_LOGIN ? "/" : "login",
+    element: <AuthLayout />,
+    children: [
+      {
+        index: true,
+        element: <LoginPage />,
+      },
+    ],
+  },
+];
+
+const withLandingPage = [
+  {
+    path: "/",
+    element: <PublicLayout />,
+    children: [
+      {
+        index: true,
+        element: <LandingPage />,
+      },
+    ],
+  },
+  ...forceLogin,
+];
+
 export const routers = createBrowserRouter([
   {
     path: "/",
     children: [
-      {
-        path: "/",
-        element: <PublicLayout />,
-        children: [
-          {
-            index: true,
-            element: <LandingPage />,
-          },
-        ],
-      },
-      {
-        path: "login",
-        element: <AuthLayout />,
-        children: [
-          {
-            index: true,
-            element: <LoginPage />,
-          },
-        ],
-      },
+      ...(VITE_FORCE_LOGIN ? forceLogin : withLandingPage),
       {
         path: "select-role",
         element: <SelectRolePage />,
