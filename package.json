@@ -29,6 +29,7 @@
     "country-flag-icons": "^1.6.17",
     "crypto-js": "^4.2.0",
     "d3": "^7.9.0",
+    "dotenv": "^17.4.2",
     "highcharts": "^12.6.0",
     "highcharts-react-official": "^3.2.3",
     "idb": "^8.0.3",

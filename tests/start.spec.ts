@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import dotenv from "dotenv";
 
-import { argv, args, module_selected } from "./variable";
+import { frontendUrl } from "./variable";
 import { playNotification } from "./function";
 
 import Prepare from "./prepare";
@@ -15,6 +16,10 @@ import Product from "./modules/product";
 import Supplier from "./modules/supplier";
 import Warehouse from "./modules/warehouse";
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+dotenv.config({ path: ".env" });
+const VITE_FORCE_LOGIN = process.env.VITE_FORCE_LOGIN == "true";
+
 test("Full Testing", async ({ page }) => {
   // console.log({ argv, args, module_selected });
   // expect(true).toBeTruthy();
@@ -22,7 +27,10 @@ test("Full Testing", async ({ page }) => {
 
   try {
     await Prepare(page);
-    await Landing(page);
+    await page.goto(frontendUrl);
+    if (!VITE_FORCE_LOGIN) {
+      await Landing(page);
+    }
     await Login(page); // Super Admin
 
     // ---------------------------------------------- //

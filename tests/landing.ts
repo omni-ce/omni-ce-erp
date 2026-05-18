@@ -1,6 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { playNotification } from "./function";
-import { frontendUrl } from "./variable";
+import { buttonClick, playNotification } from "./function";
 
 export async function Landing(page: Page) {
   //# Access First Time
@@ -24,8 +23,6 @@ export async function Landing(page: Page) {
   //   else window.addEventListener("DOMContentLoaded", inject);
   // });
 
-  await page.goto(frontendUrl);
-
   // Check Heading
   const heading = page.locator("h1");
   await expect(heading).toBeVisible();
@@ -47,6 +44,9 @@ export async function Landing(page: Page) {
   const githubLink = page.locator('a[href*="github.com"]').first();
   await expect(githubLink).toBeVisible();
   await expect(githubLink).toContainText(/GitHub/i);
+
+  //# Access Login
+  await buttonClick(page, 'a[href*="login"], a[href*="dashboard"]', 500);
 
   //# end delay
   await playNotification("section");

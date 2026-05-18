@@ -6,9 +6,6 @@ import { buttonClick, inputFill, playNotification } from "./function";
 import { pwd } from "./variable";
 
 async function Login(page: Page) {
-  //# Access Login
-  await buttonClick(page, 'a[href*="login"], a[href*="dashboard"]', 500);
-
   // ambil username dan password memakai fs
   const userModelPath = path.resolve(
     pwd,
