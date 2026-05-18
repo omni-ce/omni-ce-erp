@@ -4,6 +4,7 @@
 
 # Project
 while true; do
+  # shellcheck disable=SC2162
   read -p "Project Code? [react-go]          : " projectCode
   if [ -z "$projectCode" ]; then
     break
@@ -17,6 +18,7 @@ done
 
 # User
 while true; do
+  # shellcheck disable=SC2162
   read -p "User: Username? [admin]           : " username
   if [ -z "$username" ]; then
     break
@@ -28,6 +30,7 @@ while true; do
   fi
 done
 while true; do
+  # shellcheck disable=SC2162
   read -p "User: Password? [Admin@123]       : " password
   if [ -z "$password" ]; then
     break
@@ -40,10 +43,13 @@ while true; do
 done
 
 # Server
+# shellcheck disable=SC2162
 read -p "Server Name? [ReactGO]            : " serverName
 
 # HTML
+# shellcheck disable=SC2162
 read -p "HTML Title? [title | mini-detail] : " htmlTitle
+# shellcheck disable=SC2162
 read -p "HTML Description?                 : " htmlDescription
 
 echo "Start Process ..."
@@ -98,7 +104,7 @@ bun run build
 
 # Build backend
 echo "Build backend ..."
-go build -o $projectCode main.go
+go build -o "$projectCode" main.go
 
 echo "Done ..."
-rm -rf $projectCode
+rm -rf "$projectCode"

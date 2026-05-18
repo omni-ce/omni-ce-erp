@@ -75,7 +75,7 @@ export default function WarehouseHistoryPage({ ruleKey }: Props) {
                     value={startDate}
                     max={endDate || today}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="bg-transparent border-none text-xs text-dark-200 outline-none h-8 w-full sm:w-[130px] px-2 py-0 focus:ring-0"
+                    className="bg-transparent border-none text-xs text-dark-200 outline-none h-8 w-full sm:w-32.5 px-2 py-0 focus:ring-0"
                   />
                   <span className="text-dark-500 text-xs px-1">
                     {language({ id: "ke", en: "to" })}
@@ -86,7 +86,7 @@ export default function WarehouseHistoryPage({ ruleKey }: Props) {
                     min={startDate || undefined}
                     max={today}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="bg-transparent border-none text-xs text-dark-200 outline-none h-8 w-full sm:w-[130px] px-2 py-0 focus:ring-0"
+                    className="bg-transparent border-none text-xs text-dark-200 outline-none h-8 w-full sm:w-32.5 px-2 py-0 focus:ring-0"
                   />
                 </div>
                 <Button
@@ -139,7 +139,7 @@ export default function WarehouseHistoryPage({ ruleKey }: Props) {
                 </div>
               </div>
 
-              <div className="max-h-[600px] overflow-y-auto custom-scrollbar pr-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="max-h-150 overflow-y-auto custom-scrollbar pr-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredHistory.map((h) => (
                   <div
                     key={h.id}

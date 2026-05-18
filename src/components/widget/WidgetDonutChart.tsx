@@ -96,7 +96,7 @@ export default function WidgetDonutChart({
       {subtitle && <p className="text-xs text-dark-400 mt-0.5">{subtitle}</p>}
 
       <div className="flex items-center gap-4 mt-2">
-        <div className="relative shrink-0 w-[160px]">
+        <div className="relative shrink-0 w-40">
           <HighchartsReact
             highcharts={Highcharts}
             options={options}

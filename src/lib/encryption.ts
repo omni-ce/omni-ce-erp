@@ -69,7 +69,7 @@ function decryptMethod(
     combinedWA.words.slice(0, blockSize / 4),
     blockSize,
   );
-  const ciphertextWA = CryptoJS.lib.WordArray.create(
+  const cipherTextWA = CryptoJS.lib.WordArray.create(
     combinedWA.words.slice(blockSize / 4),
     combinedWA.sigBytes - blockSize,
   );
@@ -77,7 +77,7 @@ function decryptMethod(
   return CryptoJS[method as Method]
     .decrypt(
       // @ts-ignore
-      { ciphertext: ciphertextWA },
+      { ciphertext: cipherTextWA },
       keyWA,
       {
         iv: ivWA,

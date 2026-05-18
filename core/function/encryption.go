@@ -47,23 +47,23 @@ func ReverseStrings(s string) string {
 }
 
 // PKCS7 Padding
-func pkcs7Padding(ciphertext []byte, blockSize int) []byte {
-	padding := blockSize - len(ciphertext)%blockSize
-	padtext := bytes.Repeat([]byte{byte(padding)}, padding)
-	return append(ciphertext, padtext...)
+func pkcs7Padding(cipherText []byte, blockSize int) []byte {
+	padding := blockSize - len(cipherText)%blockSize
+	padText := bytes.Repeat([]byte{byte(padding)}, padding)
+	return append(cipherText, padText...)
 }
 
-// PKCS7 Unpadding
-func pkcs7Unpadding(origData []byte) ([]byte, error) {
+// PKCS7 UnPadding
+func pkcs7UnPadding(origData []byte) ([]byte, error) {
 	length := len(origData)
 	if length == 0 {
 		return nil, errors.New("empty data")
 	}
-	unpadding := int(origData[length-1])
-	if unpadding > length {
+	unPadding := int(origData[length-1])
+	if unPadding > length {
 		return nil, errors.New("invalid padding")
 	}
-	return origData[:(length - unpadding)], nil
+	return origData[:(length - unPadding)], nil
 }
 
 // Generic CBC Encryption
@@ -71,41 +71,41 @@ func encryptCBC(block cipher.Block, plaintext string) (string, error) {
 	blockSize := block.BlockSize()
 	content := pkcs7Padding([]byte(plaintext), blockSize)
 
-	ciphertext := make([]byte, blockSize+len(content))
-	iv := ciphertext[:blockSize]
+	cipherText := make([]byte, blockSize+len(content))
+	iv := cipherText[:blockSize]
 	if _, err := io.ReadFull(rand.Reader, iv); err != nil {
 		return "", err
 	}
 
 	mode := cipher.NewCBCEncrypter(block, iv)
-	mode.CryptBlocks(ciphertext[blockSize:], content)
+	mode.CryptBlocks(cipherText[blockSize:], content)
 
-	return base64.StdEncoding.EncodeToString(ciphertext), nil
+	return base64.StdEncoding.EncodeToString(cipherText), nil
 }
 
 // Generic CBC Decryption
-func decryptCBC(block cipher.Block, ciphertext string) (string, error) {
-	data, err := base64.StdEncoding.DecodeString(ciphertext)
+func decryptCBC(block cipher.Block, cipherText string) (string, error) {
+	data, err := base64.StdEncoding.DecodeString(cipherText)
 	if err != nil {
 		return "", err
 	}
 
 	blockSize := block.BlockSize()
 	if len(data) < blockSize {
-		return "", errors.New("ciphertext too short")
+		return "", errors.New("cipherText too short")
 	}
 
 	iv := data[:blockSize]
 	data = data[blockSize:]
 
 	if len(data)%blockSize != 0 {
-		return "", errors.New("ciphertext is not a multiple of the block size")
+		return "", errors.New("cipherText is not a multiple of the block size")
 	}
 
 	mode := cipher.NewCBCDecrypter(block, iv)
 	mode.CryptBlocks(data, data)
 
-	res, err := pkcs7Unpadding(data)
+	res, err := pkcs7UnPadding(data)
 	if err != nil {
 		return "", err
 	}
@@ -121,12 +121,12 @@ func encryptAES(key []byte, plaintext string) (string, error) {
 	return encryptCBC(block, plaintext)
 }
 
-func decryptAES(key []byte, ciphertext string) (string, error) {
+func decryptAES(key []byte, cipherText string) (string, error) {
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return "", err
 	}
-	return decryptCBC(block, ciphertext)
+	return decryptCBC(block, cipherText)
 }
 
 // DES Encryption and Decryption
@@ -138,12 +138,12 @@ func encryptDES(key []byte, plaintext string) (string, error) {
 	return encryptCBC(block, plaintext)
 }
 
-func decryptDES(key []byte, ciphertext string) (string, error) {
+func decryptDES(key []byte, cipherText string) (string, error) {
 	block, err := des.NewCipher(key[:8])
 	if err != nil {
 		return "", err
 	}
-	return decryptCBC(block, ciphertext)
+	return decryptCBC(block, cipherText)
 }
 
 // TripleDES Encryption and Decryption
@@ -155,12 +155,12 @@ func encryptTripleDES(key []byte, plaintext string) (string, error) {
 	return encryptCBC(block, plaintext)
 }
 
-func decryptTripleDES(key []byte, ciphertext string) (string, error) {
+func decryptTripleDES(key []byte, cipherText string) (string, error) {
 	block, err := des.NewTripleDESCipher(key[:24])
 	if err != nil {
 		return "", err
 	}
-	return decryptCBC(block, ciphertext)
+	return decryptCBC(block, cipherText)
 }
 
 // RC4 Encryption and Decryption
@@ -170,14 +170,14 @@ func encryptRC4(key []byte, plaintext string) (string, error) {
 		return "", err
 	}
 
-	ciphertext := make([]byte, len(plaintext))
-	cipher.XORKeyStream(ciphertext, []byte(plaintext))
+	cipherText := make([]byte, len(plaintext))
+	cipher.XORKeyStream(cipherText, []byte(plaintext))
 
-	return base64.StdEncoding.EncodeToString(ciphertext), nil
+	return base64.StdEncoding.EncodeToString(cipherText), nil
 }
 
-func decryptRC4(key []byte, ciphertext string) (string, error) {
-	data, err := base64.StdEncoding.DecodeString(ciphertext)
+func decryptRC4(key []byte, cipherText string) (string, error) {
+	data, err := base64.StdEncoding.DecodeString(cipherText)
 	if err != nil {
 		return "", err
 	}

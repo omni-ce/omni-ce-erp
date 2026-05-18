@@ -189,7 +189,7 @@ export default function PhoneNumber({
             createPortal(
               <div
                 id="phone-dropdown-portal"
-                className="absolute z-[1000] bg-dark-800 border border-dark-600 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-80"
+                className="absolute z-1000 bg-dark-800 border border-dark-600 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-80"
                 style={{
                   top: `${dropdownPos.top}px`,
                   left: `${dropdownPos.left}px`,

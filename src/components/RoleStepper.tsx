@@ -150,7 +150,7 @@ export default function RoleStepper({
         </div>
       </div>
 
-      <div className="w-full relative min-h-[250px]">
+      <div className="w-full relative min-h-62.5">
         {/* Step 1: Divisions */}
         {step === 1 && (
           <div className="absolute inset-0 animate-fade-in flex flex-col">
@@ -168,7 +168,7 @@ export default function RoleStepper({
                 })}
               </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto max-h-[300px] p-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto max-h-75 p-1">
                 {availableDivisions.map((div) => (
                   <button
                     key={div.value}
@@ -222,7 +222,7 @@ export default function RoleStepper({
                 })}
               </p>
             ) : (
-              <div className="grid grid-cols-1 gap-3 overflow-y-auto max-h-[300px] p-1">
+              <div className="grid grid-cols-1 gap-3 overflow-y-auto max-h-75 p-1">
                 {availableRoles.map((role) => (
                   <button
                     key={role.value}

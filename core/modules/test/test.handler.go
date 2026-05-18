@@ -69,13 +69,14 @@ func ApocalypseTables(c *fiber.Ctx) error {
 	dialect := variable.Db.Dialector.Name()
 
 	// Disable foreign key checks
-	if dialect == "mysql" || dialect == "tidb" {
+	switch dialect {
+	case "mysql", "tidb":
 		variable.Db.Exec("SET FOREIGN_KEY_CHECKS = 0;")
 		defer variable.Db.Exec("SET FOREIGN_KEY_CHECKS = 1;")
-	} else if dialect == "sqlite" {
+	case "sqlite":
 		variable.Db.Exec("PRAGMA foreign_keys = OFF;")
 		defer variable.Db.Exec("PRAGMA foreign_keys = ON;")
-	} else if dialect == "postgres" {
+	case "postgres":
 		variable.Db.Exec("SET session_replication_role = 'replica';")
 		defer variable.Db.Exec("SET session_replication_role = 'origin';")
 	}

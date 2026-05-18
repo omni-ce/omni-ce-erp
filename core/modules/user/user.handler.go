@@ -434,7 +434,7 @@ func Edit(c *fiber.Ctx) error {
 		return nil
 	})
 	if errTx != nil {
-		message := err.Error()
+		message := errTx.Error()
 		if strings.Contains(message, "UNIQUE constraint") {
 			return dto.BadRequest(c, types.Language{
 				Id: "User dengan username tersebut sudah ada",

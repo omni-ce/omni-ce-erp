@@ -276,7 +276,7 @@ export const ProductImage = ({
           <div
             role="button"
             tabIndex={-1}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+            className="fixed inset-0 z-9999 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-200"
             onClick={() => setPreviewImage(null)}
             onKeyDown={(e) => {
               if (e.key === "Escape") setPreviewImage(null);
