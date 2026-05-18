@@ -105,6 +105,8 @@ export interface PaginationProps<T, F = unknown> {
   ruleKey?: string;
   dataDeleteName?: (row: T) => string;
   onSelectRow?: (row: T) => void;
+  onUpdate?: (row: T) => void;
+  onDelete?: (row: T) => void;
   dummyData?: unknown[];
   popupWidth?: string | number;
   popupHeight?: string | number;
@@ -142,6 +144,8 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
     ruleKey,
     dataDeleteName,
     onSelectRow,
+    onUpdate,
+    onDelete,
     dummyData,
     popupWidth,
     popupHeight,
@@ -833,19 +837,28 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
           editUrl(getRowId(editingRow)),
           payload,
         );
+        setDialogOpen(false);
+        await fetchRows(
+          currentPage,
+          debouncedSearch,
+          limit,
+          sortBy,
+          sortOrder,
+          debouncedColumnSearches,
+        );
+        onUpdate?.(editingRow);
       } else {
         await satellite.post<Response<unknown>>(createUrl, payload);
+        setDialogOpen(false);
+        await fetchRows(
+          currentPage,
+          debouncedSearch,
+          limit,
+          sortBy,
+          sortOrder,
+          debouncedColumnSearches,
+        );
       }
-
-      setDialogOpen(false);
-      await fetchRows(
-        currentPage,
-        debouncedSearch,
-        limit,
-        sortBy,
-        sortOrder,
-        debouncedColumnSearches,
-      );
     } catch (err) {
       const error = err as AxiosError<{ message: Record<LanguageKey, string> }>;
       setSaveError(error.response?.data.message ?? null);
@@ -857,9 +870,10 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
   const handleDelete = async () => {
     if (!deletingRow) return;
     setIsSubmitting(true);
+    const deletedRow = deletingRow;
     try {
       await satellite.delete<Response<unknown>>(
-        removeUrl(getRowId(deletingRow)),
+        removeUrl(getRowId(deletedRow)),
       );
       setDeleteDialogOpen(false);
       setDeletingRow(null);
@@ -871,6 +885,7 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
         sortOrder,
         debouncedColumnSearches,
       );
+      onDelete?.(deletedRow);
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } }).response?.data

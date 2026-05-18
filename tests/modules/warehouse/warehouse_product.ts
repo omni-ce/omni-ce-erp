@@ -21,7 +21,7 @@ async function WarehouseProduct(page: Page) {
     page,
     "Gudang Utama",
     "Macbook",
-    false,
+    true,
     "Box",
     "Pcs",
   );
@@ -51,7 +51,7 @@ const insertNewWarehouseProduct = async (
 
   if (is_converted) {
     // click switch conversion if needed
-    await buttonClick(page, ".field-switch-is_converted button", 1000);
+    await buttonClick(page, ".field-switch-is_converted", 1000);
 
     // select unit_in
     await selectSearchOption(page, "unit_in", unit_in_search);

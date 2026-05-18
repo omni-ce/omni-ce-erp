@@ -2038,6 +2038,9 @@ function DynamicFieldRenderer({
             checked={Boolean(formData[field.key])}
             onCheckedChange={(val) => onChange(field.key, val)}
             disabled={disabled}
+            className={cn(
+              `field-switch-${field.key}`,
+            )}
           />
         </div>
       ) : field.type === "checkbox" ? (

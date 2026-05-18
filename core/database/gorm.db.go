@@ -193,7 +193,8 @@ func OpenDB() (*gorm.DB, error) {
 				dbName = fmt.Sprintf("./database/%s.sqlite", dbName)
 			}
 		}
-		dialector = sqlite.Open(dbName)
+		// Embed _foreign_keys=on in DSN so it applies to every connection in the pool
+		dialector = sqlite.Open(dbName + "?_foreign_keys=on")
 		log.Printf("📦 Using SQLite: %s", dbName)
 
 	default:
@@ -203,11 +204,6 @@ func OpenDB() (*gorm.DB, error) {
 	db, err := gorm.Open(dialector, &gorm.Config{})
 	if err != nil {
 		return nil, err
-	}
-
-	// Enable foreign keys for SQLite
-	if provider == "sqlite" {
-		db.Exec("PRAGMA foreign_keys = ON;")
 	}
 
 	if environment.GetDatabaseMigrate() {

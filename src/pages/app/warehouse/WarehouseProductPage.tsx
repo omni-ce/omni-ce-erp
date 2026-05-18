@@ -115,6 +115,7 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         label: language({ id: "Konversi Unit", en: "Unit Conversion" }),
         type: "switch",
         booleanDefault: false,
+        row: 4,
       },
       {
         key: "unit_in",
@@ -123,6 +124,7 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         required: true,
         selectOptions: "units",
         showOnTrue: "is_converted",
+        row: 8,
         selectFormat: (item: unknown) => {
           const unit = item as UnitOption;
           return {
@@ -139,12 +141,24 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         },
       },
       {
+        key: "out_conversion_qty",
+        label: language({
+          id: "Jumlah Konversi Keluar",
+          en: "Out Conversion Quantity",
+        }),
+        type: "number",
+        required: true,
+        showOnTrue: "is_converted",
+        row: 9,
+      },
+      {
         key: "unit_out",
         label: language({ id: "Unit Keluar", en: "Unit Out" }),
         type: "select",
         required: true,
         selectOptions: "units",
         showOnTrue: "is_converted",
+        row: 3,
         selectFormat: (item: unknown) => {
           const unit = item as UnitOption;
           return {
@@ -279,6 +293,12 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         fields={fields as PaginationField[]}
         popupWidth="80%"
         dataSelected={dataSelected?.id}
+        onUpdate={(row) => {
+          setDataSelected(null);
+        }}
+        onDelete={(row) => {
+          setDataSelected(null);
+        }}
         extraActions={[
           {
             icon: "Ai/AiOutlineProduct",
