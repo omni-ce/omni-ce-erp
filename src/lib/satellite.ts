@@ -17,6 +17,14 @@ satellite.interceptors.request.use(
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
+
+      const role_selected = localStorage.getItem("role_selected");
+      console.log({
+        role_selected,
+      });
+      if (role_selected) {
+        config.headers["x-role-selected"] = role_selected;
+      }
     } catch {
       // ignore parse errors
     }

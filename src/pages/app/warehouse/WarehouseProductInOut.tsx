@@ -406,7 +406,9 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
                             </span>
                           </div>
                           <span className="text-[11px] font-bold text-foreground">
-                            {h.supplier_name ?? h.supplier?.name ?? `Supplier ID: ${h.supplier_id}`}
+                            {h.supplier_name ??
+                              h.supplier?.name ??
+                              `Supplier ID: ${h.supplier_id}`}
                           </span>
                         </div>
                       )}
@@ -509,29 +511,32 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
                 !isDynamicFormValid(inFormFields, inForm, undefined, inErrors)
               }
               onClick={() => {
-                satellite.post("/api/warehouse/product/history/create", {
-                  warehouse_product_id: String(dataSelected.id),
-                  type: "in",
-                  qty: Number(inForm.qty),
-                  reference: inForm.reference,
-                  note: inForm.note,
-                  is_from_supplier: inForm.is_from_supplier,
-                  supplier_id: inForm.supplier_id || "0",
-                }).then((response) => {
-                  if (response.data.status === 201) {
-                    fetchHistory(true);
-                    setInForm({
-                      is_from_supplier: false,
-                      supplier_id: "",
-                      reference: "",
-                      qty: "",
-                      note: "",
-                    });
-                    setShowInModal(false);
-                  }
-                }).catch((err) => {
-                  console.error("Failed to save item in:", err);
-                });
+                satellite
+                  .post("/api/warehouse/product/history/create", {
+                    warehouse_product_id: String(dataSelected.id),
+                    type: "in",
+                    qty: Number(inForm.qty),
+                    reference: inForm.reference,
+                    note: inForm.note,
+                    is_from_supplier: inForm.is_from_supplier,
+                    supplier_id: inForm.supplier_id || "0",
+                  })
+                  .then((response) => {
+                    if (response.status === 201) {
+                      fetchHistory(true);
+                      setInForm({
+                        is_from_supplier: false,
+                        supplier_id: "",
+                        reference: "",
+                        qty: "",
+                        note: "",
+                      });
+                      setShowInModal(false);
+                    }
+                  })
+                  .catch((err: unknown) => {
+                    console.error("Failed to save item in:", err);
+                  });
               }}
             >
               {language({ id: "Simpan", en: "Save" })}
@@ -566,30 +571,38 @@ export default function WarehouseProductInOut({ dataSelected }: Props) {
             <Button
               className="product-item-out-save bg-neon-red text-dark-950 hover:bg-neon-red/90 disabled:opacity-50"
               disabled={
-                !isDynamicFormValid(outFormFields, outForm, undefined, outErrors)
+                !isDynamicFormValid(
+                  outFormFields,
+                  outForm,
+                  undefined,
+                  outErrors,
+                )
               }
               onClick={() => {
-                satellite.post("/api/warehouse/product/history/create", {
-                  warehouse_product_id: String(dataSelected.id),
-                  type: "out",
-                  qty: Number(outForm.qty),
-                  reference: outForm.reference,
-                  note: outForm.note,
-                  is_from_supplier: false,
-                  supplier_id: "0",
-                }).then((response) => {
-                  if (response.data.status === 201) {
-                    fetchHistory(true);
-                    setOutForm({
-                      reference: "",
-                      qty: "",
-                      note: "",
-                    });
-                    setShowOutModal(false);
-                  }
-                }).catch((err) => {
-                  console.error("Failed to save item out:", err);
-                });
+                satellite
+                  .post("/api/warehouse/product/history/create", {
+                    warehouse_product_id: String(dataSelected.id),
+                    type: "out",
+                    qty: Number(outForm.qty),
+                    reference: outForm.reference,
+                    note: outForm.note,
+                    is_from_supplier: false,
+                    supplier_id: "0",
+                  })
+                  .then((response) => {
+                    if (response.status === 201) {
+                      fetchHistory(true);
+                      setOutForm({
+                        reference: "",
+                        qty: "",
+                        note: "",
+                      });
+                      setShowOutModal(false);
+                    }
+                  })
+                  .catch((err: unknown) => {
+                    console.error("Failed to save item out:", err);
+                  });
               }}
             >
               {language({ id: "Simpan", en: "Save" })}

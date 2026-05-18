@@ -100,21 +100,10 @@ func ProductPaginate(c *fiber.Ctx) error {
 	pagination, err := function.Pagination(c, &warehouse.WarehouseProduct{}, func(query *gorm.DB) *gorm.DB {
 		query = query.Preload("WarehouseLocation").Preload("Product")
 		if realRole == user.UserRoleUser {
-			roleUsers := make([]role.RoleUser, 0)
-			if err := variable.Db.
-				Model(&role.RoleUser{}).
-				Where("user_id = ?", currentUser.ID).
-				Find(&roleUsers).
-				Error; err != nil {
-				return query
-			}
-			roleUserIds := make([]uint, 0, len(roleUsers))
-			for _, row := range roleUsers {
-				roleUserIds = append(roleUserIds, row.RoleID)
-			}
-			fmt.Printf("roleUserIds: %+v \n", roleUserIds)
-			if len(roleUserIds) > 0 {
-				query = query.Where("WarehouseLocation.role_id IN (?)", roleUserIds)
+			roleSelected, ok := c.Locals("role_selected").(types.RoleSelected)
+			if ok && roleSelected.RoleID != "" {
+				roleSelectedId := roleSelected.RoleID
+				query = query.Joins("WarehouseLocation").Where("WarehouseLocation.role_id = ?", roleSelectedId)
 			} else {
 				query = query.Where("1 = 0")
 			}

@@ -1,11 +1,14 @@
 package middlewares
 
 import (
+	"encoding/json"
 	"strings"
 
 	"react-go/core/dto"
 	"react-go/core/function"
 	"react-go/core/types"
+
+	user "react-go/core/modules/user/model"
 
 	"github.com/gofiber/fiber/v2"
 )
@@ -34,7 +37,7 @@ func validateBearerToken(authHeader string) (*function.JwtClaims, string) {
 }
 
 func UseToken(c *fiber.Ctx) error {
-	claims, errMsg := validateBearerToken(c.Get("Authorization"))
+	rawClaims, errMsg := validateBearerToken(c.Get("Authorization"))
 	if errMsg != "" {
 		return dto.Unauthorized(c, types.Language{
 			Id: "Tidak terautentikasi",
@@ -43,7 +46,24 @@ func UseToken(c *fiber.Ctx) error {
 			"error": errMsg,
 		})
 	}
-	c.Locals(string(ClaimsContextKey), claims)
+	c.Locals(string(ClaimsContextKey), rawClaims)
+
+	realClaims, _ := c.Locals(string(ClaimsContextKey)).(*function.JwtClaims)
+	roleUser := realClaims.Role
+	if roleUser == user.UserRoleUser {
+		roleSelected := c.Get("x-role-selected")
+		if roleSelected != "" {
+			var roleSelectedObj types.RoleSelected
+			if err := json.Unmarshal([]byte(roleSelected), &roleSelectedObj); err != nil {
+				return dto.BadRequest(c, types.Language{
+					Id: "Gagal memvalidasi role selected",
+					En: "Failed to validate role selected",
+				}, nil)
+			}
+			c.Locals("role_selected", roleSelectedObj)
+		}
+	}
+
 	return c.Next()
 }
 
