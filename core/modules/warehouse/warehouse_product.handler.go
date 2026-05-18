@@ -7,6 +7,7 @@ import (
 	company "react-go/core/modules/company/model"
 	product "react-go/core/modules/product/model"
 	role "react-go/core/modules/role/model"
+	user "react-go/core/modules/user/model"
 	warehouse "react-go/core/modules/warehouse/model"
 	"react-go/core/types"
 	"react-go/core/variable"
@@ -86,9 +87,39 @@ func ProductCreate(c *fiber.Ctx) error {
 }
 
 func ProductPaginate(c *fiber.Ctx) error {
+	currentUser, err := function.JwtGetUser(c)
+	if err != nil {
+		return dto.Unauthorized(c, types.Language{
+			Id: "Tidak terotorisasi",
+			En: "Unauthorized",
+		}, nil)
+	}
+	realRole := currentUser.Role
+
 	warehouseProducts := make([]warehouse.WarehouseProduct, 0)
 	pagination, err := function.Pagination(c, &warehouse.WarehouseProduct{}, func(query *gorm.DB) *gorm.DB {
-		return query.Preload("WarehouseLocation").Preload("Product")
+		query = query.Preload("WarehouseLocation").Preload("Product")
+		if realRole == user.UserRoleUser {
+			roleUsers := make([]role.RoleUser, 0)
+			if err := variable.Db.
+				Model(&role.RoleUser{}).
+				Where("user_id = ?", currentUser.ID).
+				Find(&roleUsers).
+				Error; err != nil {
+				return query
+			}
+			roleUserIds := make([]uint, 0, len(roleUsers))
+			for _, row := range roleUsers {
+				roleUserIds = append(roleUserIds, row.RoleID)
+			}
+			fmt.Printf("roleUserIds: %+v \n", roleUserIds)
+			if len(roleUserIds) > 0 {
+				query = query.Where("WarehouseLocation.role_id IN (?)", roleUserIds)
+			} else {
+				query = query.Where("1 = 0")
+			}
+		}
+		return query
 	}, []string{}, &warehouseProducts)
 	if err != nil {
 		return dto.InternalServerError(c, types.Language{

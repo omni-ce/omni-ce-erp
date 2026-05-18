@@ -84,4 +84,11 @@ const insertNewWarehouseProduct = async (
   await inputFill(page, ".field-textarea-note", "Test Inserted Product");
 
   await buttonClick(page, ".product-item-in-save", 1000);
+
+  //# add item out
+  await buttonClick(page, ".product-item-out", 1000);
+  await inputFill(page, ".field-text-reference", "OPX2026001");
+  await inputFill(page, ".field-number-qty", "1");
+  await inputFill(page, ".field-textarea-note", "Test Out Product");
+  await buttonClick(page, ".product-item-out-save", 1000);
 };

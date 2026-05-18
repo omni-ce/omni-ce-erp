@@ -18,4 +18,8 @@ func ProtectedRoute(api fiber.Router) {
 	api.Delete("/product/remove/:id", ProductRemove)
 	api.Post("/product/bulk-remove", ProductBulkRemove)
 	api.Patch("/product/set-active/:id", ProductSetActive)
+
+	// History
+	api.Post("/product/history/create", HistoryCreate)
+	api.Post("/product/history/infinite-scroll", HistoryInfiniteScroll)
 }

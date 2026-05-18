@@ -15,7 +15,7 @@ const (
 
 type WarehouseHistory struct {
 	ID                 uint `json:"id" gorm:"autoIncrement;primaryKey"`
-	WarehouseProductID uint `json:"warehouse_product_id" gorm:"type:bigint;uniqueIndex:idx_warehouse_product;not null"`
+	WarehouseProductID uint `json:"warehouse_product_id" gorm:"type:bigint;not null"`
 
 	Type           string `json:"type" gorm:"type:varchar(10);not null"`
 	Qty            int    `json:"qty" gorm:"type:integer;not null"`
