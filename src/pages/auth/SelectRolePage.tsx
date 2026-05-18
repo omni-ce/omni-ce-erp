@@ -9,7 +9,7 @@ import Loading from "@/components/Loading";
 import RoleStepper from "@/components/RoleStepper";
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
-import { VITE_FORCE_LOGIN } from "@/environment";
+import { VITE_APP_NAME, VITE_FORCE_LOGIN } from "@/environment";
 import { auth_login_navigate } from "@/constant";
 
 export default function SelectRolePage() {
@@ -85,7 +85,7 @@ export default function SelectRolePage() {
           <img src={AppIconSvg} alt="App" className="w-12 h-12" />
           <div>
             <h1 className="text-2xl font-bold text-foreground tracking-tight">
-              Base Project
+              {VITE_APP_NAME}
             </h1>
             <p className="text-xs text-dark-400">
               {language({ id: "Pilih Peran", en: "Select Role" })}

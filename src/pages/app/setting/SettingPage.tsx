@@ -11,6 +11,11 @@ import { IconComponent } from "@/components/ui/IconSelector";
 import satellite from "@/lib/satellite";
 import type { Response } from "@/types/response";
 import Image from "@/components/Image";
+import {
+  VITE_APP_NAME,
+  VITE_HIDE_DEV_INFO,
+  VITE_HIDE_MAINTENANCE,
+} from "@/environment";
 
 interface Props {}
 export default function SettingPage({}: Props) {
@@ -471,7 +476,7 @@ export default function SettingPage({}: Props) {
       </form>
 
       {/* Maintenance Mode — su only */}
-      {isSu && (
+      {isSu && VITE_HIDE_MAINTENANCE && (
         <div className="bg-dark-800 border border-dark-600/40 rounded-2xl p-6 space-y-4">
           <SectionTitle>
             {language({
@@ -520,46 +525,50 @@ export default function SettingPage({}: Props) {
       )}
 
       {/* Developer Credit */}
-      <div className="bg-dark-800 border border-dark-600/40 rounded-2xl p-6 space-y-3">
-        <SectionTitle>{language({ id: "Tentang", en: "About" })}</SectionTitle>
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-accent-500/20 border border-accent-500/30 flex items-center justify-center overflow-hidden shrink-0">
-            <img src={AppIconSvg} alt="App" className="w-6 h-6" />
+      {VITE_HIDE_DEV_INFO && (
+        <div className="bg-dark-800 border border-dark-600/40 rounded-2xl p-6 space-y-3">
+          <SectionTitle>
+            {language({ id: "Tentang", en: "About" })}
+          </SectionTitle>
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-accent-500/20 border border-accent-500/30 flex items-center justify-center overflow-hidden shrink-0">
+              <img src={AppIconSvg} alt="App" className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">
+                {VITE_APP_NAME}
+              </h3>
+              <p className="text-xs text-dark-400 mt-0.5">
+                React + Go Starter Template
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">
-              Base Project
-            </h3>
-            <p className="text-xs text-dark-400 mt-0.5">
-              React + Go Starter Template
+          <div className="border-t border-dark-600/40 pt-3 space-y-1.5">
+            <p className="text-xs text-dark-400">
+              Initiator Developer by{" "}
+              <a
+                href="https://github.com/jefripunza"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-500 hover:text-accent-300 transition-colors underline underline-offset-2"
+              >
+                jefripunza
+              </a>
+            </p>
+            <p className="text-xs text-dark-400">
+              Open source &middot;{" "}
+              <a
+                href="https://github.com/omni-ce/omni-ce-react-go"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-500 hover:text-accent-300 transition-colors underline underline-offset-2"
+              >
+                Built with Go + React + TailwindCSS
+              </a>
             </p>
           </div>
         </div>
-        <div className="border-t border-dark-600/40 pt-3 space-y-1.5">
-          <p className="text-xs text-dark-400">
-            Initiator Developer by{" "}
-            <a
-              href="https://github.com/jefripunza"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-500 hover:text-accent-300 transition-colors underline underline-offset-2"
-            >
-              jefripunza
-            </a>
-          </p>
-          <p className="text-xs text-dark-400">
-            Open source &middot;{" "}
-            <a
-              href="https://github.com/omni-ce/omni-ce-react-go"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-500 hover:text-accent-300 transition-colors underline underline-offset-2"
-            >
-              Built with Go + React + TailwindCSS
-            </a>
-          </p>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

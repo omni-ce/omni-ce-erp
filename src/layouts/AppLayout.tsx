@@ -30,7 +30,11 @@ import {
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
 import { cn } from "@/lib/utils";
-import { VITE_FORCE_LOGIN } from "@/environment";
+import {
+  VITE_APP_NAME,
+  VITE_FORCE_LOGIN,
+  VITE_HIDE_DOCUMENTATION,
+} from "@/environment";
 
 export interface ISidebarLink extends Omit<Partial<RouteObject>, "children"> {
   show_hr?: boolean;
@@ -242,7 +246,9 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
     const checkAuth = async () => {
       const { isValid, rules } = await validateToken();
       if (!isValid) {
-        navigate(auth_login_navigate, { replace: true });
+        navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, {
+          replace: true,
+        });
         return;
       }
       if (rules) {
@@ -416,7 +422,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
                   </div>
                   <div className="min-w-0">
                     <h1 className="text-base font-bold text-foreground tracking-tight truncate">
-                      Base Project
+                      {VITE_APP_NAME}
                     </h1>
                     <p className="text-[10px] text-dark-400 truncate">
                       {version}
@@ -541,19 +547,23 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
           </Link>
 
           {/* Docs */}
-          <button
-            onClick={() => window.open("/doc", "_blank", "noopener,noreferrer")}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-dark-400 hover:text-foreground hover:bg-dark-800 transition-all border border-transparent ${effectiveCollapsed && !isMobileOpen ? "justify-center" : ""}`}
-            title={language({ id: "Dokumen", en: "Documentation" })}
-          >
-            <IconComponent
-              iconName="Ri/RiFileTextLine"
-              className="w-4.5 h-4.5 shrink-0"
-            />
-            {(!effectiveCollapsed || isMobileOpen) && (
-              <span>{language({ id: "Dokumen", en: "Documentation" })}</span>
-            )}
-          </button>
+          {VITE_HIDE_DOCUMENTATION && (
+            <button
+              onClick={() =>
+                window.open("/doc", "_blank", "noopener,noreferrer")
+              }
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-dark-400 hover:text-foreground hover:bg-dark-800 transition-all border border-transparent ${effectiveCollapsed && !isMobileOpen ? "justify-center" : ""}`}
+              title={language({ id: "Dokumen", en: "Documentation" })}
+            >
+              <IconComponent
+                iconName="Ri/RiFileTextLine"
+                className="w-4.5 h-4.5 shrink-0"
+              />
+              {(!effectiveCollapsed || isMobileOpen) && (
+                <span>{language({ id: "Dokumen", en: "Documentation" })}</span>
+              )}
+            </button>
+          )}
 
           {/* Logout */}
           <button

@@ -6,6 +6,7 @@ import AppIconSvg from "@/assets/react_go.svg";
 import { useRuleStore } from "@/stores/ruleStore";
 import { IconComponent } from "@/components/ui/IconSelector";
 import DynamicForm, { type DynamicFormField } from "@/components/DynamicForm";
+import { VITE_APP_NAME } from "@/environment";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -72,7 +73,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-foreground tracking-tight">
-              Base Project
+              {VITE_APP_NAME}
             </h1>
             <p className="text-xs text-dark-400">
               {language({ id: "Dasbor Admin", en: "Admin Dashboard" })}
