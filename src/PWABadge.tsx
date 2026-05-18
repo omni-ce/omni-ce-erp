@@ -36,27 +36,32 @@ function PWABadge() {
   return (
     <div className="PWABadge" role="alert" aria-labelledby="toast-message">
       {needRefresh && (
-        <div className="PWABadge-toast">
-          <div className="PWABadge-message">
-            <span id="toast-message">
-              New content available, click on reload button to update.
-              {(() => {
-                updateServiceWorker(true);
-                return <Fragment></Fragment>;
-              })()}
-            </span>
+        <div className="fixed inset-0 z-99999 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
+          <div className="flex flex-col items-center gap-5 p-8 bg-dark-900/90 border border-dark-800 rounded-2xl shadow-2xl backdrop-blur-md max-w-xs w-full text-center">
+            {/* Logo Loader */}
+            <div className="relative w-14 h-14 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border-4 border-accent-500/20"></div>
+              <div className="absolute inset-0 rounded-full border-4 border-t-accent-500 border-r-accent-500 animate-spin"></div>
+              {/* Central glowing pulse dot */}
+              <div className="w-3.5 h-3.5 rounded-full bg-accent-500 animate-pulse"></div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 mt-2">
+              <span
+                id="toast-message"
+                className="text-white font-bold text-base tracking-wide block"
+              >
+                Updating Application
+                {(() => {
+                  updateServiceWorker(true);
+                  return <Fragment></Fragment>;
+                })()}
+              </span>
+              <span className="text-dark-300 text-xs font-medium tracking-wider uppercase animate-pulse">
+                Auto Refresh ...
+              </span>
+            </div>
           </div>
-          {/* <div className="PWABadge-buttons">
-            <button
-              className="PWABadge-toast-button"
-              onClick={() => updateServiceWorker(true)}
-            >
-              Reload
-            </button>
-            <button className="PWABadge-toast-button" onClick={() => close()}>
-              Close
-            </button>
-          </div> */}
         </div>
       )}
     </div>
