@@ -793,7 +793,12 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
   };
 
   const isFormValid = useCallback(() => {
-    return isDynamicFormValid(filteredFields, formData, editingRow, fieldErrors);
+    return isDynamicFormValid(
+      filteredFields,
+      formData,
+      editingRow,
+      fieldErrors,
+    );
   }, [filteredFields, formData, fieldErrors, editingRow]);
 
   const handleSave = async () => {
@@ -817,13 +822,56 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
         }
 
         if (field.type === "array") {
-          payload[field.key] = formData[field.key] ?? [];
+          const rawArray = (formData[field.key] ?? []) as Record<
+            string,
+            unknown
+          >[];
+          if (Array.isArray(rawArray) && field.children) {
+            const convertedArray = rawArray.map((item) => {
+              const newItem = { ...item };
+              for (const child of field.children as PaginationField<F>[]) {
+                const childKey = (child as DynamicFormFieldNormal).key;
+                if (childKey) {
+                  const val = newItem[childKey];
+                  if (child.type === "number") {
+                    if (val === "" || val === undefined || val === null) {
+                      newItem[childKey] = null;
+                    } else {
+                      newItem[childKey] = Number(val);
+                    }
+                  } else if (child.type === "select") {
+                    if (typeof val === "string" && /^(0|[1-9]\d*)$/.test(val)) {
+                      newItem[childKey] = Number(val);
+                    }
+                  }
+                }
+              }
+              return newItem;
+            });
+            payload[field.key] = convertedArray;
+          } else {
+            payload[field.key] = rawArray;
+          }
         } else {
           const fieldKey = (field as DynamicFormFieldNormal).key;
-          payload[fieldKey] =
-            typeof formData[fieldKey] === "string"
-              ? formData[fieldKey].trim()
-              : formData[fieldKey];
+          const rawVal = formData[fieldKey];
+          if (field.type === "number") {
+            if (rawVal === "" || rawVal === undefined || rawVal === null) {
+              payload[fieldKey] = null;
+            } else {
+              payload[fieldKey] = Number(rawVal);
+            }
+          } else if (field.type === "select") {
+            if (typeof rawVal === "string" && /^(0|[1-9]\d*)$/.test(rawVal)) {
+              payload[fieldKey] = Number(rawVal);
+            } else {
+              payload[fieldKey] =
+                typeof rawVal === "string" ? rawVal.trim() : rawVal;
+            }
+          } else {
+            payload[fieldKey] =
+              typeof rawVal === "string" ? rawVal.trim() : rawVal;
+          }
 
           if (field.type === "weight") {
             const unitKey = `${fieldKey}_unit_id`;
