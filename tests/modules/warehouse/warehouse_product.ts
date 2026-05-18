@@ -23,6 +23,7 @@ async function WarehouseProduct(page: Page) {
     "Macbook",
     true,
     "Box",
+    2,
     "Pcs",
   );
 
@@ -38,6 +39,7 @@ const insertNewWarehouseProduct = async (
   product_search: string,
   is_converted: boolean,
   unit_in_search: string,
+  out_conversion_qty: number,
   unit_out_search: string,
 ) => {
   // click button add
@@ -55,6 +57,13 @@ const insertNewWarehouseProduct = async (
 
     // select unit_in
     await selectSearchOption(page, "unit_in", unit_in_search);
+
+    // input out_conversion_qty
+    await inputFill(
+      page,
+      "#field-out_conversion_qty",
+      String(out_conversion_qty),
+    );
 
     // select unit_out
     await selectSearchOption(page, "unit_out", unit_out_search);
