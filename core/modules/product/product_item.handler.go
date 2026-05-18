@@ -7,7 +7,6 @@ import (
 	product "react-go/core/modules/product/model"
 	"react-go/core/types"
 	"react-go/core/variable"
-	"strconv"
 	"strings"
 
 	master_data "react-go/core/modules/master_data/model"
@@ -27,27 +26,19 @@ func ItemCreate(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID   int    `json:"category_id" validate:"required"`
-		TypeID       int    `json:"type_id" validate:"required"`
-		BrandID      int    `json:"brand_id" validate:"required"`
-		VariantID    int    `json:"variant_id" validate:"required"`
-		MemoryID     int    `json:"memory_id"`
-		ColorID      int    `json:"color_id" validate:"required"`
-		ConditionID  int    `json:"condition_id" validate:"required"`
-		Weight       string `json:"weight" validate:"required"`
-		WeightUnitID int    `json:"weight_unit_id" validate:"required"`
-		SKU          string `json:"sku" validate:"required"`
+		CategoryID   int     `json:"category_id" validate:"required"`
+		TypeID       int     `json:"type_id" validate:"required"`
+		BrandID      int     `json:"brand_id" validate:"required"`
+		VariantID    int     `json:"variant_id" validate:"required"`
+		MemoryID     int     `json:"memory_id"`
+		ColorID      int     `json:"color_id" validate:"required"`
+		ConditionID  int     `json:"condition_id" validate:"required"`
+		Weight       float64 `json:"weight" validate:"required"`
+		WeightUnitID int     `json:"weight_unit_id" validate:"required"`
+		SKU          string  `json:"sku" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
-	}
-
-	weight, err := strconv.ParseFloat(body.Weight, 64)
-	if err != nil {
-		return dto.BadRequest(c, types.Language{
-			Id: "Berat tidak valid",
-			En: "Invalid weight",
-		}, nil)
 	}
 
 	names := make([]string, 0)
@@ -169,7 +160,7 @@ func ItemCreate(c *fiber.Ctx) error {
 		MemoryID:     memoryID,
 		ColorID:      colorID,
 		ConditionID:  uint(body.ConditionID),
-		Weight:       weight,
+		Weight:       body.Weight,
 		WeightUnitID: uint(body.WeightUnitID),
 		SKU:          body.SKU,
 		CreatedBy:    currentUser.ID,
@@ -310,14 +301,16 @@ func ItemEdit(c *fiber.Ctx) error {
 	}
 
 	var body struct {
-		CategoryID  int    `json:"category_id" validate:"required"`
-		TypeID      int    `json:"type_id" validate:"required"`
-		BrandID     int    `json:"brand_id" validate:"required"`
-		VariantID   int    `json:"variant_id" validate:"required"`
-		MemoryID    int    `json:"memory_id"`
-		ColorID     int    `json:"color_id" validate:"required"`
-		ConditionID int    `json:"condition_id" validate:"required"`
-		SKU         string `json:"sku" validate:"required"`
+		CategoryID   int     `json:"category_id" validate:"required"`
+		TypeID       int     `json:"type_id" validate:"required"`
+		BrandID      int     `json:"brand_id" validate:"required"`
+		VariantID    int     `json:"variant_id" validate:"required"`
+		MemoryID     int     `json:"memory_id"`
+		ColorID      int     `json:"color_id" validate:"required"`
+		ConditionID  int     `json:"condition_id" validate:"required"`
+		Weight       float64 `json:"weight" validate:"required"`
+		WeightUnitID int     `json:"weight_unit_id" validate:"required"`
+		SKU          string  `json:"sku" validate:"required"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
@@ -367,6 +360,8 @@ func ItemEdit(c *fiber.Ctx) error {
 	}
 
 	existing.ConditionID = uint(body.ConditionID)
+	existing.Weight = body.Weight
+	existing.WeightUnitID = uint(body.WeightUnitID)
 
 	existing.SKU = body.SKU
 	existing.UpdatedBy = currentUser.ID

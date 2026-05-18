@@ -845,6 +845,17 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
                     if (typeof val === "string" && /^(0|[1-9]\d*)$/.test(val)) {
                       newItem[childKey] = Number(val);
                     }
+                  } else if (child.type === "weight") {
+                    if (val === "" || val === undefined || val === null) {
+                      newItem[childKey] = null;
+                    } else {
+                      newItem[childKey] = Number(val);
+                    }
+                    const childUnitKey = `${childKey}_unit_id`;
+                    const childUnitVal = newItem[childUnitKey];
+                    if (typeof childUnitVal === "string" && /^(0|[1-9]\d*)$/.test(childUnitVal)) {
+                      newItem[childUnitKey] = Number(childUnitVal);
+                    }
                   }
                 }
               }
@@ -858,6 +869,12 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
           const fieldKey = (field as DynamicFormFieldNormal).key;
           const rawVal = formData[fieldKey];
           if (field.type === "number") {
+            if (rawVal === "" || rawVal === undefined || rawVal === null) {
+              payload[fieldKey] = null;
+            } else {
+              payload[fieldKey] = Number(rawVal);
+            }
+          } else if (field.type === "weight") {
             if (rawVal === "" || rawVal === undefined || rawVal === null) {
               payload[fieldKey] = null;
             } else {
@@ -877,7 +894,14 @@ const Pagination = forwardRef(function Pagination<T, F = unknown>(
 
           if (field.type === "weight") {
             const unitKey = `${fieldKey}_unit_id`;
-            payload[unitKey] = formData[unitKey];
+            const unitVal = formData[unitKey];
+            if (typeof unitVal === "string" && /^(0|[1-9]\d*)$/.test(unitVal)) {
+              payload[unitKey] = Number(unitVal);
+            } else if (typeof unitVal === "number") {
+              payload[unitKey] = unitVal;
+            } else {
+              payload[unitKey] = unitVal === "" || unitVal === undefined || unitVal === null ? null : unitVal;
+            }
           }
         }
       }
