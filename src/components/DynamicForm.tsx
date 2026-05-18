@@ -154,6 +154,7 @@ interface DynamicFormFieldChildren {
 export type DynamicFormField<T = unknown> = {
   label: string;
   col?: number;
+  row?: number;
   colMobile?: number;
   colTablet?: number;
   colLaptop?: number;
@@ -163,22 +164,14 @@ export type DynamicFormField<T = unknown> = {
 } & (DynamicFormFieldNormal<T> | DynamicFormFieldChildren);
 
 const getColClass = (field: DynamicFormField | DynamicFormFieldNormal) => {
-  const m =
-    (field as DynamicFormField).colMobile ??
+  const base =
     (field as DynamicFormField).col ??
+    (field as DynamicFormField).row ??
     12;
-  const t =
-    (field as DynamicFormField).colTablet ??
-    (field as DynamicFormField).col ??
-    12;
-  const l =
-    (field as DynamicFormField).colLaptop ??
-    (field as DynamicFormField).col ??
-    12;
-  const d =
-    (field as DynamicFormField).colDesktop ??
-    (field as DynamicFormField).col ??
-    12;
+  const m = (field as DynamicFormField).colMobile ?? base;
+  const t = (field as DynamicFormField).colTablet ?? base;
+  const l = (field as DynamicFormField).colLaptop ?? base;
+  const d = (field as DynamicFormField).colDesktop ?? base;
   return `${spanMap[m] || "col-span-12"} ${mdMap[t] || "md:col-span-12"} ${
     lgMap[l] || "lg:col-span-12"
   } ${xlMap[d] || "xl:col-span-12"}`;

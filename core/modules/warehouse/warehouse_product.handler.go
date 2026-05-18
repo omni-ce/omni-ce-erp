@@ -33,6 +33,10 @@ func ProductCreate(c *fiber.Ctx) error {
 		WarehouseLocationID string `json:"warehouse_location_id" validate:"required"`
 		ProductID           string `json:"product_id" validate:"required"`
 		Qty                 int    `json:"qty"`
+		IsConverted         bool   `json:"is_converted"`
+		UnitIn              string `json:"unit_in"`
+		OutConversionQty    int    `json:"out_conversion_qty"`
+		UnitOut             string `json:"unit_out"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
@@ -53,11 +57,38 @@ func ProductCreate(c *fiber.Ctx) error {
 		}, nil)
 	}
 
+	var unitInVal *uint
+	if body.UnitIn != "" && body.UnitIn != "0" {
+		ui, _ := strconv.Atoi(body.UnitIn)
+		if ui > 0 {
+			val := uint(ui)
+			unitInVal = &val
+		}
+	}
+
+	var unitOutVal *uint
+	if body.UnitOut != "" && body.UnitOut != "0" {
+		uo, _ := strconv.Atoi(body.UnitOut)
+		if uo > 0 {
+			val := uint(uo)
+			unitOutVal = &val
+		}
+	}
+
+	var outQtyVal *int
+	if body.OutConversionQty > 0 {
+		outQtyVal = &body.OutConversionQty
+	}
+
 	product := warehouse.WarehouseProduct{
 		WarehouseLocationID: uint(warehouseLocationId),
 		ProductID:           uint(productId),
 		Qty:                 body.Qty,
 		IsActive:            true,
+		IsConverted:         body.IsConverted,
+		UnitIn:              unitInVal,
+		OutConversionQty:    outQtyVal,
+		UnitOut:             unitOutVal,
 		CreatedBy:           currentUser.ID,
 		UpdatedBy:           currentUser.ID,
 	}
@@ -378,6 +409,10 @@ func ProductEdit(c *fiber.Ctx) error {
 		WarehouseLocationID string `json:"warehouse_location_id"`
 		ProductID           string `json:"product_id"`
 		Qty                 int    `json:"qty"`
+		IsConverted         *bool  `json:"is_converted"`
+		UnitIn              string `json:"unit_in"`
+		OutConversionQty    int    `json:"out_conversion_qty"`
+		UnitOut             string `json:"unit_out"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
@@ -419,6 +454,39 @@ func ProductEdit(c *fiber.Ctx) error {
 		updates["product_id"] = uint(productId)
 	}
 	updates["qty"] = body.Qty
+
+	if body.IsConverted != nil {
+		updates["is_converted"] = *body.IsConverted
+		if *body.IsConverted {
+			if body.UnitIn != "" && body.UnitIn != "0" {
+				ui, _ := strconv.Atoi(body.UnitIn)
+				if ui > 0 {
+					updates["unit_in"] = uint(ui)
+				}
+			} else {
+				updates["unit_in"] = nil
+			}
+
+			if body.UnitOut != "" && body.UnitOut != "0" {
+				uo, _ := strconv.Atoi(body.UnitOut)
+				if uo > 0 {
+					updates["unit_out"] = uint(uo)
+				}
+			} else {
+				updates["unit_out"] = nil
+			}
+
+			if body.OutConversionQty > 0 {
+				updates["out_conversion_qty"] = body.OutConversionQty
+			} else {
+				updates["out_conversion_qty"] = nil
+			}
+		} else {
+			updates["unit_in"] = nil
+			updates["out_conversion_qty"] = nil
+			updates["unit_out"] = nil
+		}
+	}
 
 	if err := variable.Db.
 		Model(&existing).

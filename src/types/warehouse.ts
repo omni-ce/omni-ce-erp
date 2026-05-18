@@ -42,6 +42,10 @@ export interface WarehouseProduct {
   product_brand_logo: string;
   qty: number;
   is_active: boolean;
+  is_converted?: boolean;
+  unit_in?: number;
+  out_conversion_qty?: number;
+  unit_out?: number;
 }
 
 export interface WarehouseHistory {

@@ -17,6 +17,11 @@ type WarehouseProduct struct {
 	Qty      int  `json:"qty" gorm:"type:integer;not null"`
 	IsActive bool `json:"is_active" gorm:"default:true"`
 
+	IsConverted      bool  `json:"is_converted" gorm:"type:boolean;default:false"`
+	UnitIn           *uint `json:"unit_in" gorm:"type:bigint;default:null"`
+	OutConversionQty *int  `json:"out_conversion_qty" gorm:"type:integer;default:null"`
+	UnitOut          *uint `json:"unit_out" gorm:"type:bigint;default:null"`
+
 	// relations
 	WarehouseLocation WarehouseLocation   `json:"warehouse_location" gorm:"foreignKey:WarehouseLocationID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	Product           product.ProductItem `json:"product" gorm:"foreignKey:ProductID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
@@ -39,6 +44,10 @@ func (s *WarehouseProduct) Map() map[string]any {
 		"product_id":            s.ProductID,
 		"qty":                   s.Qty,
 		"is_active":             s.IsActive,
+		"is_converted":          s.IsConverted,
+		"unit_in":               s.UnitIn,
+		"out_conversion_qty":    s.OutConversionQty,
+		"unit_out":              s.UnitOut,
 		"created_at":            s.CreatedAt,
 		"updated_at":            s.UpdatedAt,
 	}

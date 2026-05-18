@@ -115,16 +115,19 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         label: language({ id: "Konversi Unit", en: "Unit Conversion" }),
         type: "switch",
         booleanDefault: false,
-        row: 4,
+        row: 3,
       },
       {
         key: "unit_in",
-        label: language({ id: "Unit Masuk", en: "Unit In" }),
+        label: language({
+          id: "Unit Masuk (per satuan)",
+          en: "Unit In (per unit)",
+        }),
         type: "select",
         required: true,
         selectOptions: "units",
         showOnTrue: "is_converted",
-        row: 8,
+        row: 3,
         selectFormat: (item: unknown) => {
           const unit = item as UnitOption;
           return {
@@ -149,7 +152,7 @@ export default function WarehouseProductPage({ ruleKey }: Props) {
         type: "number",
         required: true,
         showOnTrue: "is_converted",
-        row: 9,
+        row: 3,
       },
       {
         key: "unit_out",
