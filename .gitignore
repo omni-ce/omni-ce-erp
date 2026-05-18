@@ -43,6 +43,7 @@ tsconfig.test.tsbuildinfo
 
 react-go
 main
+app
 
 # Playwright
 app_back_code.txt

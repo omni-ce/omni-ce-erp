@@ -49,7 +49,7 @@ function PWABadge() {
             <div className="flex flex-col gap-1.5 mt-2">
               <span
                 id="toast-message"
-                className="text-white font-bold text-base tracking-wide block"
+                className="text-foreground font-bold text-base tracking-wide block"
               >
                 Updating Application
                 {(() => {
