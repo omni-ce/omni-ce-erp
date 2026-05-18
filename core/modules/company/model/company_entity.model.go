@@ -12,7 +12,7 @@ type CompanyEntity struct {
 	ID          uint   `json:"id" gorm:"autoIncrement;primaryKey"`
 	Logo        string `json:"logo" gorm:"type:varchar(255);not null"`
 	Name        string `json:"name" gorm:"type:varchar(255);not null"`
-	NpwpCode    string `json:"npwp_code" gorm:"type:varchar(255);not null"`
+	NpwpCode    int    `json:"npwp_code" gorm:"type:integer;not null"`
 	IsTaxPayer  bool   `json:"is_taxpayer" gorm:"type:boolean;not null"`
 	NpwpAlias   string `json:"npwp_alias" gorm:"type:varchar(255);not null"`
 	Address     string `json:"address" gorm:"type:text;not null"`

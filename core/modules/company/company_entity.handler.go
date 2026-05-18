@@ -24,7 +24,7 @@ func EntityCreate(c *fiber.Ctx) error {
 	var body struct {
 		Logo        string `json:"logo" validate:"required"`
 		Name        string `json:"name" validate:"required"`
-		NpwpCode    string `json:"npwp_code" validate:"required"`
+		NpwpCode    int    `json:"npwp_code" validate:"required"`
 		IsTaxPayer  bool   `json:"is_taxpayer"`
 		NpwpAlias   string `json:"npwp_alias"`
 		Address     string `json:"address" validate:"required"`
@@ -132,7 +132,7 @@ func EntityEdit(c *fiber.Ctx) error {
 	var body struct {
 		Logo        string `json:"logo"`
 		Name        string `json:"name"`
-		NpwpCode    string `json:"npwp_code"`
+		NpwpCode    int    `json:"npwp_code"`
 		IsTaxPayer  *bool  `json:"is_taxpayer"`
 		NpwpAlias   string `json:"npwp_alias"`
 		Address     string `json:"address"`
@@ -162,7 +162,7 @@ func EntityEdit(c *fiber.Ctx) error {
 	if body.Name != "" {
 		updates["name"] = body.Name
 	}
-	if body.NpwpCode != "" {
+	if body.NpwpCode != 0 {
 		updates["npwp_code"] = body.NpwpCode
 	}
 	if body.IsTaxPayer != nil {

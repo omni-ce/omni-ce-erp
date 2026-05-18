@@ -94,15 +94,15 @@ func Create(c *fiber.Ctx) error {
 		Password string `json:"password" validate:"required,min=8,max=50"`
 		Address  string `json:"address" validate:"required"`
 		Roles    []struct {
-			DivisionID string `json:"division_id"`
-			RoleID     string `json:"role_id"`
+			DivisionID int `json:"division_id"`
+			RoleID     int `json:"role_id"`
 		} `json:"roles" validate:"required,min=1"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
 		return dto.BodyBadRequest(c, err)
 	}
 
-	roleIds := make([]string, 0)
+	roleIds := make([]int, 0)
 	for _, r := range body.Roles {
 		roleIds = append(roleIds, r.RoleID)
 	}
@@ -309,8 +309,8 @@ func Edit(c *fiber.Ctx) error {
 		Avatar   string `json:"avatar"`
 		Address  string `json:"address"`
 		Roles    []struct {
-			DivisionID string `json:"division_id"`
-			RoleID     string `json:"role_id"`
+			DivisionID int `json:"division_id"`
+			RoleID     int `json:"role_id"`
 		} `json:"roles"`
 	}
 	if err := function.RequestBody(c, &body); err != nil {
@@ -334,7 +334,7 @@ func Edit(c *fiber.Ctx) error {
 		newAvatar = ""
 	}
 
-	roleIds := make([]string, 0)
+	roleIds := make([]int, 0)
 	for _, r := range body.Roles {
 		roleIds = append(roleIds, r.RoleID)
 	}
