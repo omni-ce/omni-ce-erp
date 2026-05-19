@@ -8,6 +8,9 @@
 
 # Objectives
 
+- SKU product di generate
+- Menu pembelian belum ada
+- Supplier wajib pajak
 - Warehouse with history
 - Store with history
 - POS
