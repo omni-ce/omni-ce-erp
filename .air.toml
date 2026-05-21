@@ -18,6 +18,7 @@ exclude_dir = [
     "test-results",
     "playwright-report",
     "tests",
+    "erd.*",
 ]
 exclude_regex = ["_test\\.go"]
 exclude_unchanged = true

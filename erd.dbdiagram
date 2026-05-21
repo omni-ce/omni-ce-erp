@@ -99,26 +99,26 @@
       {
         "name": "unit",
         "schemaName": "public",
-        "x": 553.2015994810394,
-        "y": -246.85206995722962
+        "x": 1994.6680833817745,
+        "y": 4902.474471762574
       },
       {
         "name": "product_category",
         "schemaName": "public",
-        "x": 925.3159823827032,
-        "y": 1791.149328227263
+        "x": 927.2456698827032,
+        "y": 1792.2953373861635
       },
       {
         "name": "product_brand",
         "schemaName": "public",
-        "x": 925.3159823827032,
-        "y": 2557.4790547561925
+        "x": 927.2456698827032,
+        "y": 2556.333045597292
       },
       {
         "name": "product_color",
         "schemaName": "public",
-        "x": 925.0525546483282,
-        "y": 3853.2933979582863
+        "x": 926.9822421483282,
+        "y": 3854.2833637580056
       },
       {
         "name": "product_condition",
@@ -129,62 +129,62 @@
       {
         "name": "product_memory",
         "schemaName": "public",
-        "x": 925.0525546483282,
+        "x": 926.9822421483282,
         "y": 3526.406862090034
       },
       {
         "name": "product_type",
         "schemaName": "public",
-        "x": 925.3159823827032,
-        "y": 2160.723877929482
+        "x": 927.2456698827032,
+        "y": 2213.6122006127407
       },
       {
         "name": "product_variant",
         "schemaName": "public",
-        "x": 925.3159823827032,
-        "y": 2954.4443361228714
+        "x": 927.2456698827032,
+        "y": 2955.590345281772
       },
       {
         "name": "product_item",
         "schemaName": "public",
         "x": 926.9822421483282,
-        "y": 4651.76513266489
+        "y": 4649.80506809566
       },
       {
         "name": "product_item_image",
         "schemaName": "public",
-        "x": 4347.68212890625,
-        "y": 73
+        "x": 1589.0430496609508,
+        "y": 4618.105847555031
       },
       {
         "name": "supplier_entity",
         "schemaName": "public",
-        "x": 1927.5542409240204,
-        "y": 4190.304864033157
+        "x": 1589.0430496609508,
+        "y": 3028.746854797134
       },
       {
         "name": "supplier_product",
         "schemaName": "public",
-        "x": 4347.68212890625,
-        "y": 375
+        "x": 1589.0430496609508,
+        "y": 3533.064852798798
       },
       {
         "name": "warehouse_location",
         "schemaName": "public",
-        "x": 2945.30322265625,
-        "y": 1632
+        "x": 1589.0430496609508,
+        "y": 1852.0530083933381
       },
       {
         "name": "warehouse_product",
         "schemaName": "public",
-        "x": 4347.68212890625,
-        "y": 710
+        "x": 1589.0430496609508,
+        "y": 2320.302520351332
       },
       {
         "name": "warehouse_history",
         "schemaName": "public",
-        "x": 4918.16357421875,
-        "y": 32
+        "x": 3825.3676647666575,
+        "y": 1607.6592182797624
       }
     ],
     "tableGroupCollapseStates": [],
@@ -367,15 +367,20 @@
         "secondTableName": "notification",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.56933678423752,
-            "y": 106
+            "x": -20,
+            "y": 131
           },
           {
             "x": -48.56933678423752,
-            "y": 999.9105365153586
+            "y": 131
+          },
+          {
+            "x": -48.56933678423752,
+            "y": 1224.51592295801
           }
         ]
       },
@@ -396,12 +401,16 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.755424790873974,
-            "y": 90
+            "x": -20,
+            "y": 70
           },
           {
             "x": -48.755424790873974,
-            "y": 1063.9105365153587
+            "y": 70
+          },
+          {
+            "x": -48.755424790873974,
+            "y": 1288.51592295801
           }
         ]
       },
@@ -418,14 +427,23 @@
         "secondTableName": "role_division",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.50810409553077,
-            "y": 106
+            "x": -20,
+            "y": 131
           },
           {
             "x": -48.50810409553077,
-            "y": 1466.0795102771926
+            "y": 131
+          },
+          {
+            "x": -48.50810409553077,
+            "y": 1392.8821854281186
+          },
+          {
+            "x": 488.6964535489713,
+            "y": 1392.8821854281186
           }
         ]
       },
@@ -442,18 +460,23 @@
         "secondTableName": "role_division",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.785595644728176,
-            "y": 98
+            "x": -20,
+            "y": 130
           },
           {
             "x": -47.785595644728176,
-            "y": 1690.0043909871595
+            "y": 130
+          },
+          {
+            "x": -47.785595644728176,
+            "y": 1392.3284122955831
           },
           {
             "x": 488.6964535489712,
-            "y": 1690.0043909871595
+            "y": 1392.3284122955831
           }
         ]
       },
@@ -474,12 +497,12 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": 456.9726600246181,
+            "x": 433.20197696128946,
             "y": 1529.779800679973
           },
           {
-            "x": 456.9726600246181,
-            "y": 1184.529047373334
+            "x": 433.20197696128946,
+            "y": 1123.806267926289
           }
         ]
       },
@@ -496,18 +519,23 @@
         "secondTableName": "role",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.03730111414444,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
             "x": -48.03730111414444,
-            "y": 1329.3743094822448
+            "y": 130.5
+          },
+          {
+            "x": -48.03730111414444,
+            "y": 1391.8743094822448
           },
           {
             "x": 488.6964535489712,
-            "y": 1329.3743094822448
+            "y": 1391.8743094822448
           }
         ]
       },
@@ -524,18 +552,23 @@
         "secondTableName": "role",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.17832380764327,
-            "y": 98
+            "x": -20,
+            "y": 131
           },
           {
             "x": -48.17832380764327,
-            "y": 1329.0335656051564
+            "y": 131
+          },
+          {
+            "x": -48.17832380764327,
+            "y": 1391.9460925779047
           },
           {
             "x": 488.6964535489712,
-            "y": 1329.0335656051564
+            "y": 1391.9460925779047
           }
         ]
       },
@@ -624,10 +657,15 @@
         "secondTableName": "company_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 150
+          },
+          {
             "x": -48.151632861519374,
-            "y": 98
+            "y": 150
           },
           {
             "x": -48.151632861519374,
@@ -648,10 +686,15 @@
         "secondTableName": "company_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 130.5
+          },
+          {
             "x": -48.31239037704984,
-            "y": 98
+            "y": 130.5
           },
           {
             "x": -48.31239037704984,
@@ -715,10 +758,15 @@
         "secondTableName": "company_branch",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 130.5
+          },
+          {
             "x": -48.2056562011706,
-            "y": 98
+            "y": 130.5
           },
           {
             "x": -48.2056562011706,
@@ -743,14 +791,19 @@
         "secondTableName": "company_branch",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.96845737400935,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
             "x": -47.96845737400935,
-            "y": 1392.541464615
+            "y": 130.5
+          },
+          {
+            "x": -47.96845737400935,
+            "y": 1392.5414646149998
           }
         ]
       },
@@ -791,15 +844,24 @@
         "secondTableName": "dashboard_widget",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.4163982449561,
-            "y": 106
+            "x": -20,
+            "y": 130
           },
           {
             "x": -48.4163982449561,
-            "y": 1686.1157861822192
+            "y": 130
+          },
+          {
+            "x": -48.4163982449561,
+            "y": 2031.2991088675735
+          },
+          {
+            "x": 488.69645354897125,
+            "y": 2031.2991088675735
           }
         ]
       },
@@ -816,19 +878,24 @@
         "secondTableName": "dashboard_widget",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.63368159442956,
-            "y": 98
+            "x": -20,
+            "y": 130
           },
           {
             "x": -47.63368159442956,
-            "y": 2584.826880191939
+            "y": 130
+          },
+          {
+            "x": -47.63368159442956,
+            "y": 2030.7959583542656
           },
           {
             "x": 488.6964535489713,
-            "y": 2584.826880191939
+            "y": 2030.7959583542656
           }
         ]
       },
@@ -845,14 +912,19 @@
         "secondTableName": "product_category",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.85307901962352,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
             "x": -47.85307901962352,
-            "y": 2031.149328227263
+            "y": 130.5
+          },
+          {
+            "x": -47.85307901962352,
+            "y": 2032.2953373861635
           }
         ]
       },
@@ -869,17 +941,22 @@
         "secondTableName": "product_category",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 130
+          },
+          {
             "x": -47.739122397717665,
-            "y": 98
+            "y": 130
           },
           {
             "x": -47.739122397717665,
             "y": 2030.9348071553163
           },
           {
-            "x": 905.3159823827032,
+            "x": 907.2456698827032,
             "y": 2030.9348071553163
           }
         ]
@@ -897,14 +974,23 @@
         "secondTableName": "product_brand",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.654973956000276,
-            "y": 98
+            "x": -20,
+            "y": 130
           },
           {
-            "x": -48.654973956000276,
-            "y": 2797.4790547561925
+            "x": -48.34125586682558,
+            "y": 130
+          },
+          {
+            "x": -48.34125586682558,
+            "y": 2030.9843078160725
+          },
+          {
+            "x": 907.2456698827032,
+            "y": 2030.9843078160725
           }
         ]
       },
@@ -921,18 +1007,23 @@
         "secondTableName": "product_brand",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.00599998455948,
-            "y": 98
+            "x": -20,
+            "y": 131
           },
           {
-            "x": -48.00599998455948,
-            "y": 2798.2605365944237
+            "x": -47.79645214913205,
+            "y": 131
           },
           {
-            "x": 905.3159823827032,
-            "y": 2798.2605365944237
+            "x": -47.79645214913205,
+            "y": 2031.7828560100663
+          },
+          {
+            "x": 907.2456698827032,
+            "y": 2031.7828560100663
           }
         ]
       },
@@ -949,14 +1040,23 @@
         "secondTableName": "product_color",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.42081452384497,
-            "y": 106
+            "x": -20,
+            "y": 131
           },
           {
-            "x": -47.42081452384497,
-            "y": 3437
+            "x": -48.389129401508285,
+            "y": 131
+          },
+          {
+            "x": -48.389129401508285,
+            "y": 2031.5699988140823
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2031.5699988140823
           }
         ]
       },
@@ -976,68 +1076,86 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.15464788277143,
-            "y": 106
+            "x": -20,
+            "y": 130.5
           },
           {
-            "x": -48.15464788277143,
-            "y": 4092.930516173027
+            "x": -48.35000000000002,
+            "y": 130.5
           },
           {
-            "x": 905.0525546483282,
-            "y": 4092.930516173027
-          }
-        ]
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "user",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "created_by"
-        ],
-        "secondTableName": "product_condition",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": [
-          {
-            "x": -47.97227438193545,
-            "y": 106
-          },
-          {
-            "x": -47.97227438193545,
-            "y": 3772
-          }
-        ]
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "user",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "updated_by"
-        ],
-        "secondTableName": "product_condition",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": [
-          {
-            "x": -48.48653457722099,
-            "y": 98
-          },
-          {
-            "x": -48.48653457722099,
-            "y": 4420.391781476102
+            "x": -48.35000000000002,
+            "y": 2030.6423949234766
           },
           {
             "x": 906.9822421483282,
-            "y": 4420.391781476102
+            "y": 2030.6423949234766
+          }
+        ]
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "user",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "created_by"
+        ],
+        "secondTableName": "product_condition",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130.5
+          },
+          {
+            "x": -48.44905664832811,
+            "y": 130.5
+          },
+          {
+            "x": -48.44905664832811,
+            "y": 2031.2004207338764
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2031.2004207338764
+          }
+        ]
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "user",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "updated_by"
+        ],
+        "secondTableName": "product_condition",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 131
+          },
+          {
+            "x": -47.99693018301082,
+            "y": 131
+          },
+          {
+            "x": -47.99693018301082,
+            "y": 2031.8275443056025
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2031.8275443056025
           }
         ]
       },
@@ -1054,14 +1172,23 @@
         "secondTableName": "product_memory",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.62481074969833,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
-            "x": -47.62481074969833,
-            "y": 3628.2749538842572
+            "x": -47.71253174601594,
+            "y": 130.5
+          },
+          {
+            "x": -47.71253174601594,
+            "y": 2030.8355646208893
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2030.8355646208893
           }
         ]
       },
@@ -1078,18 +1205,23 @@
         "secondTableName": "product_memory",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.950697255476086,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
-            "x": -47.950697255476086,
-            "y": 3733.9672182383483
+            "x": -48.34728272289408,
+            "y": 130.5
           },
           {
-            "x": 905.0525546483282,
-            "y": 3733.9672182383483
+            "x": -48.34728272289408,
+            "y": 2030.942875242356
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2030.942875242356
           }
         ]
       },
@@ -1130,17 +1262,22 @@
         "secondTableName": "product_type",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 130
+          },
+          {
             "x": -47.68434981666559,
-            "y": 98
+            "y": 130
           },
           {
             "x": -47.68434981666559,
             "y": 2030.4271655247862
           },
           {
-            "x": 905.3159823827032,
+            "x": 907.2456698827032,
             "y": 2030.4271655247862
           }
         ]
@@ -1158,17 +1295,22 @@
         "secondTableName": "product_type",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
+            "x": -20,
+            "y": 131
+          },
+          {
             "x": -47.621306049018926,
-            "y": 98
+            "y": 131
           },
           {
             "x": -47.621306049018926,
             "y": 2030.5116788429946
           },
           {
-            "x": 905.3159823827032,
+            "x": 907.2456698827032,
             "y": 2030.5116788429946
           }
         ]
@@ -1189,11 +1331,11 @@
         "checkPoints": [
           {
             "x": 1224.89271585523,
-            "y": 2200.723877929482
+            "y": 2253.6122006127407
           },
           {
             "x": 1224.89271585523,
-            "y": 3034.4443361228714
+            "y": 3035.590345281772
           }
         ]
       },
@@ -1228,12 +1370,20 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.03324685398087,
-            "y": 98
+            "x": -20,
+            "y": 130.5
           },
           {
-            "x": -48.03324685398087,
-            "y": 3258.4443361228714
+            "x": -48.35000000000002,
+            "y": 130.5
+          },
+          {
+            "x": -48.35000000000002,
+            "y": 2030.9404527868483
+          },
+          {
+            "x": 907.2456698827032,
+            "y": 2030.9404527868483
           }
         ]
       },
@@ -1253,16 +1403,20 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.953594927221616,
-            "y": 106
+            "x": -20,
+            "y": 130.5
           },
           {
-            "x": -47.953594927221616,
-            "y": 3258.442227739873
+            "x": -47.82499999999999,
+            "y": 130.5
           },
           {
-            "x": 905.3159823827032,
-            "y": 3258.442227739873
+            "x": -47.82499999999999,
+            "y": 2029.683351085605
+          },
+          {
+            "x": 907.2456698827032,
+            "y": 2029.683351085605
           }
         ]
       },
@@ -1306,11 +1460,11 @@
         "checkPoints": [
           {
             "x": 1369.4347444393475,
-            "y": 2216.723877929482
+            "y": 2269.6122006127407
           },
           {
             "x": 1369.4347444393475,
-            "y": 4763.76513266489
+            "y": 4761.80506809566
           }
         ]
       },
@@ -1449,12 +1603,12 @@
         "secondRelation": "*",
         "checkPoints": [
           {
-            "x": 852.5518723811259,
-            "y": -190.85206995722962
+            "x": 1822.447880509423,
+            "y": 4966.257097124902
           },
           {
-            "x": 852.5518723811259,
-            "y": 4955.76513266489
+            "x": 1822.447880509423,
+            "y": 4953.80506809566
           }
         ]
       },
@@ -1471,7 +1625,25 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 131
+          },
+          {
+            "x": -48.374232918269854,
+            "y": 131
+          },
+          {
+            "x": -48.374232918269854,
+            "y": 2031.348404276358
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2031.348404276358
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1486,7 +1658,25 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 131
+          },
+          {
+            "x": -48.55685742983064,
+            "y": 131
+          },
+          {
+            "x": -48.55685742983064,
+            "y": 2031.621749704678
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 2031.621749704678
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1516,7 +1706,33 @@
         "secondTableName": "product_item_image",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130.5
+          },
+          {
+            "x": -48,
+            "y": 130.5
+          },
+          {
+            "x": -48,
+            "y": 2030.6474003330356
+          },
+          {
+            "x": 906.9514269324104,
+            "y": 2030.6474003330356
+          },
+          {
+            "x": 906.9514269324104,
+            "y": 3460.9608356858466
+          },
+          {
+            "x": 1569.0430496609508,
+            "y": 3460.9608356858466
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1531,14 +1747,31 @@
         "secondTableName": "supplier_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -47.943117778521184,
-            "y": 106
+            "x": -20,
+            "y": 130
           },
           {
             "x": -47.943117778521184,
-            "y": 4622
+            "y": 130
+          },
+          {
+            "x": -47.943117778521184,
+            "y": 2030.975317889247
+          },
+          {
+            "x": 906.888409897465,
+            "y": 2030.975317889247
+          },
+          {
+            "x": 906.888409897465,
+            "y": 3460.89508375177
+          },
+          {
+            "x": 1569.0430496609508,
+            "y": 3460.89508375177
           }
         ]
       },
@@ -1558,16 +1791,24 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -48.047336974726875,
-            "y": 106
+            "x": -20,
+            "y": 130
           },
           {
             "x": -48.047336974726875,
-            "y": 4621.891388271682
+            "y": 130
           },
           {
-            "x": 1347.70751953125,
-            "y": 4621.891388271682
+            "x": -48.047336974726875,
+            "y": 2031.6787586066384
+          },
+          {
+            "x": 907.53985051069,
+            "y": 2031.6787586066384
+          },
+          {
+            "x": 907.53985051069,
+            "y": 3460.746854797134
           }
         ]
       },
@@ -1599,7 +1840,16 @@
         "secondTableName": "supplier_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1433.42458245991,
+            "y": 4699.76513266489
+          },
+          {
+            "x": 1433.42458245991,
+            "y": 3645.064852798798
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1614,7 +1864,33 @@
         "secondTableName": "supplier_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130
+          },
+          {
+            "x": -48.04129962718457,
+            "y": 130
+          },
+          {
+            "x": -48.04129962718457,
+            "y": 2031.304880675736
+          },
+          {
+            "x": 907.5008750168831,
+            "y": 2031.304880675736
+          },
+          {
+            "x": 907.5008750168831,
+            "y": 3460.5666776946437
+          },
+          {
+            "x": 1569.0430496609508,
+            "y": 3460.5666776946437
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1629,7 +1905,33 @@
         "secondTableName": "supplier_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130
+          },
+          {
+            "x": -48.50573975154259,
+            "y": 130
+          },
+          {
+            "x": -48.50573975154259,
+            "y": 2030.742292507402
+          },
+          {
+            "x": 907.0107023936778,
+            "y": 2030.742292507402
+          },
+          {
+            "x": 907.0107023936778,
+            "y": 3459.884087848034
+          },
+          {
+            "x": 1569.043049660951,
+            "y": 3459.884087848034
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1644,7 +1946,16 @@
         "secondTableName": "warehouse_location",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1468.5960661819631,
+            "y": 912.5414646149999
+          },
+          {
+            "x": 1468.5960661819631,
+            "y": 1932.0530083933381
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1661,7 +1972,11 @@
         "secondRelation": "*",
         "checkPoints": [
           {
-            "x": 764.7579769864712,
+            "x": 819.9181306623938,
+            "y": 1091.806267926289
+          },
+          {
+            "x": 819.9181306623938,
             "y": 1744
           }
         ]
@@ -1679,7 +1994,29 @@
         "secondTableName": "warehouse_location",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 131
+          },
+          {
+            "x": -48.2632105947871,
+            "y": 131
+          },
+          {
+            "x": -48.2632105947871,
+            "y": 2031.7836039879737
+          },
+          {
+            "x": 907.3436673826347,
+            "y": 2031.7836039879737
+          },
+          {
+            "x": 907.3436673826347,
+            "y": 2156.053008393338
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1694,7 +2031,25 @@
         "secondTableName": "warehouse_location",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130
+          },
+          {
+            "x": -47.00077738743744,
+            "y": 130
+          },
+          {
+            "x": -47.00077738743744,
+            "y": 2155.658208036071
+          },
+          {
+            "x": 1569.0430496609508,
+            "y": 2155.658208036071
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1724,7 +2079,16 @@
         "secondTableName": "warehouse_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1433.6657554335677,
+            "y": 4697.80506809566
+          },
+          {
+            "x": 1433.6657554335677,
+            "y": 2432.302520351332
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1769,7 +2133,25 @@
         "secondTableName": "warehouse_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 131.5
+          },
+          {
+            "x": -48.45692265832244,
+            "y": 131.5
+          },
+          {
+            "x": -48.45692265832244,
+            "y": 2155.9735385485055
+          },
+          {
+            "x": 1569.0430496609508,
+            "y": 2155.9735385485055
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1784,7 +2166,25 @@
         "secondTableName": "warehouse_product",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -20,
+            "y": 130.5
+          },
+          {
+            "x": -46.631031265313936,
+            "y": 130.5
+          },
+          {
+            "x": -46.631031265313936,
+            "y": 2155.775618694886
+          },
+          {
+            "x": 1569.0430496609506,
+            "y": 2155.775618694886
+          }
+        ]
       },
       {
         "firstFieldNames": [
