@@ -203,6 +203,7 @@
         "secondTableName": "user",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "secondEndpointSide": "left",
         "checkPoints": [
           {
@@ -228,6 +229,7 @@
         "secondTableName": "user",
         "secondSchemaName": "public",
         "secondRelation": "*",
+        "firstEndpointSide": "left",
         "secondEndpointSide": "left",
         "checkPoints": [
           {
@@ -253,7 +255,16 @@
         "secondTableName": "whitelist",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 1097.609650340111
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -268,7 +279,16 @@
         "secondTableName": "whitelist",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 1161.609650340111
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -283,7 +303,16 @@
         "secondTableName": "api_key",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 706.6528713884094
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -298,7 +327,16 @@
         "secondTableName": "api_key",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 770.6528713884094
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -313,7 +351,16 @@
         "secondTableName": "example",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 258
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -328,7 +375,16 @@
         "secondTableName": "example",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.49584937988328,
+            "y": 106
+          },
+          {
+            "x": -48.49584937988328,
+            "y": 322
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -371,12 +427,8 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.56933678423752,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.56933678423752,
@@ -401,12 +453,8 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 70
-          },
-          {
             "x": -48.755424790873974,
-            "y": 70
+            "y": 90
           },
           {
             "x": -48.755424790873974,
@@ -430,12 +478,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.50810409553077,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.50810409553077,
@@ -463,12 +507,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.785595644728176,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.785595644728176,
@@ -522,12 +562,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.03730111414444,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.03730111414444,
@@ -555,12 +591,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.17832380764327,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.17832380764327,
@@ -660,12 +692,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 150
-          },
-          {
             "x": -48.151632861519374,
-            "y": 150
+            "y": 106
           },
           {
             "x": -48.151632861519374,
@@ -689,12 +717,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.31239037704984,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.31239037704984,
@@ -761,12 +785,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.2056562011706,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.2056562011706,
@@ -794,12 +814,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -47.96845737400935,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -47.96845737400935,
@@ -848,12 +864,8 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -48.4163982449561,
-            "y": 130
+            "y": 106
           },
           {
             "x": -48.4163982449561,
@@ -882,12 +894,8 @@
         "secondEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.63368159442956,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.63368159442956,
@@ -915,12 +923,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -47.85307901962352,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -47.85307901962352,
@@ -944,12 +948,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.739122397717665,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.739122397717665,
@@ -977,12 +977,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -48.34125586682558,
-            "y": 130
+            "y": 106
           },
           {
             "x": -48.34125586682558,
@@ -1010,12 +1006,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -47.79645214913205,
-            "y": 131
+            "y": 106
           },
           {
             "x": -47.79645214913205,
@@ -1043,12 +1035,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.389129401508285,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.389129401508285,
@@ -1076,12 +1064,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.35000000000002,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.35000000000002,
@@ -1109,12 +1093,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.44905664832811,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.44905664832811,
@@ -1142,12 +1122,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -47.99693018301082,
-            "y": 131
+            "y": 106
           },
           {
             "x": -47.99693018301082,
@@ -1175,12 +1151,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -47.71253174601594,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -47.71253174601594,
@@ -1207,13 +1179,9 @@
         "secondRelation": "*",
         "firstEndpointSide": "left",
         "checkPoints": [
-          {
-            "x": -20,
-            "y": 130.5
-          },
           {
             "x": -48.34728272289408,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.34728272289408,
@@ -1265,12 +1233,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.68434981666559,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.68434981666559,
@@ -1298,12 +1262,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -47.621306049018926,
-            "y": 131
+            "y": 106
           },
           {
             "x": -47.621306049018926,
@@ -1370,12 +1330,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48.35000000000002,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48.35000000000002,
@@ -1403,12 +1359,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -47.82499999999999,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -47.82499999999999,
@@ -1628,12 +1580,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.374232918269854,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.374232918269854,
@@ -1661,12 +1609,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.55685742983064,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.55685742983064,
@@ -1709,12 +1653,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
-          },
-          {
             "x": -48,
-            "y": 130.5
+            "y": 106
           },
           {
             "x": -48,
@@ -1750,12 +1690,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.943117778521184,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.943117778521184,
@@ -1791,12 +1727,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -48.047336974726875,
-            "y": 130
+            "y": 106
           },
           {
             "x": -48.047336974726875,
@@ -1867,12 +1799,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -48.04129962718457,
-            "y": 130
+            "y": 106
           },
           {
             "x": -48.04129962718457,
@@ -1908,12 +1836,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -48.50573975154259,
-            "y": 130
+            "y": 106
           },
           {
             "x": -48.50573975154259,
@@ -1997,12 +1921,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131
-          },
-          {
             "x": -48.2632105947871,
-            "y": 131
+            "y": 106
           },
           {
             "x": -48.2632105947871,
@@ -2034,12 +1954,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130
-          },
-          {
             "x": -47.00077738743744,
-            "y": 130
+            "y": 106
           },
           {
             "x": -47.00077738743744,
@@ -2136,12 +2052,8 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 131.5
-          },
-          {
             "x": -48.45692265832244,
-            "y": 131.5
+            "y": 106
           },
           {
             "x": -48.45692265832244,
@@ -2169,20 +2081,20 @@
         "firstEndpointSide": "left",
         "checkPoints": [
           {
-            "x": -20,
-            "y": 130.5
+            "x": -48.296744566895555,
+            "y": 106
           },
           {
-            "x": -46.631031265313936,
-            "y": 130.5
-          },
-          {
-            "x": -46.631031265313936,
+            "x": -48.296744566895555,
             "y": 2155.775618694886
           },
           {
             "x": 1569.0430496609506,
             "y": 2155.775618694886
+          },
+          {
+            "x": 1569.0430496609506,
+            "y": 2752.302520351332
           }
         ]
       },
