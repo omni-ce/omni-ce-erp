@@ -183,8 +183,8 @@
       {
         "name": "warehouse_history",
         "schemaName": "public",
-        "x": 3825.3676647666575,
-        "y": 1607.6592182797624
+        "x": 2211.1550936615663,
+        "y": 1944.6363006788658
       }
     ],
     "tableGroupCollapseStates": [],
@@ -1872,11 +1872,11 @@
         "secondRelation": "*",
         "checkPoints": [
           {
-            "x": 1468.5960661819631,
+            "x": 1509.138779133766,
             "y": 912.5414646149999
           },
           {
-            "x": 1468.5960661819631,
+            "x": 1509.138779133766,
             "y": 1932.0530083933381
           }
         ]
@@ -2111,7 +2111,16 @@
         "secondTableName": "warehouse_history",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 2003.8804482149474,
+            "y": 2368.302520351332
+          },
+          {
+            "x": 2003.8804482149474,
+            "y": 2024.6363006788658
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -2126,7 +2135,16 @@
         "secondTableName": "warehouse_history",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 2082.2184187483863,
+            "y": 3068.746854797134
+          },
+          {
+            "x": 2082.2184187483863,
+            "y": 2216.636300678866
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -2141,7 +2159,25 @@
         "secondTableName": "warehouse_history",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.0716534319922,
+            "y": 106
+          },
+          {
+            "x": -48.0716534319922,
+            "y": 2156.0086846943123
+          },
+          {
+            "x": 1569.3701176229079,
+            "y": 2156.0086846943123
+          },
+          {
+            "x": 1569.3701176229079,
+            "y": 2280.636300678866
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -2156,7 +2192,29 @@
         "secondTableName": "warehouse_history",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48,
+            "y": 106
+          },
+          {
+            "x": -48,
+            "y": 2156.0290782205616
+          },
+          {
+            "x": 1568.8788295319594,
+            "y": 2156.0290782205616
+          },
+          {
+            "x": 1568.8788295319594,
+            "y": 2281.1300164785853
+          },
+          {
+            "x": 2191.1550936615663,
+            "y": 2281.1300164785853
+          }
+        ]
       }
     ]
   },
