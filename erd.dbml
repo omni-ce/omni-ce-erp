@@ -1,70 +1,400 @@
-// ------------------------------------- //
-// USER
-// ------------------------------------- //
+// ===================================== //
+// 1. USER, AUTH & SYSTEM MODULES
+// ===================================== //
 
 Table user {
-    id int [pk]
-    email varchar
-    name varchar
-    role role
+  id char(36) [pk]
+  username varchar [unique]
+  password varchar [not null]
+  role varchar [not null]
+  name varchar [not null]
+  avatar varchar
+  address varchar
+  phone_number varchar
+  email varchar
+  is_active boolean [not null, default: true]
+  created_at timestamp
+  created_by_user_id char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by_user_id char(36) [not null, ref: > user.id]
 }
 
-// ------------------------------------- //
-// ROLE & RULE
-// ------------------------------------- //
+Table access {
+  id char(36) [pk]
+  ip varchar
+  country varchar
+  access_at timestamp
+}
+
+Table whitelist {
+  id char(36) [pk]
+  type varchar [not null]
+  value varchar [unique, not null]
+  label varchar [default: null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table api_key {
+  id char(36) [pk]
+  name varchar [not null]
+  key varchar [unique, not null]
+  is_active boolean [default: true]
+  expires_at timestamp [default: null]
+  last_used timestamp [default: null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table captcha {
+  id char(36) [pk]
+  captcha varchar(10)
+  created_at timestamp
+}
+
+Table setting {
+  id char(36) [pk]
+  key varchar [unique]
+  value text
+}
+
+Table example {
+  id bigint [pk, increment]
+  key char(36) [unique]
+  name varchar
+  age integer
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table notification {
+  id bigint [pk, increment]
+  user_id char(36) [not null, ref: > user.id]
+  type varchar(20)
+  title text
+  message text
+  link varchar(255) [default: null]
+  navigate varchar(255) [default: null]
+  is_read boolean [default: false]
+  read_at timestamp [default: null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  deleted_at timestamp
+  deleted_by char(36) [default: null, ref: > user.id]
+}
+
+
+// ===================================== //
+// 2. ROLE & RULE MODULE
+// ===================================== //
+
+Table role_division {
+  id bigint [pk, increment]
+  name varchar(50) [unique, not null]
+  description varchar(255)
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
 
 Table role {
-    id int [pk]
-    name varchar
-    division division
+  id bigint [pk, increment]
+  role_division_id bigint [not null, ref: > role_division.id]
+  name varchar(50) [not null]
+  description varchar(255)
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table role_user {
+  id char(36) [pk]
+  role_id bigint [not null, ref: > role.id]
+  user_id char(36) [not null, ref: > user.id]
 }
 
 Table rule {
-    id int [pk]
-    role_id int [ref: > role.id]
-    key varchar
-    action varchar
-    state boolean
+  id bigint [pk, increment]
+  role_id bigint [not null, ref: > role.id]
+  key varchar
+  action varchar
+  state boolean [default: false]
 }
 
-// ------------------------------------- //
-// PRODUCT
-// ------------------------------------- //
 
-Table product {
-    id int [pk]
-    name varchar
-    price int
-    stock int
+// ===================================== //
+// 3. COMPANY, BRANCH & WIDGETS
+// ===================================== //
+
+Table company_entity {
+  id bigint [pk, increment]
+  logo varchar(255) [not null]
+  name varchar(255) [not null]
+  npwp_code integer [not null]
+  is_tax_payer boolean [not null]
+  npwp_alias varchar(255) [not null]
+  address text [not null]
+  address_code varchar(255) [not null]
+  is_active boolean [not null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
 }
 
-// ------------------------------------- //
-// POS (point of sales)
-// ------------------------------------- //
-
-Table cart {
-    id int [pk]
-    user_id int [ref: > user.id]
-    product_id int [ref: > product.id]
-    quantity int
+Table company_branch {
+  id bigint [pk, increment]
+  entity_id bigint [not null, ref: > company_entity.id]
+  pic_id char(36) [not null, ref: > user.id]
+  code varchar(255) [not null]
+  name varchar(255) [not null]
+  alias_code varchar(255) [not null]
+  address text [not null]
+  address_code varchar(255) [not null]
+  phone varchar(255) [not null]
+  longitude float [not null]
+  latitude float [not null]
+  is_active boolean [not null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
 }
 
-Enum order_status {
-    inquiry
-    completed
-    cancelled
+Table dashboard_widget {
+  id char(36) [pk]
+  role_id bigint [not null, ref: > role.id]
+  type varchar(255) [not null]
+  function_key varchar(255) [not null]
+  col text [not null]
+  label varchar(255) [not null]
+  description varchar(255)
+  icon varchar(255)
+  color varchar(255)
+  bg_color varchar(255)
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
 }
-Table order {
-    id int [pk]
-    user_id int [ref: > user.id]
-    status order_status
-    total_price int
-    created_at timestamp
-    updated_at timestamp
+
+
+// ===================================== //
+// 4. PRODUCT MODULE & MASTER DATA
+// ===================================== //
+
+Table unit {
+  id bigint [pk, increment]
+  name varchar(100) [not null]
+  short_name varchar(100) [not null]
+  is_weight boolean [not null, default: false]
+  is_measure boolean [not null, default: false]
+  is_liquidity boolean [not null, default: false]
+  is_count boolean [not null, default: false]
 }
-Table order_item {
-    id int [pk]
-    order_id int [ref: > order.id]
-    product_id int [ref: > product.id]
-    quantity int
+
+Table product_category {
+  id bigint [pk, increment]
+  key varchar(255) [unique, not null]
+  icon varchar(255) [not null]
+  name varchar(255) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_brand {
+  id bigint [pk, increment]
+  key varchar(255) [unique, not null]
+  logo varchar(255) [not null]
+  name varchar(255) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_color {
+  id bigint [pk, increment]
+  key varchar(100) [unique, not null]
+  name varchar(100) [not null]
+  hex_code varchar(10) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_condition {
+  id bigint [pk, increment]
+  key varchar(255) [unique, not null]
+  name varchar(255) [not null]
+  description text
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_memory {
+  id bigint [pk, increment]
+  key varchar(255) [unique, not null]
+  ram integer [not null]
+  internal_storage integer [not null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_type {
+  id bigint [pk, increment]
+  category_id bigint [not null, ref: > product_category.id]
+  key varchar(255) [unique, not null]
+  name varchar(255) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_variant {
+  id bigint [pk, increment]
+  type_id bigint [ref: > product_type.id]
+  brand_id bigint [not null, ref: > product_brand.id]
+  key varchar(255) [unique, not null]
+  name varchar(255) [not null]
+  description varchar(255) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_item {
+  id bigint [pk, increment]
+  category_id bigint [not null, ref: > product_category.id]
+  type_id bigint [not null, ref: > product_type.id]
+  brand_id bigint [not null, ref: > product_brand.id]
+  variant_id bigint [not null, ref: > product_variant.id]
+  memory_id bigint [default: null, ref: > product_memory.id]
+  color_id bigint [default: null, ref: > product_color.id]
+  condition_id bigint [not null, ref: > product_condition.id]
+  weight_unit_id bigint [not null, ref: > unit.id]
+  key varchar(255) [unique, not null]
+  weight float [not null]
+  is_active boolean [default: true]
+  sku varchar(255) [unique, not null]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table product_item_image {
+  id char(36) [pk]
+  item_id bigint [not null, ref: > product_item.id]
+  url varchar(500) [not null]
+  description varchar(255)
+  is_primary boolean [default: false]
+  uploaded_at timestamp
+  uploaded_by char(36) [not null, ref: > user.id]
+}
+
+
+// ===================================== //
+// 5. SUPPLIER MODULE
+// ===================================== //
+
+Table supplier_entity {
+  id bigint [pk, increment]
+  name varchar(128) [not null]
+  phone varchar(32) [not null]
+  email varchar(128) [not null]
+  address text [not null]
+  address_code varchar(255) [not null]
+  longitude float [not null]
+  latitude float [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table supplier_product {
+  id bigint [pk, increment]
+  supplier_id bigint [not null, ref: > supplier_entity.id]
+  product_id bigint [not null, ref: > product_item.id]
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+
+// ===================================== //
+// 6. WAREHOUSE MODULE
+// ===================================== //
+
+Table warehouse_location {
+  id bigint [pk, increment]
+  branch_id bigint [not null, ref: > company_branch.id]
+  role_id bigint [not null, ref: > role.id]
+  name varchar(255)
+  longitude decimal(10,8)
+  latitude decimal(10,8)
+  is_active boolean [default: true]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table warehouse_product {
+  id bigint [pk, increment]
+  warehouse_location_id bigint [not null, ref: > warehouse_location.id]
+  product_id bigint [not null, ref: > product_item.id]
+  qty integer [not null]
+  is_active boolean [default: true]
+  is_converted boolean [default: false]
+  unit_in bigint [default: null, ref: > unit.id]
+  out_conversion_qty integer [default: null]
+  unit_out bigint [default: null, ref: > unit.id]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
+Table warehouse_history {
+  id bigint [pk, increment]
+  warehouse_product_id bigint [not null, ref: > warehouse_product.id]
+  type varchar(10) [not null]
+  qty integer [not null]
+  reference varchar(255) [not null]
+  note text
+  is_from_supplier boolean [default: false]
+  supplier_id bigint [ref: > supplier_entity.id]
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
 }
