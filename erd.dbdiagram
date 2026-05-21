@@ -16,139 +16,139 @@
         "name": "access",
         "schemaName": "public",
         "x": 0,
-        "y": -153.35481324682632
+        "y": -217.35481324682632
       },
       {
         "name": "whitelist",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 73
+        "x": -322.35742141601656,
+        "y": 889.6096503401111
       },
       {
         "name": "api_key",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 408
+        "x": -322.35742141601656,
+        "y": 434.6528713884094
       },
       {
         "name": "captcha",
         "schemaName": "public",
-        "x": 409.1471661107371,
-        "y": -153.35481324682632
+        "x": 300.23421825694004,
+        "y": -56.25441121308529
       },
       {
         "name": "setting",
         "schemaName": "public",
-        "x": 219.75348331011514,
-        "y": -153.35481324682632
+        "x": 219.75348331011503,
+        "y": -217.35481324682632
       },
       {
         "name": "example",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 806
+        "x": -322.35742141601656,
+        "y": 50
       },
       {
         "name": "notification",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 1140
+        "x": 56.2021484375,
+        "y": 856.5159229580099
       },
       {
         "name": "role_division",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 1634
+        "x": 508.69645354897125,
+        "y": 1481.779800679973
       },
       {
         "name": "role",
         "schemaName": "public",
-        "x": 2216.50537109375,
-        "y": 73
+        "x": 508.69645354897125,
+        "y": 1043.806267926289
       },
       {
         "name": "role_user",
         "schemaName": "public",
-        "x": 2945.30322265625,
-        "y": 73
+        "x": 508.69645354897125,
+        "y": 410.5119694097072
       },
       {
         "name": "rule",
         "schemaName": "public",
-        "x": 2945.30322265625,
-        "y": 773
+        "x": 508.69645354897125,
+        "y": 177.85425335160767
       },
       {
         "name": "company_entity",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 1969
+        "x": 911.5967470613191,
+        "y": 325.4240572162844
       },
       {
         "name": "company_branch",
         "schemaName": "public",
-        "x": 2216.50537109375,
-        "y": 482
+        "x": 911.5967470613191,
+        "y": 864.5414646149999
       },
       {
         "name": "dashboard_widget",
         "schemaName": "public",
-        "x": 2945.30322265625,
-        "y": 247
+        "x": 508.69645354897125,
+        "y": 2184.9389510309293
       },
       {
         "name": "unit",
         "schemaName": "public",
-        "x": 804.86865234375,
-        "y": 558
+        "x": 553.2015994810394,
+        "y": -246.85206995722962
       },
       {
         "name": "product_category",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 2463
+        "x": 925.3159823827032,
+        "y": 1791.149328227263
       },
       {
         "name": "product_brand",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 2830
+        "x": 925.3159823827032,
+        "y": 2557.4790547561925
       },
       {
         "name": "product_color",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 3197
+        "x": 925.0525546483282,
+        "y": 3853.2933979582863
       },
       {
         "name": "product_condition",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 3564
+        "x": 926.9822421483282,
+        "y": 4212.407955613662
       },
       {
         "name": "product_memory",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 3898
+        "x": 925.0525546483282,
+        "y": 3526.406862090034
       },
       {
         "name": "product_type",
         "schemaName": "public",
-        "x": 2216.50537109375,
-        "y": 1072
+        "x": 925.3159823827032,
+        "y": 2160.723877929482
       },
       {
         "name": "product_variant",
         "schemaName": "public",
-        "x": 2945.30322265625,
-        "y": 1075
+        "x": 925.3159823827032,
+        "y": 2954.4443361228714
       },
       {
         "name": "product_item",
         "schemaName": "public",
-        "x": 3750.7939453125,
-        "y": 73
+        "x": 926.9822421483282,
+        "y": 4651.76513266489
       },
       {
         "name": "product_item_image",
@@ -159,8 +159,8 @@
       {
         "name": "supplier_entity",
         "schemaName": "public",
-        "x": 1367.70751953125,
-        "y": 4254
+        "x": 1927.5542409240204,
+        "y": 4190.304864033157
       },
       {
         "name": "supplier_product",
@@ -194,156 +194,6 @@
         "firstFieldNames": [
           "id"
         ],
-        "firstTableName": "users",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "user_id"
-        ],
-        "secondTableName": "carts",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "products",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "product_id"
-        ],
-        "secondTableName": "carts",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "users",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "user_id"
-        ],
-        "secondTableName": "orders",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "orders",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "order_id"
-        ],
-        "secondTableName": "orders_items",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "products",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "product_id"
-        ],
-        "secondTableName": "orders_items",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "user",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "user_id"
-        ],
-        "secondTableName": "cart",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "product",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "product_id"
-        ],
-        "secondTableName": "cart",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "user",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "user_id"
-        ],
-        "secondTableName": "order",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "order",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "order_id"
-        ],
-        "secondTableName": "order_item",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "product",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "product_id"
-        ],
-        "secondTableName": "order_item",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
         "firstTableName": "user",
         "firstSchemaName": "public",
         "firstRelation": "1",
@@ -353,7 +203,17 @@
         "secondTableName": "user",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.246826789866134,
+            "y": 106
+          },
+          {
+            "x": -48.246826789866134,
+            "y": 450
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -368,7 +228,17 @@
         "secondTableName": "user",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.05213434952316,
+            "y": 106
+          },
+          {
+            "x": -48.05213434952316,
+            "y": 514
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -473,7 +343,16 @@
         "secondTableName": "notification",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 389.282821732093,
+            "y": 106
+          },
+          {
+            "x": 389.282821732093,
+            "y": 707.794400919977
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -488,7 +367,17 @@
         "secondTableName": "notification",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.56933678423752,
+            "y": 106
+          },
+          {
+            "x": -48.56933678423752,
+            "y": 999.9105365153586
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -503,7 +392,18 @@
         "secondTableName": "notification",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.755424790873974,
+            "y": 90
+          },
+          {
+            "x": -48.755424790873974,
+            "y": 1063.9105365153587
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -518,7 +418,16 @@
         "secondTableName": "role_division",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.50810409553077,
+            "y": 106
+          },
+          {
+            "x": -48.50810409553077,
+            "y": 1466.0795102771926
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -533,7 +442,20 @@
         "secondTableName": "role_division",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.785595644728176,
+            "y": 98
+          },
+          {
+            "x": -47.785595644728176,
+            "y": 1690.0043909871595
+          },
+          {
+            "x": 488.6964535489712,
+            "y": 1690.0043909871595
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -548,7 +470,18 @@
         "secondTableName": "role",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": 456.9726600246181,
+            "y": 1529.779800679973
+          },
+          {
+            "x": 456.9726600246181,
+            "y": 1184.529047373334
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -563,7 +496,20 @@
         "secondTableName": "role",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.03730111414444,
+            "y": 98
+          },
+          {
+            "x": -48.03730111414444,
+            "y": 1329.3743094822448
+          },
+          {
+            "x": 488.6964535489712,
+            "y": 1329.3743094822448
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -578,7 +524,20 @@
         "secondTableName": "role",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.17832380764327,
+            "y": 98
+          },
+          {
+            "x": -48.17832380764327,
+            "y": 1329.0335656051564
+          },
+          {
+            "x": 488.6964535489712,
+            "y": 1329.0335656051564
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -593,7 +552,16 @@
         "secondTableName": "role_user",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 819.3490686206675,
+            "y": 1091.806267926289
+          },
+          {
+            "x": 819.3490686206675,
+            "y": 490.5119694097072
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -608,7 +576,16 @@
         "secondTableName": "role_user",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 389.54256042452204,
+            "y": 106
+          },
+          {
+            "x": 389.54256042452204,
+            "y": 524.8944401440091
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -623,7 +600,16 @@
         "secondTableName": "rule",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 818.5346213072788,
+            "y": 1091.806267926289
+          },
+          {
+            "x": 818.5346213072788,
+            "y": 257.85425335160767
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -638,7 +624,16 @@
         "secondTableName": "company_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.151632861519374,
+            "y": 98
+          },
+          {
+            "x": -48.151632861519374,
+            "y": 693.4240572162844
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -653,7 +648,20 @@
         "secondTableName": "company_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.31239037704984,
+            "y": 98
+          },
+          {
+            "x": -48.31239037704984,
+            "y": 694.2503023318934
+          },
+          {
+            "x": 891.5967470613191,
+            "y": 694.2503023318934
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -683,7 +691,16 @@
         "secondTableName": "company_branch",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 388.8163279908387,
+            "y": 98
+          },
+          {
+            "x": 388.8163279908387,
+            "y": 976.541464615
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -698,7 +715,20 @@
         "secondTableName": "company_branch",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.2056562011706,
+            "y": 98
+          },
+          {
+            "x": -48.2056562011706,
+            "y": 1392.4525061193265
+          },
+          {
+            "x": 891.5967470613191,
+            "y": 1392.4525061193265
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -713,7 +743,16 @@
         "secondTableName": "company_branch",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.96845737400935,
+            "y": 98
+          },
+          {
+            "x": -47.96845737400935,
+            "y": 1392.541464615
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -728,7 +767,16 @@
         "secondTableName": "dashboard_widget",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 819.8483487727606,
+            "y": 1091.806267926289
+          },
+          {
+            "x": 819.8483487727606,
+            "y": 2264.9389510309293
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -743,7 +791,17 @@
         "secondTableName": "dashboard_widget",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.4163982449561,
+            "y": 106
+          },
+          {
+            "x": -48.4163982449561,
+            "y": 1686.1157861822192
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -758,7 +816,21 @@
         "secondTableName": "dashboard_widget",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "secondEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -47.63368159442956,
+            "y": 98
+          },
+          {
+            "x": -47.63368159442956,
+            "y": 2584.826880191939
+          },
+          {
+            "x": 488.6964535489713,
+            "y": 2584.826880191939
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -773,7 +845,16 @@
         "secondTableName": "product_category",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.85307901962352,
+            "y": 98
+          },
+          {
+            "x": -47.85307901962352,
+            "y": 2031.149328227263
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -788,7 +869,20 @@
         "secondTableName": "product_category",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.739122397717665,
+            "y": 98
+          },
+          {
+            "x": -47.739122397717665,
+            "y": 2030.9348071553163
+          },
+          {
+            "x": 905.3159823827032,
+            "y": 2030.9348071553163
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -803,7 +897,16 @@
         "secondTableName": "product_brand",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.654973956000276,
+            "y": 98
+          },
+          {
+            "x": -48.654973956000276,
+            "y": 2797.4790547561925
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -818,7 +921,20 @@
         "secondTableName": "product_brand",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.00599998455948,
+            "y": 98
+          },
+          {
+            "x": -48.00599998455948,
+            "y": 2798.2605365944237
+          },
+          {
+            "x": 905.3159823827032,
+            "y": 2798.2605365944237
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -833,7 +949,16 @@
         "secondTableName": "product_color",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.42081452384497,
+            "y": 106
+          },
+          {
+            "x": -47.42081452384497,
+            "y": 3437
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -848,7 +973,21 @@
         "secondTableName": "product_color",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.15464788277143,
+            "y": 106
+          },
+          {
+            "x": -48.15464788277143,
+            "y": 4092.930516173027
+          },
+          {
+            "x": 905.0525546483282,
+            "y": 4092.930516173027
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -863,7 +1002,16 @@
         "secondTableName": "product_condition",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.97227438193545,
+            "y": 106
+          },
+          {
+            "x": -47.97227438193545,
+            "y": 3772
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -878,7 +1026,20 @@
         "secondTableName": "product_condition",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -48.48653457722099,
+            "y": 98
+          },
+          {
+            "x": -48.48653457722099,
+            "y": 4420.391781476102
+          },
+          {
+            "x": 906.9822421483282,
+            "y": 4420.391781476102
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -893,7 +1054,16 @@
         "secondTableName": "product_memory",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.62481074969833,
+            "y": 98
+          },
+          {
+            "x": -47.62481074969833,
+            "y": 3628.2749538842572
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -908,7 +1078,20 @@
         "secondTableName": "product_memory",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.950697255476086,
+            "y": 98
+          },
+          {
+            "x": -47.950697255476086,
+            "y": 3733.9672182383483
+          },
+          {
+            "x": 905.0525546483282,
+            "y": 3733.9672182383483
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -923,7 +1106,16 @@
         "secondTableName": "product_type",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1401.8604759769455,
+            "y": 1839.149328227263
+          },
+          {
+            "x": 1401.8604759769455,
+            "y": 2240.723877929482
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -938,7 +1130,20 @@
         "secondTableName": "product_type",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.68434981666559,
+            "y": 98
+          },
+          {
+            "x": -47.68434981666559,
+            "y": 2030.4271655247862
+          },
+          {
+            "x": 905.3159823827032,
+            "y": 2030.4271655247862
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -953,7 +1158,20 @@
         "secondTableName": "product_type",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.621306049018926,
+            "y": 98
+          },
+          {
+            "x": -47.621306049018926,
+            "y": 2030.5116788429946
+          },
+          {
+            "x": 905.3159823827032,
+            "y": 2030.5116788429946
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -968,7 +1186,16 @@
         "secondTableName": "product_variant",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1224.89271585523,
+            "y": 2200.723877929482
+          },
+          {
+            "x": 1224.89271585523,
+            "y": 3034.4443361228714
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -998,7 +1225,17 @@
         "secondTableName": "product_variant",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.03324685398087,
+            "y": 98
+          },
+          {
+            "x": -48.03324685398087,
+            "y": 3258.4443361228714
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1013,7 +1250,21 @@
         "secondTableName": "product_variant",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -47.953594927221616,
+            "y": 106
+          },
+          {
+            "x": -47.953594927221616,
+            "y": 3258.442227739873
+          },
+          {
+            "x": 905.3159823827032,
+            "y": 3258.442227739873
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1028,7 +1279,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1402.6842055875427,
+            "y": 1839.149328227263
+          },
+          {
+            "x": 1402.6842055875427,
+            "y": 4731.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1043,7 +1303,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1369.4347444393475,
+            "y": 2216.723877929482
+          },
+          {
+            "x": 1369.4347444393475,
+            "y": 4763.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1058,7 +1327,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1338.8699164293853,
+            "y": 2605.4790547561925
+          },
+          {
+            "x": 1338.8699164293853,
+            "y": 4795.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1073,7 +1351,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1303.5126684608244,
+            "y": 3002.4443361228714
+          },
+          {
+            "x": 1303.5126684608244,
+            "y": 4827.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1088,7 +1375,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1264.8011806806758,
+            "y": 3574.406862090034
+          },
+          {
+            "x": 1264.8011806806758,
+            "y": 4859.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1103,7 +1399,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1228.630442508283,
+            "y": 3901.2933979582863
+          },
+          {
+            "x": 1228.630442508283,
+            "y": 4891.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1118,7 +1423,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 1198.2916034646653,
+            "y": 4260.407955613662
+          },
+          {
+            "x": 1198.2916034646653,
+            "y": 4923.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1133,7 +1447,16 @@
         "secondTableName": "product_item",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 852.5518723811259,
+            "y": -190.85206995722962
+          },
+          {
+            "x": 852.5518723811259,
+            "y": 4955.76513266489
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1208,7 +1531,16 @@
         "secondTableName": "supplier_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": -47.943117778521184,
+            "y": 106
+          },
+          {
+            "x": -47.943117778521184,
+            "y": 4622
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1223,7 +1555,21 @@
         "secondTableName": "supplier_entity",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "firstEndpointSide": "left",
+        "checkPoints": [
+          {
+            "x": -48.047336974726875,
+            "y": 106
+          },
+          {
+            "x": -48.047336974726875,
+            "y": 4621.891388271682
+          },
+          {
+            "x": 1347.70751953125,
+            "y": 4621.891388271682
+          }
+        ]
       },
       {
         "firstFieldNames": [
@@ -1313,7 +1659,12 @@
         "secondTableName": "warehouse_location",
         "secondSchemaName": "public",
         "secondRelation": "*",
-        "checkPoints": []
+        "checkPoints": [
+          {
+            "x": 764.7579769864712,
+            "y": 1744
+          }
+        ]
       },
       {
         "firstFieldNames": [

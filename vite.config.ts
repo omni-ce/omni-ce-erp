@@ -69,6 +69,7 @@ export default defineConfig({
         "**/tmp/**",
         "**/*.spec.ts",
         "**/tests/**",
+        "/erd.*",
       ],
     },
   },
