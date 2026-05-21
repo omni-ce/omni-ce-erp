@@ -1,0 +1,70 @@
+// ------------------------------------- //
+// USER
+// ------------------------------------- //
+
+Table user {
+    id int [pk]
+    email varchar
+    name varchar
+    role role
+}
+
+// ------------------------------------- //
+// ROLE & RULE
+// ------------------------------------- //
+
+Table role {
+    id int [pk]
+    name varchar
+    division division
+}
+
+Table rule {
+    id int [pk]
+    role_id int [ref: > role.id]
+    key varchar
+    action varchar
+    state boolean
+}
+
+// ------------------------------------- //
+// PRODUCT
+// ------------------------------------- //
+
+Table product {
+    id int [pk]
+    name varchar
+    price int
+    stock int
+}
+
+// ------------------------------------- //
+// POS (point of sales)
+// ------------------------------------- //
+
+Table cart {
+    id int [pk]
+    user_id int [ref: > user.id]
+    product_id int [ref: > product.id]
+    quantity int
+}
+
+Enum order_status {
+    inquiry
+    completed
+    cancelled
+}
+Table order {
+    id int [pk]
+    user_id int [ref: > user.id]
+    status order_status
+    total_price int
+    created_at timestamp
+    updated_at timestamp
+}
+Table order_item {
+    id int [pk]
+    order_id int [ref: > order.id]
+    product_id int [ref: > product.id]
+    quantity int
+}
