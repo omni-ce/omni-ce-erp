@@ -7,13 +7,7 @@ export const settingService = {
       await satellite.get<Response<Record<string, string | undefined>>>(
         "/api/setting/all",
       );
-    const data = response.data.data;
-    Object.entries(data).forEach(([key, val]) => {
-      if (val !== undefined) {
-        localStorage.setItem(`setting:${key}`, val);
-      }
-    });
-    return data;
+    return response.data.data;
   },
 
   setSettings: async (data: Record<string, string>) => {
@@ -21,9 +15,6 @@ export const settingService = {
       "/api/setting/set",
       data,
     );
-    Object.entries(data).forEach(([key, val]) => {
-      localStorage.setItem(`setting:${key}`, val);
-    });
     return response.data;
   },
 

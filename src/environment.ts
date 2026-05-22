@@ -32,8 +32,20 @@ const getBooleanSetting = (key: string, fallback: boolean): boolean => {
   return value === "true";
 };
 
-export const VITE_APP_NAME = getSetting("app_name", env.VITE_APP_NAME || "Base Project");
-export const VITE_FORCE_LOGIN = getBooleanSetting("is_force_login", isBoolean("VITE_FORCE_LOGIN"));
-export const VITE_HIDE_MAINTENANCE = getBooleanSetting("is_hide_maintenance", !isBoolean("VITE_HIDE_MAINTENANCE"));
-export const VITE_HIDE_DEV_INFO = getBooleanSetting("is_hide_dev_info", !isBoolean("VITE_HIDE_DEV_INFO"));
-export const VITE_HIDE_DOCUMENTATION = getBooleanSetting("is_hide_documentation", !isBoolean("VITE_HIDE_DOCUMENTATION"));
+export const VITE_APP_NAME = getSetting("app_name", "Base Project");
+export const VITE_FORCE_LOGIN = getBooleanSetting(
+  "is_force_login",
+  isBoolean("VITE_FORCE_LOGIN"),
+);
+export const VITE_HIDE_MAINTENANCE = getBooleanSetting(
+  "is_hide_maintenance",
+  !isBoolean("VITE_HIDE_MAINTENANCE"),
+);
+export const VITE_HIDE_DEV_INFO = getBooleanSetting(
+  "is_hide_dev_info",
+  !isBoolean("VITE_HIDE_DEV_INFO"),
+);
+export const VITE_HIDE_DOCUMENTATION = getBooleanSetting(
+  "is_hide_documentation",
+  !isBoolean("VITE_HIDE_DOCUMENTATION"),
+);
