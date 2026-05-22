@@ -10,6 +10,7 @@ export interface WithPagination<T> {
   rows: T[];
   pagination: PaginationMeta;
 }
+
 interface PaginationMeta {
   page: number;
   limit: number;

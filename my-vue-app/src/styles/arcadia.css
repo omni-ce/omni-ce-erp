@@ -947,3 +947,200 @@
     text-align: center;
   }
 }
+
+/* Scoped layout styles for Vue-Go Landing page */
+
+.tech-stack-section {
+  padding: var(--spacing-24) 0;
+  border-top: 1px solid var(--color-silver-pine);
+  border-bottom: 1px solid var(--color-silver-pine);
+  background: var(--color-white-canvas);
+}
+
+.tech-stack-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-32);
+}
+
+.tech-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-graphite);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: all 0.2s ease;
+}
+
+.tech-link:hover {
+  opacity: 1;
+  color: var(--color-evergreen-deep);
+  transform: translateY(-1px);
+}
+
+/* Terminal Preview Container */
+.terminal-preview-container {
+  margin-top: var(--spacing-48);
+  max-width: 600px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.terminal-box {
+  background: var(--color-mid-tone-charcoal);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+
+.terminal-header {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #ff5f56;
+}
+.dot-yellow {
+  background: #ffbd2e;
+}
+.dot-green {
+  background: #27c93f;
+}
+
+.terminal-title {
+  font-size: 11px;
+  color: var(--color-silver-pine);
+  margin-left: 12px;
+  font-family: monospace;
+}
+
+.terminal-body {
+  padding: 16px;
+  margin: 0;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e5ebe7;
+  overflow-x: auto;
+}
+
+.text-prompt {
+  color: var(--color-verdant-accent);
+}
+
+.text-cmd {
+  color: #ffffff;
+}
+
+.text-comment {
+  color: var(--color-fog-gray);
+}
+
+/* Quick Start section styles */
+.quick-start-section {
+  padding: var(--spacing-96) 0;
+  background: var(--color-white-canvas);
+  border-bottom: 1px solid var(--color-silver-pine);
+}
+
+.quick-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-40);
+}
+
+.quick-start-card {
+  background: var(--color-pampas);
+  border-radius: var(--radius-cards);
+  padding: var(--card-padding);
+  border: 1px solid var(--color-silver-pine);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.quick-start-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-evergreen-deep);
+  box-shadow: 0 8px 24px rgba(16, 67, 54, 0.05);
+}
+
+.quick-start-step {
+  font-size: 28px;
+  font-weight: 800;
+  color: rgba(16, 67, 54, 0.2);
+  margin-bottom: var(--spacing-8);
+}
+
+.quick-start-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-evergreen-deep);
+  margin-bottom: var(--spacing-16);
+}
+
+.quick-start-code {
+  display: block;
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--color-evergreen-deep);
+  background: rgba(16, 67, 54, 0.05);
+  padding: var(--spacing-8) var(--spacing-16);
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.requirements-title {
+  font-family: var(--font-dm-sans);
+}
+
+.language-toggle-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-buttons);
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+}
+
+.metrics-grid-3 {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+@media (max-width: 900px) {
+  .quick-start-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-16);
+  }
+}
+
+@media (max-width: 680px) {
+  .metrics-grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+}

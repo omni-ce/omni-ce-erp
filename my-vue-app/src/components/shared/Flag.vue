@@ -1,10 +1,17 @@
-<script lang="ts">
-import * as flags from "@/assets/flags";
+<script setup lang="ts">
+import { computed } from "vue";
+import { LanguageKey } from "@/types/world";
 
 const props = defineProps<{
-  code: string;
+  code: LanguageKey | string;
 }>();
+
+const flagSrc = computed(() => {
+  const codeStr = typeof props.code === "string" ? props.code : String(props.code);
+  return `/flags/${codeStr.toUpperCase()}.svg`;
+});
 </script>
+
 <template>
-  <img :src="flags[props.code]" alt="" />
+  <img :src="flagSrc" :alt="typeof code === 'string' ? code : ''" class="flag-icon" />
 </template>

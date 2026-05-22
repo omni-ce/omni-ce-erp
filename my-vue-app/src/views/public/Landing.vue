@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { storeToRefs } from "pinia";
+import { useLanguageStore } from "@/stores/languageStore";
 
 // Animate-in observer
 const heroVisible = ref(false);
@@ -33,44 +35,10 @@ onMounted(() => {
 // Navigation mobile toggle
 const mobileMenuOpen = ref(false);
 
-// Multi-language implementation matching React's languageStore
-const getInitialLanguage = (): "id" | "en" => {
-  try {
-    const saved = localStorage.getItem("app-language");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed?.state?.languageCode) {
-        return parsed.state.languageCode;
-      }
-    }
-  } catch (e) {
-    // ignore
-  }
-  return "id"; // Default language
-};
-
-const languageCode = ref<"id" | "en">(getInitialLanguage());
-
-const setLanguage = (code: "id" | "en") => {
-  languageCode.value = code;
-  try {
-    localStorage.setItem(
-      "app-language",
-      JSON.stringify({ state: { languageCode: code } })
-    );
-  } catch (e) {
-    // ignore
-  }
-};
-
-const toggleLanguage = () => {
-  const nextLang = languageCode.value === "id" ? "en" : "id";
-  setLanguage(nextLang);
-};
-
-const language = (textMap: { id: string; en: string }) => {
-  return textMap[languageCode.value] || textMap["en"];
-};
+// Multi-language store integration
+const languageStore = useLanguageStore();
+const { languageCode } = storeToRefs(languageStore);
+const { toggleLanguage, language } = languageStore;
 
 // Features data
 const features = [
@@ -78,8 +46,8 @@ const features = [
     icon: "⚡",
     title: { id: "Sangat Cepat", en: "Blazing Fast" },
     description: {
-      id: "React 19 + Vite untuk HMR instan, Go backend untuk performa terbaik.",
-      en: "React 19 + Vite for instant HMR, Go compiled backend for peak performance.",
+      id: "Vue 3 + Vite untuk HMR instan, Go backend untuk performa terbaik.",
+      en: "Vue 3 + Vite for instant HMR, Go compiled backend for peak performance.",
     },
   },
   {
@@ -124,15 +92,18 @@ const features = [
   },
 ];
 
-// Tech stack list matching React
+// Tech stack list matching Vue
 const techStack = [
-  { label: "React 19", link: "https://react.dev/" },
+  { label: "Vue 3", link: "https://vuejs.org" },
   { label: "VitePWA", link: "https://vite-pwa-org.netlify.app/" },
   { label: "TailwindCSS v4", link: "https://tailwindcss.com/" },
   { label: "Go/Fiber v2", link: "https://gofiber.io/" },
   { label: "Zustand", link: "https://zustand-demo.pmnd.rs/" },
   { label: "GORM", link: "https://gorm.io/" },
-  { label: "SSE", link: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" },
+  {
+    label: "SSE",
+    link: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+  },
   { label: "Docker", link: "https://www.docker.com/" },
 ];
 
@@ -163,7 +134,7 @@ const openDocs = () => {
                 />
               </svg>
             </div>
-            <span class="brand-text">React-Go</span>
+            <span class="brand-text">Vue-Go</span>
           </div>
         </div>
 
@@ -203,7 +174,7 @@ const openDocs = () => {
             🌐 {{ languageCode.toUpperCase() }}
           </button>
           <a
-            href="https://github.com/omni-ce/omni-ce-react-go"
+            href="https://github.com/omni-ce/omni-ce-vue-go"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-ghost"
@@ -211,11 +182,7 @@ const openDocs = () => {
           >
             GitHub
           </a>
-          <a
-            href="/auth/login"
-            class="btn-primary-cta"
-            id="btn-sign-in"
-          >
+          <a href="/auth/login" class="btn-primary-cta" id="btn-sign-in">
             {{ language({ id: "Masuk Sekarang", en: "Login Now" }) }}
           </a>
         </div>
@@ -242,25 +209,41 @@ const openDocs = () => {
         <div class="hero-badge">
           <span class="badge-dot"></span>
           <span class="badge-text">
-            {{ language({ id: "Template Starter Open Source", en: "Open Source Starter Template" }) }}
+            {{
+              language({
+                id: "Template Starter Open Source",
+                en: "Open Source Starter Template",
+              })
+            }}
           </span>
         </div>
 
         <h1 class="hero-title" id="hero-title">
-          {{ language({ id: "Bangun Aplikasi Full-Stack", en: "Build Full-Stack Apps" }) }}
+          {{
+            language({
+              id: "Bangun Aplikasi Full-Stack",
+              en: "Build Full-Stack Apps",
+            })
+          }}
           <br />
-          <span class="title-accent">React + Go</span>
+          <span class="title-accent">Vue + Go</span>
         </h1>
 
         <p class="hero-subtitle" id="hero-subtitle">
-          {{ language({
-            id: "Clone proyek ini dan mulai coding. Sudah dikonfigurasi dengan autentikasi, dasbor admin, tema gelap/terang, multi-bahasa, dan pengaturan Docker siap produksi.",
-            en: "Clone this project and start coding. Pre-configured with authentication, admin dashboard, dark/light theme, multi-language, and production-ready Docker setup."
-          }) }}
+          {{
+            language({
+              id: "Clone proyek ini dan mulai coding. Sudah dikonfigurasi dengan autentikasi, dasbor admin, tema gelap/terang, multi-bahasa, dan pengaturan Docker siap produksi.",
+              en: "Clone this project and start coding. Pre-configured with authentication, admin dashboard, dark/light theme, multi-language, and production-ready Docker setup.",
+            })
+          }}
         </p>
 
         <div class="hero-actions">
-          <a href="/auth/login" class="btn-primary-cta btn-lg" id="btn-hero-demo">
+          <a
+            href="/auth/login"
+            class="btn-primary-cta btn-lg"
+            id="btn-hero-demo"
+          >
             {{ language({ id: "Masuk Sekarang", en: "Login Now" }) }}
             <svg
               width="16"
@@ -279,7 +262,7 @@ const openDocs = () => {
             </svg>
           </a>
           <a
-            href="https://github.com/omni-ce/omni-ce-react-go"
+            href="https://github.com/omni-ce/omni-ce-vue-go"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-ghost btn-lg"
@@ -300,7 +283,9 @@ const openDocs = () => {
               </div>
               <span class="terminal-title">terminal</span>
             </div>
-            <pre class="terminal-body"><span class="text-prompt">$</span> <span class="text-cmd">git clone https://github.com/omni-ce/omni-ce-react-go.git .</span>
+            <pre
+              class="terminal-body"
+            ><span class="text-prompt">$</span> <span class="text-cmd">git clone https://github.com/omni-ce/omni-ce-vue-go.git .</span>
 <span class="text-prompt">$</span> <span class="text-cmd">bash initialize.sh</span>
 <span class="text-prompt">$(terminal-1:fe)</span> <span class="text-cmd">bun run dev</span>
 <span class="text-prompt">$(terminal-2:be)</span> <span class="text-cmd">air</span>
@@ -338,12 +323,24 @@ const openDocs = () => {
     >
       <div class="section-inner">
         <div class="section-header" :class="{ visible: featuresVisible }">
-          <span class="section-tag">{{ language({ id: "Fitur", en: "Capabilities" }) }}</span>
+          <span class="section-tag">{{
+            language({ id: "Fitur", en: "Capabilities" })
+          }}</span>
           <h2 class="section-title" id="features-title">
-            {{ language({ id: "Semua yang Anda Butuhkan", en: "Everything You Need" }) }}
+            {{
+              language({
+                id: "Semua yang Anda Butuhkan",
+                en: "Everything You Need",
+              })
+            }}
           </h2>
           <p class="section-description">
-            {{ language({ id: "Sudah dikonfigurasi dan siap produksi. Tinggal clone, kustomisasi, dan deploy.", en: "Pre-configured and production-ready. Just clone, customize, and deploy." }) }}
+            {{
+              language({
+                id: "Sudah dikonfigurasi dan siap produksi. Tinggal clone, kustomisasi, dan deploy.",
+                en: "Pre-configured and production-ready. Just clone, customize, and deploy.",
+              })
+            }}
           </p>
         </div>
 
@@ -360,7 +357,9 @@ const openDocs = () => {
               <span class="feature-icon">{{ feature.icon }}</span>
             </div>
             <h3 class="feature-title">{{ language(feature.title) }}</h3>
-            <p class="feature-description">{{ language(feature.description) }}</p>
+            <p class="feature-description">
+              {{ language(feature.description) }}
+            </p>
             <a href="/doc" class="feature-link">
               {{ language({ id: "Pelajari selengkapnya", en: "Learn more" }) }}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -385,31 +384,33 @@ const openDocs = () => {
       data-section="metrics"
     >
       <div class="section-inner">
-        <h2 class="requirements-title" style="text-align: center; color: var(--color-white-canvas); margin-bottom: 48px; font-size: 36px; font-weight: 700;">
-          {{ language({ id: "Persyaratan Minimum", en: "Minimum Requirements" }) }}
+        <h2
+          class="requirements-title"
+          style="
+            text-align: center;
+            color: var(--color-white-canvas);
+            margin-bottom: 48px;
+            font-size: 36px;
+            font-weight: 700;
+          "
+        >
+          {{
+            language({ id: "Persyaratan Minimum", en: "Minimum Requirements" })
+          }}
         </h2>
-        <div class="metrics-grid metrics-grid-3" :class="{ visible: metricsVisible }">
-          <div
-            class="metric-card"
-            style="transition-delay: 0ms;"
-            id="req-node"
-          >
+        <div
+          class="metrics-grid metrics-grid-3"
+          :class="{ visible: metricsVisible }"
+        >
+          <div class="metric-card" style="transition-delay: 0ms" id="req-node">
             <span class="metric-value">v20.20.2+</span>
             <span class="metric-label">Node.js</span>
           </div>
-          <div
-            class="metric-card"
-            style="transition-delay: 120ms;"
-            id="req-bun"
-          >
+          <div class="metric-card" style="transition-delay: 120ms" id="req-bun">
             <span class="metric-value">v1.3.6+</span>
             <span class="metric-label">Bun</span>
           </div>
-          <div
-            class="metric-card"
-            style="transition-delay: 240ms;"
-            id="req-go"
-          >
+          <div class="metric-card" style="transition-delay: 240ms" id="req-go">
             <span class="metric-value">v1.25.6+</span>
             <span class="metric-label">Go</span>
           </div>
@@ -425,28 +426,74 @@ const openDocs = () => {
     >
       <div class="section-inner">
         <div class="section-header" :class="{ visible: quickStartVisible }">
-          <span class="section-tag">{{ language({ id: "Langkah-Langkah", en: "Steps" }) }}</span>
+          <span class="section-tag">{{
+            language({ id: "Langkah-Langkah", en: "Steps" })
+          }}</span>
           <h2 class="section-title">
-            {{ language({ id: "Mulai dalam Hitungan Detik", en: "Get Started in Seconds" }) }}
+            {{
+              language({
+                id: "Mulai dalam Hitungan Detik",
+                en: "Get Started in Seconds",
+              })
+            }}
           </h2>
           <p class="section-description">
-            {{ language({ id: "Tiga langkah menuju proyek baru Anda.", en: "Three steps to your new project." }) }}
+            {{
+              language({
+                id: "Tiga langkah menuju proyek baru Anda.",
+                en: "Three steps to your new project.",
+              })
+            }}
           </p>
         </div>
         <div class="quick-start-grid">
-          <div class="quick-start-card" :style="{ opacity: quickStartVisible ? 1 : 0, transform: quickStartVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '100ms' }">
+          <div
+            class="quick-start-card"
+            :style="{
+              opacity: quickStartVisible ? 1 : 0,
+              transform: quickStartVisible
+                ? 'translateY(0)'
+                : 'translateY(20px)',
+              transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              transitionDelay: '100ms',
+            }"
+          >
             <div class="quick-start-step">01</div>
             <h3 class="quick-start-title">Clone</h3>
-            <code class="quick-start-code">git clone https://github.com/omni-ce/omni-ce-react-go.git .</code>
+            <code class="quick-start-code"
+              >git clone https://github.com/omni-ce/omni-ce-vue-go.git .</code
+            >
           </div>
-          <div class="quick-start-card" :style="{ opacity: quickStartVisible ? 1 : 0, transform: quickStartVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '200ms' }">
+          <div
+            class="quick-start-card"
+            :style="{
+              opacity: quickStartVisible ? 1 : 0,
+              transform: quickStartVisible
+                ? 'translateY(0)'
+                : 'translateY(20px)',
+              transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              transitionDelay: '200ms',
+            }"
+          >
             <div class="quick-start-step">02</div>
             <h3 class="quick-start-title">Setup</h3>
             <code class="quick-start-code">bash initialize.sh</code>
           </div>
-          <div class="quick-start-card" :style="{ opacity: quickStartVisible ? 1 : 0, transform: quickStartVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '300ms' }">
+          <div
+            class="quick-start-card"
+            :style="{
+              opacity: quickStartVisible ? 1 : 0,
+              transform: quickStartVisible
+                ? 'translateY(0)'
+                : 'translateY(20px)',
+              transition: 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              transitionDelay: '300ms',
+            }"
+          >
             <div class="quick-start-step">03</div>
-            <h3 class="quick-start-title">{{ language({ id: "Jalankan", en: "Run" }) }}</h3>
+            <h3 class="quick-start-title">
+              {{ language({ id: "Jalankan", en: "Run" }) }}
+            </h3>
             <code class="quick-start-code">bun run dev && air</code>
           </div>
         </div>
@@ -458,21 +505,33 @@ const openDocs = () => {
       <div class="cta-gradient-bg"></div>
       <div class="section-inner">
         <div class="cta-content" :class="{ visible: ctaVisible }">
-          <span class="section-tag">{{ language({ id: "Mulai", en: "Get Started" }) }}</span>
+          <span class="section-tag">{{
+            language({ id: "Mulai", en: "Get Started" })
+          }}</span>
           <h2 class="cta-title" id="cta-title">
             {{ language({ id: "Siap Membangun?", en: "Ready to Build?" }) }}
           </h2>
           <p class="cta-description">
-            {{ language({
-              id: "Template ini open source dan gratis digunakan. Beri bintang di GitHub dan mulai kirim proyek berikutnya.",
-              en: "This template is open source and free to use. Star it on GitHub and start shipping your next project."
-            }) }}
+            {{
+              language({
+                id: "Template ini open source dan gratis digunakan. Beri bintang di GitHub dan mulai kirim proyek berikutnya.",
+                en: "This template is open source and free to use. Star it on GitHub and start shipping your next project.",
+              })
+            }}
           </p>
           <div class="cta-actions">
-            <a href="/auth/login" class="btn-primary-cta btn-lg" id="btn-cta-demo">
+            <a
+              href="/auth/login"
+              class="btn-primary-cta btn-lg"
+              id="btn-cta-demo"
+            >
               {{ language({ id: "Masuk Sekarang", en: "Login Now" }) }}
             </a>
-            <button @click="openDocs" class="btn-ghost btn-lg" id="btn-cta-docs">
+            <button
+              @click="openDocs"
+              class="btn-ghost btn-lg"
+              id="btn-cta-docs"
+            >
               {{ language({ id: "Baca Dokumentasi", en: "Read Docs" }) }}
             </button>
           </div>
@@ -501,13 +560,15 @@ const openDocs = () => {
                   />
                 </svg>
               </div>
-              <span class="brand-text">React-Go</span>
+              <span class="brand-text">Vue-Go</span>
             </div>
             <p class="footer-tagline">
-              {{ language({
-                id: "Template Starter Open Source React & Go",
-                en: "Open Source React & Go Starter Template"
-              }) }}
+              {{
+                language({
+                  id: "Template Starter Open Source Vue & Go",
+                  en: "Open Source Vue & Go Starter Template",
+                })
+              }}
             </p>
           </div>
 
@@ -515,20 +576,30 @@ const openDocs = () => {
             <div class="footer-col">
               <h4 class="footer-col-title">Platform</h4>
               <a href="/app/dashboard" class="footer-link">Dashboard</a>
-              <a href="/app/application" class="footer-link">{{ language({ id: "Aplikasi", en: "Application" }) }}</a>
-              <a href="/app/role" class="footer-link">{{ language({ id: "Peran", en: "Role" }) }}</a>
+              <a href="/app/application" class="footer-link">{{
+                language({ id: "Aplikasi", en: "Application" })
+              }}</a>
+              <a href="/app/role" class="footer-link">{{
+                language({ id: "Peran", en: "Role" })
+              }}</a>
             </div>
             <div class="footer-col">
               <h4 class="footer-col-title">Resources</h4>
-              <a href="/doc" class="footer-link">{{ language({ id: "Dokumentasi", en: "Documentation" }) }}</a>
-              <a href="https://github.com/omni-ce/omni-ce-react-go" class="footer-link">GitHub</a>
+              <a href="/doc" class="footer-link">{{
+                language({ id: "Dokumentasi", en: "Documentation" })
+              }}</a>
+              <a
+                href="https://github.com/omni-ce/omni-ce-vue-go"
+                class="footer-link"
+                >GitHub</a
+              >
             </div>
           </div>
         </div>
 
         <div class="footer-bottom">
           <span class="footer-copyright">
-            © 2026 React-Go. All rights reserved.
+            © 2026 Vue-Go. All rights reserved.
           </span>
           <div class="footer-legal">
             <a href="#" class="footer-legal-link">Privacy</a>
@@ -540,196 +611,3 @@ const openDocs = () => {
     </footer>
   </div>
 </template>
-
-<style scoped>
-/* Scoped layout styles for React-Go Landing page */
-
-.tech-stack-section {
-  padding: var(--spacing-24) 0;
-  border-top: 1px solid var(--color-silver-pine);
-  border-bottom: 1px solid var(--color-silver-pine);
-  background: var(--color-white-canvas);
-}
-
-.tech-stack-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-32);
-}
-
-.tech-link {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-graphite);
-  text-decoration: none;
-  opacity: 0.75;
-  transition: all 0.2s ease;
-}
-
-.tech-link:hover {
-  opacity: 1;
-  color: var(--color-evergreen-deep);
-  transform: translateY(-1px);
-}
-
-/* Terminal Preview Container */
-.terminal-preview-container {
-  margin-top: var(--spacing-48);
-  max-width: 600px;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.terminal-box {
-  background: var(--color-mid-tone-charcoal);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  text-align: left;
-}
-
-.terminal-header {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.terminal-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.terminal-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.dot-red { background: #ff5f56; }
-.dot-yellow { background: #ffbd2e; }
-.dot-green { background: #27c93f; }
-
-.terminal-title {
-  font-size: 11px;
-  color: var(--color-silver-pine);
-  margin-left: 12px;
-  font-family: monospace;
-}
-
-.terminal-body {
-  padding: 16px;
-  margin: 0;
-  font-family: monospace;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #e5ebe7;
-  overflow-x: auto;
-}
-
-.text-prompt {
-  color: var(--color-verdant-accent);
-}
-
-.text-cmd {
-  color: #ffffff;
-}
-
-.text-comment {
-  color: var(--color-fog-gray);
-}
-
-/* Quick Start section styles */
-.quick-start-section {
-  padding: var(--spacing-96) 0;
-  background: var(--color-white-canvas);
-  border-bottom: 1px solid var(--color-silver-pine);
-}
-
-.quick-start-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-24);
-  margin-top: var(--spacing-40);
-}
-
-.quick-start-card {
-  background: var(--color-pampas);
-  border-radius: var(--radius-cards);
-  padding: var(--card-padding);
-  border: 1px solid var(--color-silver-pine);
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.quick-start-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-evergreen-deep);
-  box-shadow: 0 8px 24px rgba(16, 67, 54, 0.05);
-}
-
-.quick-start-step {
-  font-size: 28px;
-  font-weight: 800;
-  color: rgba(16, 67, 54, 0.2);
-  margin-bottom: var(--spacing-8);
-}
-
-.quick-start-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--color-evergreen-deep);
-  margin-bottom: var(--spacing-16);
-}
-
-.quick-start-code {
-  display: block;
-  font-family: monospace;
-  font-size: 11px;
-  color: var(--color-evergreen-deep);
-  background: rgba(16, 67, 54, 0.05);
-  padding: var(--spacing-8) var(--spacing-16);
-  border-radius: 6px;
-  word-break: break-all;
-}
-
-.requirements-title {
-  font-family: var(--font-dm-sans);
-}
-
-.language-toggle-btn {
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: var(--radius-buttons);
-}
-
-.cta-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-16);
-}
-
-.metrics-grid-3 {
-  grid-template-columns: repeat(3, 1fr) !important;
-}
-
-@media (max-width: 900px) {
-  .quick-start-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-16);
-  }
-}
-
-@media (max-width: 680px) {
-  .metrics-grid-3 {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>
