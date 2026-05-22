@@ -9,8 +9,8 @@ import Loading from "@/components/Loading";
 import RoleStepper from "@/components/RoleStepper";
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
-import { VITE_APP_NAME, VITE_FORCE_LOGIN } from "@/environment";
 import { auth_login_navigate } from "@/constant";
+import { useSettingStore } from "@/stores/settingStore";
 
 export default function SelectRolePage() {
   const navigate = useNavigate();
@@ -18,12 +18,19 @@ export default function SelectRolePage() {
   const { user, isLoading, validateToken } = useAuthStore();
   const { role_selected, setRoleSelected, setRules } = useRuleStore();
 
+  const appName = useSettingStore((state) =>
+    state.getSetting("app_name", "Base Project"),
+  );
+  const isForceLogin = useSettingStore((state) =>
+    state.getBooleanSetting("is_force_login", false),
+  );
+
   // Check auth
   useEffect(() => {
     const check = async () => {
       const { isValid, rules } = await validateToken();
       if (!isValid) {
-        navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, {
+        navigate(isForceLogin ? "/" : auth_login_navigate, {
           replace: true,
         });
       }
@@ -33,7 +40,7 @@ export default function SelectRolePage() {
     };
     check();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [validateToken, navigate]);
+  }, [validateToken, navigate, isForceLogin]);
 
   // If su, skip this page
   useEffect(() => {
@@ -85,7 +92,7 @@ export default function SelectRolePage() {
           <img src={AppIconSvg} alt="App" className="w-12 h-12" />
           <div>
             <h1 className="text-2xl font-bold text-foreground tracking-tight">
-              {VITE_APP_NAME}
+              {appName}
             </h1>
             <p className="text-xs text-dark-400">
               {language({ id: "Pilih Peran", en: "Select Role" })}

@@ -30,11 +30,7 @@ import {
 import { IconComponent } from "@/components/ui/IconSelector";
 import Image from "@/components/Image";
 import { cn } from "@/lib/utils";
-import {
-  VITE_APP_NAME,
-  VITE_FORCE_LOGIN,
-  VITE_HIDE_DOCUMENTATION,
-} from "@/environment";
+import { useSettingStore } from "@/stores/settingStore";
 import { settingService } from "@/services/setting.service";
 
 export interface ISidebarLink extends Omit<Partial<RouteObject>, "children"> {
@@ -193,15 +189,19 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
     useRuleStore();
 
   const [roleDialogOpen, setRoleDialogOpen] = useState(false);
-  const [isShowChatButtonSide, setIsShowChatButtonSide] = useState<boolean>(false);
 
-  useEffect(() => {
-    settingService.getAll()
-      .then((settings) => {
-        setIsShowChatButtonSide(settings.is_show_chat_button_side === "true");
-      })
-      .catch((err: unknown) => console.error("Failed to load chat button setting:", err));
-  }, []);
+  const appName = useSettingStore((state) =>
+    state.getSetting("app_name", "Base Project"),
+  );
+  const isForceLogin = useSettingStore((state) =>
+    state.getBooleanSetting("is_force_login", false),
+  );
+  const isHideDocumentation = useSettingStore((state) =>
+    state.getBooleanSetting("is_hide_documentation", false),
+  );
+  const isShowChatButtonSide = useSettingStore((state) =>
+    state.getBooleanSetting("is_show_chat_button_side", false),
+  );
 
   const canSwitchRole = useMemo(() => {
     if (!user) return false;
@@ -256,7 +256,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
     const checkAuth = async () => {
       const { isValid, rules } = await validateToken();
       if (!isValid) {
-        navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, {
+        navigate(isForceLogin ? "/" : auth_login_navigate, {
           replace: true,
         });
         return;
@@ -325,7 +325,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
   const handleLogout = () => {
     clearRoleSelected();
     logout();
-    navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate, { replace: true });
+    navigate(isForceLogin ? "/" : auth_login_navigate, { replace: true });
   };
 
   const handleNavClick = (path: string) => {
@@ -432,7 +432,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
                   </div>
                   <div className="min-w-0">
                     <h1 className="text-base font-bold text-foreground tracking-tight truncate">
-                      {VITE_APP_NAME}
+                      {appName}
                     </h1>
                     <p className="text-[10px] text-dark-400 truncate">
                       {version}
@@ -557,7 +557,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
           </Link>
 
           {/* Docs */}
-          {VITE_HIDE_DOCUMENTATION && (
+          {!isHideDocumentation && (
             <button
               onClick={() =>
                 window.open("/doc", "_blank", "noopener,noreferrer")

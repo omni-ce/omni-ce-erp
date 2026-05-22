@@ -12,11 +12,7 @@ import { IconComponent } from "@/components/ui/IconSelector";
 import satellite from "@/lib/satellite";
 import type { Response } from "@/types/response";
 import Image from "@/components/Image";
-import {
-  VITE_APP_NAME,
-  VITE_HIDE_DEV_INFO,
-  VITE_HIDE_MAINTENANCE,
-} from "@/environment";
+import { useSettingStore } from "@/stores/settingStore";
 
 interface Props {}
 export default function SettingPage({}: Props) {
@@ -24,6 +20,16 @@ export default function SettingPage({}: Props) {
   const isSu = user?.role === "su";
 
   const { language } = useLanguageStore();
+
+  const appName = useSettingStore((state) =>
+    state.getSetting("app_name", "Base Project"),
+  );
+  const isHideMaintenance = useSettingStore((state) =>
+    state.getBooleanSetting("is_hide_maintenance", false),
+  );
+  const isHideDevInfo = useSettingStore((state) =>
+    state.getBooleanSetting("is_hide_dev_info", false),
+  );
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -477,7 +483,7 @@ export default function SettingPage({}: Props) {
       </form>
 
       {/* Maintenance Mode — su only */}
-      {isSu && VITE_HIDE_MAINTENANCE && (
+      {isSu && !isHideMaintenance && (
         <div className="bg-dark-800 border border-dark-600/40 rounded-2xl p-6 space-y-4">
           <SectionTitle>
             {language({
@@ -526,7 +532,7 @@ export default function SettingPage({}: Props) {
       )}
 
       {/* Developer Credit */}
-      {VITE_HIDE_DEV_INFO && (
+      {!isHideDevInfo && (
         <div className="bg-dark-800 border border-dark-600/40 rounded-2xl p-6 space-y-3">
           <SectionTitle>
             {language({ id: "Tentang", en: "About" })}
@@ -537,7 +543,7 @@ export default function SettingPage({}: Props) {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-foreground">
-                {VITE_APP_NAME}
+                {appName}
               </h3>
               <p className="text-xs text-dark-400 mt-0.5">
                 React + Go Starter Template

@@ -5,6 +5,7 @@ import { useLanguageStore } from "@/stores/languageStore";
 import { settingService } from "@/services/setting.service";
 import { IconComponent } from "@/components/ui/IconSelector";
 import SectionTitle from "@/components/SectionTitle";
+import { useSettingStore } from "@/stores/settingStore";
 
 interface Props {
   ruleKey: string;
@@ -12,6 +13,7 @@ interface Props {
 
 export default function ApplicationPage({ ruleKey }: Props) {
   const { language } = useLanguageStore();
+  const setSettingsState = useSettingStore((state) => state.setSettingsState);
 
   const [formData, setFormData] = useState<Record<string, string>>({
     app_name: "",
@@ -106,7 +108,7 @@ export default function ApplicationPage({ ruleKey }: Props) {
     setToastMsg("");
 
     try {
-      await settingService.setSettings(formData);
+      await setSettingsState(formData);
       setToastType("success");
       setToastMsg(
         language({

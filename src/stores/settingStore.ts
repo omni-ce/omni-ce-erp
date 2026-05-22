@@ -7,7 +7,7 @@ interface SettingState {
   fetchSettings: () => Promise<Record<string, string>>;
   getSetting: (key: string, fallback: string) => string;
   getBooleanSetting: (key: string, fallback: boolean) => boolean;
-  setSettingsState: (data: Record<string, string>) => void;
+  setSettingsState: (data: Record<string, string>) => Promise<void>;
 }
 
 export const useSettingStore = create<SettingState>()((set, get) => ({
@@ -41,9 +41,15 @@ export const useSettingStore = create<SettingState>()((set, get) => ({
     if (val === undefined) return fallback;
     return val === "true" || val === "1";
   },
-  setSettingsState: (data: Record<string, string>) => {
-    set((state) => ({
-      settings: { ...state.settings, ...data },
-    }));
+  setSettingsState: async (data: Record<string, string>) => {
+    try {
+      await settingService.setSettings(data);
+      set((state) => ({
+        settings: { ...state.settings, ...data },
+      }));
+    } catch (error) {
+      console.error("Failed to save settings:", error);
+      throw error;
+    }
   },
 }));

@@ -27,8 +27,6 @@ import DocPage from "@/pages/doc";
 // Errors
 import ErrorBoundaryPage from "@/pages/error/ErrorBoundaryPage";
 import NotFoundPage from "@/pages/error/NotFoundPage";
-import { VITE_FORCE_LOGIN } from "./environment";
-
 export const sidebarSystemLinks: ISidebarLink[] = [
   {
     label: { id: "Dashboard", en: "Dashboard" },
@@ -51,89 +49,91 @@ export const sidebarSystemLinks: ISidebarLink[] = [
   },
 ];
 
-const forceLogin = [
-  {
-    path: VITE_FORCE_LOGIN ? "/" : "login",
-    element: <AuthLayout />,
-    children: [
-      {
-        index: true,
-        element: <LoginPage />,
-      },
-    ],
-  },
-];
+export const getRoutes = (isForceLogin: boolean): RouteObject[] => {
+  const forceLogin = [
+    {
+      path: isForceLogin ? "/" : "login",
+      element: <AuthLayout />,
+      children: [
+        {
+          index: true,
+          element: <LoginPage />,
+        },
+      ],
+    },
+  ];
 
-const withLandingPage = [
-  {
-    path: "/",
-    element: <PublicLayout />,
-    children: [
-      {
-        index: true,
-        element: <LandingPage />,
-      },
-    ],
-  },
-  ...forceLogin,
-];
+  const withLandingPage = [
+    {
+      path: "/",
+      element: <PublicLayout />,
+      children: [
+        {
+          index: true,
+          element: <LandingPage />,
+        },
+      ],
+    },
+    ...forceLogin,
+  ];
 
-export const routers = createBrowserRouter([
-  {
-    path: "/",
-    children: [
-      ...(VITE_FORCE_LOGIN ? forceLogin : withLandingPage),
-      {
-        path: "select-role",
-        element: <SelectRolePage />,
-      },
-      {
-        path: "app",
-        element: (
-          <AppLayout sidebarLinks={[...sidebarSystemLinks, ...sidebarLinks]} />
-        ),
-        children: [
-          ...(() => {
-            const flatten = (
-              links: ISidebarLink[],
-              base = "",
-            ): RouteObject[] => {
-              return links.flatMap((link) => {
-                const fullPath = base ? `${base}/${link.path}` : link.path;
-                const routes: RouteObject[] = [];
-                if (link.element) {
-                  routes.push({
-                    path: fullPath,
-                    element: link.element,
-                  });
-                }
-                if (link.children) {
-                  routes.push(...flatten(link.children, fullPath));
-                }
-                return routes;
-              });
-            };
-            return flatten([...sidebarSystemLinks, ...sidebarLinks]);
-          })(),
-          {
-            path: "setting",
-            element: <SettingPage />,
-          },
-          {
-            path: "notification",
-            element: <NotificationPage />,
-          },
-        ],
-      },
-    ],
-    errorElement: <ErrorBoundaryPage />,
-  },
-  {
-    path: "doc",
-    element: <DocPage />,
-  },
-  {
-    path: "*",
-    element: <NotFoundPage />,
-  },
-]);
+  return [
+    {
+      path: "/",
+      children: [
+        ...(isForceLogin ? forceLogin : withLandingPage),
+        {
+          path: "select-role",
+          element: <SelectRolePage />,
+        },
+        {
+          path: "app",
+          element: (
+            <AppLayout sidebarLinks={[...sidebarSystemLinks, ...sidebarLinks]} />
+          ),
+          children: [
+            ...(() => {
+              const flatten = (
+                links: ISidebarLink[],
+                base = "",
+              ): RouteObject[] => {
+                return links.flatMap((link) => {
+                  const fullPath = base ? `${base}/${link.path}` : link.path;
+                  const routes: RouteObject[] = [];
+                  if (link.element) {
+                    routes.push({
+                      path: fullPath,
+                      element: link.element,
+                    });
+                  }
+                  if (link.children) {
+                    routes.push(...flatten(link.children, fullPath));
+                  }
+                  return routes;
+                });
+              };
+              return flatten([...sidebarSystemLinks, ...sidebarLinks]);
+            })(),
+            {
+              path: "setting",
+              element: <SettingPage />,
+            },
+            {
+              path: "notification",
+              element: <NotificationPage />,
+            },
+          ],
+        },
+      ],
+      errorElement: <ErrorBoundaryPage />,
+    },
+    {
+      path: "doc",
+      element: <DocPage />,
+    },
+    {
+      path: "*",
+      element: <NotFoundPage />,
+    },
+  ];
+};

@@ -8,7 +8,7 @@ import { IconComponent } from "@/components/ui/IconSelector";
 import { useAuthStore } from "@/stores/authStore";
 import Image from "@/components/Image";
 import { auth_login_navigate } from "@/constant";
-import { VITE_FORCE_LOGIN } from "@/environment";
+import { useSettingStore } from "@/stores/settingStore";
 
 export default function MainLayout() {
   const navigate = useNavigate();
@@ -16,6 +16,9 @@ export default function MainLayout() {
   const { language } = useLanguageStore();
   const { isAuthenticated, user, validateToken, logout } = useAuthStore();
   const [scrollY, setScrollY] = useState(0);
+  const isForceLogin = useSettingStore((state) =>
+    state.getBooleanSetting("is_force_login", false),
+  );
 
   useEffect(() => {
     validateToken();
@@ -103,7 +106,7 @@ export default function MainLayout() {
             ) : (
               <button
                 onClick={() =>
-                  navigate(VITE_FORCE_LOGIN ? "/" : auth_login_navigate)
+                  navigate(isForceLogin ? "/" : auth_login_navigate)
                 }
                 className="px-4 py-2 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98]"
               >

@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
-import dotenv from "dotenv";
 
-import { frontendUrl } from "./variable";
+import { backendUrl, frontendUrl } from "./variable";
 import { playNotification } from "./function";
 
 import Prepare from "./prepare";
@@ -16,10 +15,6 @@ import Product from "./modules/product";
 import Supplier from "./modules/supplier";
 import Warehouse from "./modules/warehouse";
 
- 
-dotenv.config({ path: ".env" });
-const VITE_FORCE_LOGIN = process.env.VITE_FORCE_LOGIN == "true";
-
 test("Full Testing", async ({ page }) => {
   // console.log({ argv, args, module_selected });
   // expect(true).toBeTruthy();
@@ -27,8 +22,17 @@ test("Full Testing", async ({ page }) => {
 
   try {
     await Prepare(page);
+
+    // Ambil setting dari database/table setting
+    const settingsRes = await page.request.get(`${backendUrl}/api/setting/all`);
+    expect(settingsRes.ok()).toBeTruthy();
+    const settingsData = (await settingsRes.json()) as {
+      data?: Record<string, string>;
+    };
+    const isForceLogin = settingsData.data?.is_force_login === "true";
+
     await page.goto(frontendUrl);
-    if (!VITE_FORCE_LOGIN) {
+    if (!isForceLogin) {
       await Landing(page);
     }
     await Login(page); // Super Admin

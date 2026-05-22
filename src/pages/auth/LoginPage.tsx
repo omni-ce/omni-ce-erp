@@ -6,11 +6,14 @@ import AppIconSvg from "@/assets/react_go.svg";
 import { useRuleStore } from "@/stores/ruleStore";
 import { IconComponent } from "@/components/ui/IconSelector";
 import DynamicForm, { type DynamicFormField } from "@/components/DynamicForm";
-import { VITE_APP_NAME } from "@/environment";
+import { useSettingStore } from "@/stores/settingStore";
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const { language } = useLanguageStore();
+  const appName = useSettingStore((state) =>
+    state.getSetting("app_name", "Base Project"),
+  );
 
   const [formData, setFormData] = useState<Record<string, string>>({
     username: "",
@@ -73,7 +76,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-foreground tracking-tight">
-              {VITE_APP_NAME}
+              {appName}
             </h1>
             <p className="text-xs text-dark-400">
               {language({ id: "Dasbor Admin", en: "Admin Dashboard" })}
