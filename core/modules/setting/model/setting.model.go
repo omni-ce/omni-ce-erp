@@ -29,15 +29,23 @@ func (Setting) Seed() []Setting {
 			Value: "React Go",
 		},
 		{
-			Key:   "app_description",
-			Value: "A production-ready starter template for building high-performance full-stack applications using React 19, Go Fiber, and TailwindCSS v4.",
-		},
-		{
-			Key:   "api_host",
-			Value: "http://localhost:3000",
-		},
-		{
 			Key:   "is_show_chat_button_side",
+			Value: "true",
+		},
+		{
+			Key:   "is_force_login",
+			Value: "false",
+		},
+		{
+			Key:   "is_hide_maintenance",
+			Value: "false",
+		},
+		{
+			Key:   "is_hide_dev_info",
+			Value: "false",
+		},
+		{
+			Key:   "is_hide_documentation",
 			Value: "false",
 		},
 	}

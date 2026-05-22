@@ -15,10 +15,11 @@ export default function ApplicationPage({ ruleKey }: Props) {
 
   const [formData, setFormData] = useState<Record<string, string>>({
     app_name: "",
-    app_description: "",
-    api_host: "",
+    is_force_login: "false",
+    is_hide_maintenance: "false",
+    is_hide_dev_info: "false",
+    is_hide_documentation: "false",
     is_show_chat_button_side: "false",
-    maintenance_mode: "false",
   });
 
   const [isLoading, setIsLoading] = useState(true);
@@ -33,11 +34,11 @@ export default function ApplicationPage({ ruleKey }: Props) {
       .then((settings) => {
         setFormData({
           app_name: settings.app_name ?? "React Go",
-          app_description: settings.app_description ?? "",
-          api_host: settings.api_host ?? "http://localhost:3000",
-          is_show_chat_button_side:
-            settings.is_show_chat_button_side ?? "false",
-          maintenance_mode: settings.maintenance_mode ?? "false",
+          is_force_login: settings.is_force_login ?? "false",
+          is_hide_maintenance: settings.is_hide_maintenance ?? "false",
+          is_hide_dev_info: settings.is_hide_dev_info ?? "false",
+          is_hide_documentation: settings.is_hide_documentation ?? "false",
+          is_show_chat_button_side: settings.is_show_chat_button_side ?? "false",
         });
       })
       .catch((err: unknown) => {
@@ -113,6 +114,9 @@ export default function ApplicationPage({ ruleKey }: Props) {
           en: "Application settings saved successfully.",
         }),
       );
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     } catch (err: unknown) {
       console.error(err);
       setToastType("error");
