@@ -71,14 +71,14 @@ const sidebarLinks: ISidebarLink[] = [
     icon: "Pi/PiTreeStructureBold",
     children: [
       {
-        label: { id: "Entitas Perusahaan", en: "Company Entity" },
+        label: { id: "Entitas Perusahaan", en: "Entity" },
         path: "entity",
         element: <CompanyEntityPage ruleKey="company/entity" />,
         strict: true,
         icon: "Fa6/FaBuildingCircleCheck",
       },
       {
-        label: { id: "Cabang Perusahaan", en: "Company Branch" },
+        label: { id: "Cabang Perusahaan", en: "Branch" },
         path: "branch",
         element: <CompanyBranchPage ruleKey="company/branch" />,
         strict: true,

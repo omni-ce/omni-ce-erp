@@ -1,5 +1,5 @@
 // ===================================== //
-// 1. USER, AUTH & SYSTEM MODULES
+// 1. USER, AUTH & SYSTEM
 // ===================================== //
 
 Table user {
@@ -91,7 +91,7 @@ Table example {
 
 
 // ===================================== //
-// 2. ROLE & RULE MODULE
+// 2. ROLE, RULE & WIDGETS
 // ===================================== //
 
 Table role_division {
@@ -131,9 +131,41 @@ Table rule {
   state boolean [default: false]
 }
 
+Table dashboard_widget {
+  id char(36) [pk]
+  role_id bigint [not null, ref: > role.id]
+  type varchar(255) [not null]
+  function_key varchar(255) [not null]
+  col text [not null]
+  label varchar(255) [not null]
+  description varchar(255)
+  icon varchar(255)
+  color varchar(255)
+  bg_color varchar(255)
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
+}
+
 
 // ===================================== //
-// 3. COMPANY, BRANCH & WIDGETS
+// 3. MASTER DATA
+// ===================================== //
+
+Table unit {
+  id bigint [pk, increment]
+  name varchar(100) [not null]
+  short_name varchar(100) [not null]
+  is_weight boolean [not null, default: false]
+  is_measure boolean [not null, default: false]
+  is_liquidity boolean [not null, default: false]
+  is_count boolean [not null, default: false]
+}
+
+
+// ===================================== //
+// 4. COMPANY: ENTITY & BRANCH
 // ===================================== //
 
 Table company_entity {
@@ -171,37 +203,15 @@ Table company_branch {
   updated_by char(36) [not null, ref: > user.id]
 }
 
-Table dashboard_widget {
-  id char(36) [pk]
-  role_id bigint [not null, ref: > role.id]
-  type varchar(255) [not null]
-  function_key varchar(255) [not null]
-  col text [not null]
-  label varchar(255) [not null]
-  description varchar(255)
-  icon varchar(255)
-  color varchar(255)
-  bg_color varchar(255)
-  created_at timestamp
-  created_by char(36) [not null, ref: > user.id]
-  updated_at timestamp
-  updated_by char(36) [not null, ref: > user.id]
-}
+
+// ===================================== //
+// 5. HUMAN RESOURCE
+// ===================================== //
 
 
 // ===================================== //
-// 4. PRODUCT MODULE & MASTER DATA
+// 6. PRODUCT: CATEGORY, TYPE, BRAND, VARIANT, MEMORY, COLOR, CONDITION & ITEM
 // ===================================== //
-
-Table unit {
-  id bigint [pk, increment]
-  name varchar(100) [not null]
-  short_name varchar(100) [not null]
-  is_weight boolean [not null, default: false]
-  is_measure boolean [not null, default: false]
-  is_liquidity boolean [not null, default: false]
-  is_count boolean [not null, default: false]
-}
 
 Table product_category {
   id bigint [pk, increment]
@@ -319,7 +329,7 @@ Table product_item_image {
 
 
 // ===================================== //
-// 5. SUPPLIER MODULE
+// 7. SUPPLIER: ENTITY & PRODUCT
 // ===================================== //
 
 Table supplier_entity {

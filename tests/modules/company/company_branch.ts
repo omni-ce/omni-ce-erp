@@ -21,7 +21,7 @@ async function CompanyBranch(page: Page) {
 
   await insertNewCompanyBranch(
     page,
-    "WPU Community",
+    "Discord",
     "Sandhika Galih",
     "Jl. lupa titik koma",
     ["jawa", "kota ban", "gede", "ranca"],
