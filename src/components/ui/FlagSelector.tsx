@@ -1,4 +1,4 @@
-import { countries } from "@/world";
+import { countries } from "@/lib/world";
 import React, { Fragment, useState } from "react";
 import { MdClose, MdSearch } from "react-icons/md";
 
@@ -77,7 +77,12 @@ export default function FlagSelector({
           <div
             role="button"
             tabIndex={-1}
-            onKeyDown={(e) => { if (e.key === 'Escape') { setIsOpen(false); setSearch(''); } }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setIsOpen(false);
+                setSearch("");
+              }
+            }}
             className="fixed inset-0 z-10"
             onClick={() => {
               setIsOpen(false);

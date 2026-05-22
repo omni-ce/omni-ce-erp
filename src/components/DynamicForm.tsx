@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { useLanguageStore, SUPPORTED_LANGUAGES } from "@/stores/languageStore";
 import { Switch } from "@/components/ui/Switch";
 import * as flags from "country-flag-icons/react/3x2";
-import { countries, languages } from "@/world";
+import { countries, languages } from "@/lib/world";
 import satellite from "@/lib/satellite";
 import type { Response } from "@/types/response";
 import BlankUser from "@/assets/blank-user.svg";
@@ -96,6 +96,7 @@ export type DynamicFormFieldType =
   | "select"
   | "textarea"
   | "array"
+  | "object"
   | "col"
   | "key"
   | "camera"
@@ -143,6 +144,7 @@ export interface DynamicFormFieldNormal<T = unknown> {
   placeholder?: string;
   showOnTrue?: string;
   onlySuperAdmin?: boolean;
+  objectOutput?: "string" | "json";
 }
 
 interface DynamicFormFieldChildren {
@@ -1040,6 +1042,113 @@ function ArrayField({
   );
 }
 
+function ObjectField({
+  field,
+  value,
+  onChange,
+}: {
+  field: DynamicFormField;
+  value: Record<string, unknown> | string | undefined;
+  onChange: (val: Record<string, unknown> | string) => void;
+}) {
+  const parsedValue = useMemo(() => {
+    if (!value) return {};
+    if (typeof value === "object") {
+      return value as unknown as Record<string, unknown>;
+    }
+    if (typeof value === "string") {
+      try {
+        return JSON.parse(value) as Record<string, unknown>;
+      } catch (e) {
+        return {};
+      }
+    }
+    return {};
+  }, [value]);
+
+  const handleChildChange = (childKey: string, childVal: unknown) => {
+    const next = { ...parsedValue, [childKey]: childVal };
+    const objectOutput =
+      (field as DynamicFormFieldNormal).objectOutput ?? "json";
+    if (objectOutput === "string") {
+      onChange(JSON.stringify(next));
+    } else {
+      onChange(next);
+    }
+  };
+
+  return (
+    <div className="mt-2 p-4 border border-dark-600 rounded-xl bg-dark-800">
+      <div className="grid grid-cols-12 gap-4">
+        {field.children?.map((child) => (
+          <div
+            key={child.key}
+            className={
+              getColClass(child) + ` item-field-${field.key}-${child.key}`
+            }
+          >
+            <Label
+              htmlFor={`field-${field.key}-${child.key}`}
+              required={(child as DynamicFormFieldNormal).required}
+            >
+              {child.label}
+            </Label>
+            {child.type === "select" ? (
+              <DynamicSelect
+                field={child}
+                formData={parsedValue as Record<string, string>}
+                onChange={(val) => handleChildChange(child.key, val)}
+              />
+            ) : child.type === "address" ? (
+              <DynamicAddress
+                value={ensureString(parsedValue[child.key])}
+                onChange={(val) => handleChildChange(child.key, val)}
+              />
+            ) : child.type === "file" ? (
+              <DynamicFile
+                field={child}
+                value={ensureString(parsedValue[child.key])}
+                onChange={(val) => handleChildChange(child.key, val)}
+              />
+            ) : child.type === "textarea" ? (
+              <textarea
+                id={`field-${field.key}-${child.key}`}
+                className="mt-1.5 w-full px-4 py-2.5 bg-dark-900 border border-dark-600 rounded-lg text-foreground placeholder-dark-400 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 transition-all text-sm disabled:opacity-50 min-h-20 resize-y"
+                value={ensureString(parsedValue[child.key])}
+                onChange={(e) => handleChildChange(child.key, e.target.value)}
+                minLength={child.minLength}
+                maxLength={child.maxLength}
+                rows={(child as DynamicFormFieldNormal).textareaRows}
+              />
+            ) : (
+              <Input
+                id={`field-${field.key}-${child.key}`}
+                type={child.type}
+                className="mt-1.5"
+                value={String(
+                  (parsedValue[(child as DynamicFormFieldNormal).key] as
+                    | string
+                    | number
+                    | boolean
+                    | undefined) ?? "",
+                )}
+                onChange={(e) =>
+                  handleChildChange(
+                    (child as DynamicFormFieldNormal).key,
+                    e.target.value,
+                  )
+                }
+                minLength={(child as DynamicFormFieldNormal).minLength}
+                maxLength={(child as DynamicFormFieldNormal).maxLength}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function DebouncedInput({
   field,
   formData,
@@ -1849,6 +1958,14 @@ function DynamicFieldRenderer({
           }
           onChange={(newVal) => onChange(field.key, newVal)}
         />
+      ) : field.type === "object" ? (
+        <ObjectField
+          field={field}
+          value={
+            formData[field.key] as Record<string, unknown> | string | undefined
+          }
+          onChange={(newVal) => onChange(field.key, newVal)}
+        />
       ) : field.type === "select" ? (
         <DynamicSelect
           field={field}
@@ -2316,6 +2433,45 @@ export function isDynamicFormValid(
             )
               return false;
           }
+        }
+      }
+    } else if (field.type === "object") {
+      const objVal = formData[field.key];
+      const parsed = (() => {
+        if (!objVal) return {};
+        if (typeof objVal === "object") {
+          return objVal as Record<string, unknown>;
+        }
+        if (typeof objVal === "string") {
+          try {
+            return JSON.parse(objVal) as Record<string, unknown>;
+          } catch (e) {
+            return {};
+          }
+        }
+        return {};
+      })();
+
+      if (field.required && Object.keys(parsed).length === 0) return false;
+      if (field.children) {
+        for (const child of field.children) {
+          const key = child.key;
+          if (!key) continue;
+          const val = parsed[key] ?? "";
+          if (
+            (child as DynamicFormFieldNormal).required &&
+            !(
+              typeof val === "string" ||
+              typeof val === "number" ||
+              typeof val === "boolean" ||
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              (typeof val === "object" && val !== null)
+                ? // eslint-disable-next-line @typescript-eslint/no-base-to-string
+                  String(val)
+                : ""
+            ).trim()
+          )
+            return false;
         }
       }
     } else {

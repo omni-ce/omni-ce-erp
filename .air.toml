@@ -19,6 +19,7 @@ exclude_dir = [
     "playwright-report",
     "tests",
     "erd.*",
+    "my-vue-app",
 ]
 exclude_regex = ["_test\\.go"]
 exclude_unchanged = true

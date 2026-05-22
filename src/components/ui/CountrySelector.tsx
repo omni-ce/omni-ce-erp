@@ -1,4 +1,4 @@
-import { countries } from "@/world";
+import { countries } from "@/lib/world";
 import * as flags from "country-flag-icons/react/3x2";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -104,14 +104,12 @@ export default function CountrySelector({
       >
         {selectedCountry ? (
           <div className="flex items-center gap-2">
-              <div className="h-4 w-6 overflow-hidden rounded-sm shadow-sm">
-                {(() => {
-                  const FlagComponent = flags[selectedCountry.flag];
-                  return (
-                    <FlagComponent className="h-full w-full object-cover" />
-                  );
-                })()}
-              </div>
+            <div className="h-4 w-6 overflow-hidden rounded-sm shadow-sm">
+              {(() => {
+                const FlagComponent = flags[selectedCountry.flag];
+                return <FlagComponent className="h-full w-full object-cover" />;
+              })()}
+            </div>
             <span className="text-sm text-foreground">
               {selectedCountry.name}
             </span>

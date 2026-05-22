@@ -1,0 +1,24 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/global.css",
+    "baseColor": "green",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "vue-icons",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "composables": "@/composables",
+    "hooks": "@/hooks",
+    "shared": "@/components/shared",
+    "types": "@/lib/types"
+  },
+  "registries": {}
+}

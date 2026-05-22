@@ -25,6 +25,8 @@ export default function ApplicationPage({ ruleKey }: Props) {
     is_hide_dev_info: settings.is_hide_dev_info ?? "false",
     is_hide_documentation: settings.is_hide_documentation ?? "false",
     is_show_chat_button_side: settings.is_show_chat_button_side ?? "false",
+    is_use_register: settings.is_use_register ?? "false",
+    register: settings.register ?? "",
   }));
 
   const [isSaving, setIsSaving] = useState(false);
@@ -100,6 +102,7 @@ export default function ApplicationPage({ ruleKey }: Props) {
       label: language({ id: "Registrasi", en: "Register" }),
       type: "object",
       col: 12,
+      showOnTrue: "is_use_register",
       objectOutput: "string", // string | json
       children: [
         {
@@ -107,7 +110,7 @@ export default function ApplicationPage({ ruleKey }: Props) {
           label: language({ id: "Role Default", en: "Default Role" }),
           type: "select",
           col: 3,
-          options: "role",
+          selectOptions: "roles",
         },
       ],
     },

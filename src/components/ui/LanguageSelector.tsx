@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useThemeStore } from "@/stores/themeStore";
 import { SUPPORTED_LANGUAGES, useLanguageStore } from "@/stores/languageStore";
 import { IconComponent } from "@/components/ui/IconSelector";
-import { arrayLanguages } from "@/world";
+import { arrayLanguages } from "@/lib/world";
 import { LanguageKey } from "@/types/world";
 
 interface Props {

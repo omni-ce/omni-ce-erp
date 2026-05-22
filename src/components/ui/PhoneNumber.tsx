@@ -1,4 +1,4 @@
-import { countries } from "@/world";
+import { countries } from "@/lib/world";
 import { useLanguageStore } from "@/stores/languageStore";
 import * as flags from "country-flag-icons/react/3x2";
 import { useState, useRef, useEffect, useMemo, type ElementType } from "react";
