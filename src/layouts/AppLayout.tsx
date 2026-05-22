@@ -32,6 +32,7 @@ import Image from "@/components/Image";
 import { cn } from "@/lib/utils";
 import { useSettingStore } from "@/stores/settingStore";
 import { settingService } from "@/services/setting.service";
+import SupportChat from "@/components/SupportChat";
 
 export interface ISidebarLink extends Omit<Partial<RouteObject>, "children"> {
   show_hr?: boolean;
@@ -46,6 +47,7 @@ export interface ISidebarLink extends Omit<Partial<RouteObject>, "children"> {
   }[];
   children?: ISidebarLink[];
 }
+
 
 interface AppLayoutProps {
   sidebarLinks: ISidebarLink[];
@@ -649,18 +651,7 @@ export default function AppLayout({ sidebarLinks }: AppLayoutProps) {
         </main>
       </div>
 
-      {/* Floating Support Chat Button */}
-      {isShowChatButtonSide && (
-        <a
-          href="https://wa.me/628123456789"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-40 p-3.5 bg-neon-green hover:bg-neon-green/90 text-white rounded-full shadow-lg hover:shadow-neon-green/20 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
-          title="WhatsApp Support"
-        >
-          <IconComponent iconName="Ri/RiWhatsappLine" className="w-6 h-6" />
-        </a>
-      )}
+      <SupportChat isShow={isShowChatButtonSide} />
     </div>
   );
 }
