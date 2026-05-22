@@ -130,7 +130,7 @@ export interface DynamicFormFieldNormal<T = unknown> {
   captchaSecurity?: CaptchaSecurity;
   captchaLength?: number;
   phoneDefaultCountry?: LanguageKey;
-  phoneFirstAntiZero?: boolean;
+  phoneNonZeroPrefix?: boolean;
   children?: DynamicFormField[];
   textMultiLanguage?: boolean;
   rule?: string;
@@ -1981,8 +1981,8 @@ function DynamicFieldRenderer({
           phoneDefaultCountry={
             (field as DynamicFormFieldNormal).phoneDefaultCountry
           }
-          phoneFirstAntiZero={
-            (field as DynamicFormFieldNormal).phoneFirstAntiZero
+          phoneNonZeroPrefix={
+            (field as DynamicFormFieldNormal).phoneNonZeroPrefix
           }
           maxLength={(field as DynamicFormFieldNormal).maxLength}
           error={errors[field.key] || undefined}

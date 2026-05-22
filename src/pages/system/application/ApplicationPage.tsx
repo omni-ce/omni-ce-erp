@@ -5,6 +5,7 @@ import { useLanguageStore } from "@/stores/languageStore";
 import { IconComponent } from "@/components/ui/IconSelector";
 import SectionTitle from "@/components/SectionTitle";
 import { useSettingStore } from "@/stores/settingStore";
+import { LanguageKey } from "@/types/world";
 
 interface Props {
   ruleKey: string;
@@ -34,7 +35,16 @@ export default function ApplicationPage({ ruleKey }: Props) {
       label: language({ id: "Nama Aplikasi", en: "Application Name" }),
       type: "text",
       required: true,
-      col: 12,
+      col: 6,
+    },
+    {
+      key: "app_logo_url",
+      label: language({ id: "Logo Aplikasi", en: "Application Logo" }),
+      type: "file",
+      required: true,
+      col: 6,
+      fileMaxSize: 1024 * 1024 * 2, // MB
+      fileTemplate: "company",
     },
     {
       key: "is_force_login",
@@ -74,6 +84,32 @@ export default function ApplicationPage({ ruleKey }: Props) {
       label: language({ id: "Tampilkan Tombol Chat", en: "Show Chat Button" }),
       type: "switch",
       col: 3,
+    },
+
+    {
+      key: "is_use_register",
+      label: language({ id: "Gunakan Registrasi", en: "Use Register" }),
+      type: "switch",
+      col: 3,
+    },
+
+    // ----------------------------------------------------------------------- //
+
+    {
+      key: "register",
+      label: language({ id: "Registrasi", en: "Register" }),
+      type: "object",
+      col: 12,
+      objectOutput: "string", // string | json
+      children: [
+        {
+          key: "default_role_id",
+          label: language({ id: "Role Default", en: "Default Role" }),
+          type: "select",
+          col: 3,
+          options: "role",
+        },
+      ],
     },
   ];
 

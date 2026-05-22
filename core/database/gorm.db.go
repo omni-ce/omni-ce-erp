@@ -104,7 +104,7 @@ func OpenDB() (*gorm.DB, error) {
 		dialector = mysql.Open(dsn)
 		log.Printf("📦 Connecting to MySQL: %s@%s:%s/%s", user, host, port, dbName)
 
-	case "postgres", "postgresql":
+	case "postgres", "postgresql", "pg":
 		if host == "" {
 			host = "localhost"
 		}

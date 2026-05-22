@@ -14,7 +14,7 @@ interface Props {
   error?: string;
   disabled?: boolean;
   phoneDefaultCountry?: string;
-  phoneFirstAntiZero?: boolean;
+  phoneNonZeroPrefix?: boolean;
   maxLength?: number;
 }
 
@@ -25,7 +25,7 @@ export default function PhoneNumber({
   error,
   disabled = false,
   phoneDefaultCountry,
-  phoneFirstAntiZero = false,
+  phoneNonZeroPrefix = false,
   maxLength,
   className,
 }: Props & { className?: string }) {
@@ -273,7 +273,7 @@ export default function PhoneNumber({
               numericValue = numericValue.slice(0, maxLength);
             }
 
-            if (phoneFirstAntiZero && numericValue.startsWith("0")) {
+            if (phoneNonZeroPrefix && numericValue.startsWith("0")) {
               numericValue = numericValue.substring(1);
             }
             const phoneCode = currentCountry?.phoneCode ?? "62";

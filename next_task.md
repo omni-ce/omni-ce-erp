@@ -17,10 +17,10 @@
 - Countdown auto logout
 - Halaman khusus auto logout yang di input hanya password
 - jika ending, full halaman dokumentasi di update
+- custom error, message harusnya di handling ke FE saja by custom error code
 
 ---
 
 # Done
 
 - Appliaction Page, setup env dan chat button side
-
