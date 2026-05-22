@@ -14,6 +14,11 @@ export const useSettingStore = create<SettingState>()((set, get) => ({
   settings: {},
   isLoading: true,
   fetchSettings: async () => {
+    const values = get().settings;
+    // If settings are already loaded, return them immediately
+    if (Object.keys(values).length > 0) {
+      return values;
+    }
     try {
       const data = await settingService.getAll();
       const settings: Record<string, string> = {};
@@ -44,8 +49,15 @@ export const useSettingStore = create<SettingState>()((set, get) => ({
   setSettingsState: async (data: Record<string, string>) => {
     try {
       await settingService.setSettings(data);
+      const newData = await settingService.getAll();
+      const settings: Record<string, string> = {};
+      Object.entries(newData).forEach(([key, val]) => {
+        if (val !== undefined) {
+          settings[key] = val;
+        }
+      });
       set((state) => ({
-        settings: { ...state.settings, ...data },
+        settings: { ...state.settings, ...settings },
       }));
     } catch (error) {
       console.error("Failed to save settings:", error);
