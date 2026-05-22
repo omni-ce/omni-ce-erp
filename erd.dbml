@@ -62,17 +62,6 @@ Table setting {
   value text
 }
 
-Table example {
-  id bigint [pk, increment]
-  key char(36) [unique]
-  name varchar
-  age integer
-  created_at timestamp
-  created_by char(36) [not null, ref: > user.id]
-  updated_at timestamp
-  updated_by char(36) [not null, ref: > user.id]
-}
-
 Table notification {
   id bigint [pk, increment]
   user_id char(36) [not null, ref: > user.id]
@@ -87,6 +76,17 @@ Table notification {
   created_by char(36) [not null, ref: > user.id]
   deleted_at timestamp
   deleted_by char(36) [default: null, ref: > user.id]
+}
+
+Table example {
+  id bigint [pk, increment]
+  key char(36) [unique]
+  name varchar
+  age integer
+  created_at timestamp
+  created_by char(36) [not null, ref: > user.id]
+  updated_at timestamp
+  updated_by char(36) [not null, ref: > user.id]
 }
 
 
