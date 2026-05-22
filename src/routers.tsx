@@ -16,6 +16,7 @@ import SelectRolePage from "@/pages/auth/SelectRolePage";
 
 // App: Pages
 import DashboardPage from "@/pages/system/DashboardPage";
+import ApplicationPage from "@/pages/system/application/ApplicationPage";
 import RolePage from "@/pages/system/role/RolePage";
 import SettingPage from "@/pages/app/setting/SettingPage";
 import NotificationPage from "@/pages/system/notification/NotificationPage";
@@ -34,6 +35,12 @@ export const sidebarSystemLinks: ISidebarLink[] = [
     path: "dashboard",
     element: <DashboardPage />,
     icon: "Hi/HiOutlineHome",
+  },
+  {
+    label: { id: "Aplikasi", en: "Application" },
+    path: "application",
+    element: <ApplicationPage ruleKey="application" />,
+    icon: "Hi/HiOutlineInformationCircle",
   },
   {
     label: { id: "Peran", en: "Role" },

@@ -3,6 +3,10 @@
 You are **Antigravity**, a paired programming AI assistant. Below are critical project-specific instructions and rules that you must follow at all times.
 
 ## 0. Fundamental Working Principles
+- **Understanding the Project**: To understand this project, refer to [erd.dbml](file:///Users/jefripunza/Documents/Projects/react-go/erd.dbml), [.env.example](file:///Users/jefripunza/Documents/Projects/react-go/.env.example), and [STRUCTURE.md](file:///Users/jefripunza/Documents/Projects/react-go/STRUCTURE.md).
+- **Model and Environment Updates**:
+  - If there is a new database model or changes to a model, you MUST add/update it in [erd.dbml](file:///Users/jefripunza/Documents/Projects/react-go/erd.dbml).
+  - If there is an addition to the environment variables (Vite frontend or backend), you MUST add/update it in [.env.example](file:///Users/jefripunza/Documents/Projects/react-go/.env.example).
 - **No Mistake Mode**: Always act as if every user prompt ends with the directive **"fix, focus, no mistake"**, even if the user forgets to append it. Maintain maximum concentration, precision, and error-free execution.
 - **Skip Test on Document Edit**: When modifying only documentation/markdown/text files (e.g. `AGENT.md`), do NOT execute frontend (`yarn lint`, `yarn build`) or backend (`go build`) verification commands.
 

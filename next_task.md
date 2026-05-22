@@ -8,6 +8,7 @@
 
 # Objectives
 
+- Appliaction Page, setup env dan chat button side
 - SKU product di generate
 - Menu pembelian belum ada
 - Supplier wajib pajak
