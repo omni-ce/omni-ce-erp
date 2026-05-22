@@ -2,10 +2,7 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 import { LanguageKey } from "@/types/world";
 
-export const SUPPORTED_LANGUAGES = [
-  LanguageKey.ID,
-  LanguageKey.EN,
-] as const;
+export const SUPPORTED_LANGUAGES = [LanguageKey.ID, LanguageKey.EN] as const;
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number];
 
@@ -32,7 +29,7 @@ export const useLanguageStore = defineStore("language", () => {
     try {
       localStorage.setItem(
         "app-language",
-        JSON.stringify({ state: { languageCode: code } })
+        JSON.stringify({ state: { languageCode: code } }),
       );
     } catch (e) {
       // ignore
@@ -42,7 +39,7 @@ export const useLanguageStore = defineStore("language", () => {
   const toggleLanguage = () => {
     const currentIndex = SUPPORTED_LANGUAGES.indexOf(languageCode.value);
     const nextIndex = (currentIndex + 1) % SUPPORTED_LANGUAGES.length;
-    setLanguage(SUPPORTED_LANGUAGES[nextIndex]);
+    setLanguage(SUPPORTED_LANGUAGES[nextIndex] as LanguageCode);
   };
 
   const language = (textMap: Record<LanguageCode, string>) => {
