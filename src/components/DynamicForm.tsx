@@ -2025,7 +2025,12 @@ function DynamicFieldRenderer({
       ) : field.type === "switch" ? (
         <div className="mt-2">
           <Switch
-            checked={Boolean(formData[field.key])}
+            checked={
+              formData[field.key] === true ||
+              formData[field.key] === "true" ||
+              formData[field.key] === "1" ||
+              formData[field.key] === 1
+            }
             onCheckedChange={(val) => onChange(field.key, val)}
             disabled={disabled}
             className={cn(`field-switch-${field.key}`)}
@@ -2041,7 +2046,12 @@ function DynamicFieldRenderer({
               `field-${field.key}`,
               `field-${field.type}-${field.key}`,
             )}
-            checked={Boolean(formData[field.key])}
+            checked={
+              formData[field.key] === true ||
+              formData[field.key] === "true" ||
+              formData[field.key] === "1" ||
+              formData[field.key] === 1
+            }
             onChange={(e) => onChange(field.key, e.target.checked)}
             disabled={disabled}
           />

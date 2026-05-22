@@ -89,7 +89,9 @@ export const getRoutes = (isForceLogin: boolean): RouteObject[] => {
         {
           path: "app",
           element: (
-            <AppLayout sidebarLinks={[...sidebarSystemLinks, ...sidebarLinks]} />
+            <AppLayout
+              sidebarLinks={[...sidebarSystemLinks, ...sidebarLinks]}
+            />
           ),
           children: [
             ...(() => {

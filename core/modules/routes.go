@@ -74,6 +74,7 @@ func SetupRoutes(app *fiber.App, api fiber.Router) {
 	auth.ProtectedRoute(api.Group("/auth", middlewares.UseToken))
 
 	// Setting
+	setting.PublicRoute(api.Group("/setting"))
 	setting.ProtectedRoute(api.Group("/setting", middlewares.UseToken))
 
 	// User

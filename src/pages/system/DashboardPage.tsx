@@ -98,7 +98,7 @@ const widgets: Widget[] = [
 interface DashboardPageProps {}
 export default function DashboardPage({}: DashboardPageProps) {
   const { language } = useLanguageStore();
-  const { user } = useAuthStore();
+  const { token, user } = useAuthStore();
   const { role_selected } = useRuleStore();
 
   const [roles, setRoles] = useState<Option[]>([]);
@@ -109,7 +109,6 @@ export default function DashboardPage({}: DashboardPageProps) {
 
   useEffect(() => {
     if (!selectedRole || selectedRole == "-") return;
-    const token = localStorage.getItem("token");
     if (!token) return;
     const stream = getSseClient("/api/event/dashboard", {
       query: {
@@ -132,7 +131,7 @@ export default function DashboardPage({}: DashboardPageProps) {
       stream.off("live_widgets", handleLiveWidget);
       stream.disconnect();
     };
-  }, [selectedRole]);
+  }, [token, selectedRole]);
 
   useEffect(() => {
     if (user?.role !== "su") {
