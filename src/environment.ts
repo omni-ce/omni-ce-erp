@@ -10,12 +10,13 @@ if (window.location.hostname.includes("192.168.")) {
   HOST_API = `${window.location.protocol}//${window.location.hostname}:3000`;
 }
 
+export const VITE_SECRET = env.VITE_SECRET || "-";
+
 const isBoolean = (key: string) => {
   const value = env[key] || "false";
   return value === "true" || value === "1";
 };
 
-export const VITE_SECRET = env.VITE_SECRET || "-";
 export const VITE_APP_NAME = env.VITE_APP_NAME || "Base Project";
 export const VITE_FORCE_LOGIN = isBoolean("VITE_FORCE_LOGIN");
 export const VITE_HIDE_MAINTENANCE = !isBoolean("VITE_HIDE_MAINTENANCE");

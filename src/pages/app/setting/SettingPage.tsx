@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { Switch } from "@/components/ui/Switch";
 import { settingService } from "@/services/setting.service";
+import * as userService from "@/services/user.service";
 import { useAuthStore } from "@/stores/authStore";
 import { useLanguageStore } from "@/stores/languageStore";
 import AppIconSvg from "@/assets/react_go.svg";
@@ -59,7 +60,7 @@ export default function SettingPage({}: Props) {
 
     setIsUpdatingProfile(true);
     try {
-      await settingService.updateProfile({
+      await userService.updateProfile({
         name,
         username,
         phone_number: phoneNumber,

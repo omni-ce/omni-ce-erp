@@ -55,10 +55,14 @@ func Set(c *fiber.Ctx) error {
 				Where("key = ?", key).
 				First(&s).
 				Error; err != nil {
-				return dto.NotFound(c, types.Language{
-					Id: "Pengaturan tidak ditemukan",
-					En: "Setting not found",
-				}, nil)
+				s = setting.Setting{Key: key, Value: value}
+				if err := variable.Db.Create(&s).Error; err != nil {
+					return dto.InternalServerError(c, types.Language{
+						Id: "Gagal menyimpan pengaturan baru",
+						En: "Failed to save new setting",
+					}, nil)
+				}
+				continue
 			}
 			last_value := s.Value
 			// fmt.Printf("Key: %s | Last Value: %s | Value: %s\n", key, last_value, fmt.Sprintf("%x", md5.Sum([]byte(value))))

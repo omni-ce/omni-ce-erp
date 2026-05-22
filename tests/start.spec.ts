@@ -16,7 +16,7 @@ import Product from "./modules/product";
 import Supplier from "./modules/supplier";
 import Warehouse from "./modules/warehouse";
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+ 
 dotenv.config({ path: ".env" });
 const VITE_FORCE_LOGIN = process.env.VITE_FORCE_LOGIN == "true";
 

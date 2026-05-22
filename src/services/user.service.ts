@@ -80,3 +80,17 @@ export const removeUser = async (id: string) => {
   );
   return response.data.data;
 };
+
+export const updateProfile = async (data: {
+  name: string;
+  username: string;
+  avatar?: string;
+  phone_number?: string;
+  address?: string;
+}) => {
+  const response = await satellite.put<Response<unknown>>(
+    "/api/user/profile",
+    data,
+  );
+  return response.data;
+};

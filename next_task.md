@@ -4,11 +4,8 @@
 - jangan terburu-buru dalam mengerjakan task, cek terlebih dahulu
 - jika task di objective sudah selesai mohon pindahkan ke Done
 
----
-
 # Objectives
 
-- Appliaction Page, setup env dan chat button side
 - SKU product di generate
 - Menu pembelian belum ada
 - Supplier wajib pajak
@@ -20,3 +17,10 @@
 - Countdown auto logout
 - Halaman khusus auto logout yang di input hanya password
 - jika ending, full halaman dokumentasi di update
+
+---
+
+# Done
+
+- Appliaction Page, setup env dan chat button side
+
