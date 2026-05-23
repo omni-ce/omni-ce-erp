@@ -140,7 +140,7 @@ const handleDashboardNavigate = () => {
 
             <button
               class="p-2 text-dark-400 hover:text-neon-red hover:bg-neon-red/10 rounded-lg transition-all cursor-pointer"
-              :title="languageStore.language({ id: 'Keluar', en: 'Logout' })"
+              :title="languageStore.language('shared_logout')"
               @click="authStore.logout"
             >
               <IconComponent
@@ -155,7 +155,7 @@ const handleDashboardNavigate = () => {
             class="px-4 py-2 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98] cursor-pointer"
             @click="handleLoginNavigate"
           >
-            {{ languageStore.language({ id: "Masuk", en: "Login" }) }}
+            {{ languageStore.language("shared_login") }}
           </button>
         </div>
       </div>

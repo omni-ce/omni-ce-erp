@@ -1,15 +1,31 @@
-import PublicLayout from "@/components/layout/PublicLayout.vue";
+import AuthLayout from "@/components/layout/AuthLayout.vue";
 
 const routers = [
   {
-    path: "/login",
-    component: PublicLayout,
+    path: "/auth",
+    component: AuthLayout,
     children: [
       {
-        path: "",
-        component: () => import("@/views/public/Landing.vue"),
+        path: "login",
+        component: () => import("@/views/auth/Login.vue"),
+      },
+      {
+        path: "register",
+        component: () => import("@/views/auth/Register.vue"),
+      },
+      {
+        path: "forgot-password",
+        component: () => import("@/views/auth/ForgotPassword.vue"),
+      },
+      {
+        path: "reset-password",
+        component: () => import("@/views/auth/ResetPassword.vue"),
       },
     ],
+  },
+  {
+    path: "/select-role",
+    component: () => import("@/views/auth/SelectRole.vue"),
   },
 ];
 

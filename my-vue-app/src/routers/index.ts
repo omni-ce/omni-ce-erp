@@ -1,8 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 import globalRouters from "@/routers/global";
+import authRouters from "@/routers/auth";
 
-const routes = [...globalRouters];
+const routes = [...globalRouters, ...authRouters];
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

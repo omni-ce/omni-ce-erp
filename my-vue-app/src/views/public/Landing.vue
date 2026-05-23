@@ -44,61 +44,43 @@ const { language } = languageStore;
 const features = [
   {
     icon: "Hi/HiOutlineLightningBolt",
-    title: { id: "Sangat Cepat", en: "Blazing Fast" },
-    description: {
-      id: "Vue 3 + Vite untuk HMR instan, Go backend untuk performa terbaik.",
-      en: "Vue 3 + Vite for instant HMR, Go compiled backend for peak performance.",
-    },
+    titleKey: "landing_feature_blazing_fast_title",
+    descKey: "landing_feature_blazing_fast_desc",
     color: "text-neon-green",
     bg: "bg-neon-green/10 border-neon-green/20",
   },
   {
     icon: "Hi/HiOutlineTemplate",
-    title: { id: "Layout Siap Pakai", en: "App Layout Ready" },
-    description: {
-      id: "Sidebar, top bar, navigasi responsif, dan mode gelap/terang bawaan.",
-      en: "Sidebar, top bar, responsive navigation, and dark/light mode built-in.",
-    },
+    titleKey: "landing_feature_app_layout_title",
+    descKey: "landing_feature_app_layout_desc",
     color: "text-accent-500",
     bg: "bg-accent-500/10 border-accent-500/20",
   },
   {
     icon: "Hi/HiOutlineShieldCheck",
-    title: { id: "Auth & Peran", en: "Auth & Roles" },
-    description: {
-      id: "Autentikasi JWT dengan kontrol akses berbasis peran langsung dari kotak.",
-      en: "JWT authentication with role-based access control out of the box.",
-    },
+    titleKey: "landing_feature_auth_roles_title",
+    descKey: "landing_feature_auth_roles_desc",
     color: "text-neon-cyan",
     bg: "bg-neon-cyan/10 border-neon-cyan/20",
   },
   {
     icon: "Hi/HiOutlineColorSwatch",
-    title: { id: "Sistem Tema", en: "Theme System" },
-    description: {
-      id: "CSS custom properties dengan TailwindCSS v4. Mode gelap dan terang didukung.",
-      en: "CSS custom properties with TailwindCSS v4. Dark and light modes supported.",
-    },
+    titleKey: "landing_feature_theme_system_title",
+    descKey: "landing_feature_theme_system_desc",
     color: "text-neon-yellow",
     bg: "bg-neon-yellow/10 border-neon-yellow/20",
   },
   {
     icon: "Hi/HiOutlineGlobe",
-    title: { id: "Multi-Bahasa", en: "Multi-Language" },
-    description: {
-      id: "Store i18n bawaan dengan toggle. Tambah bahasa baru dalam hitungan menit.",
-      en: "Built-in i18n store with toggle. Add new languages in minutes.",
-    },
+    titleKey: "landing_feature_multi_language_title",
+    descKey: "landing_feature_multi_language_desc",
     color: "text-accent-500",
     bg: "bg-accent-500/10 border-accent-500/20",
   },
   {
     icon: "Hi/HiOutlineDatabase",
-    title: { id: "Database Siap", en: "Database Ready" },
-    description: {
-      id: "GORM + SQLite (atau PostgreSQL/MySQL). Auto-migrasi saat startup.",
-      en: "GORM + SQLite (or PostgreSQL/MySQL). Auto-migration on startup.",
-    },
+    titleKey: "landing_feature_database_ready_title",
+    descKey: "landing_feature_database_ready_desc",
     color: "text-neon-green",
     bg: "bg-neon-green/10 border-neon-green/20",
   },
@@ -142,12 +124,7 @@ const openDocs = () => {
         <div class="hero-badge">
           <span class="badge-dot" />
           <span class="badge-text">
-            {{
-              language({
-                id: "Template Starter Open Source",
-                en: "Open Source Starter Template",
-              })
-            }}
+            {{ language("landing_badge") }}
           </span>
         </div>
 
@@ -155,12 +132,7 @@ const openDocs = () => {
           id="hero-title"
           class="hero-title"
         >
-          {{
-            language({
-              id: "Bangun Aplikasi Full-Stack",
-              en: "Build Full-Stack Apps",
-            })
-          }}
+          {{ language("landing_title") }}
           <br>
           <span class="title-accent">Vue + Go</span>
         </h1>
@@ -169,12 +141,7 @@ const openDocs = () => {
           id="hero-subtitle"
           class="hero-subtitle"
         >
-          {{
-            language({
-              id: "Clone proyek ini dan mulai coding. Sudah dikonfigurasi dengan autentikasi, dasbor admin, tema gelap/terang, multi-bahasa, dan pengaturan Docker siap produksi.",
-              en: "Clone this project and start coding. Pre-configured with authentication, admin dashboard, dark/light theme, multi-language, and production-ready Docker setup.",
-            })
-          }}
+          {{ language("landing_subtitle") }}
         </p>
 
         <div class="hero-actions">
@@ -185,8 +152,8 @@ const openDocs = () => {
           >
             {{
               authStore.isAuthenticated
-                ? language({ id: "Ke Dashboard", en: "Go to Dashboard" })
-                : language({ id: "Masuk Sekarang", en: "Login Now" })
+                ? language("landing_go_to_dashboard")
+                : language("landing_login_now")
             }}
             <IconComponent
               icon-name="Hi/HiOutlineArrowRight"
@@ -204,7 +171,7 @@ const openDocs = () => {
               icon-name="Hi/HiOutlineCode"
               size="16"
             />
-            {{ language({ id: "Lihat di GitHub", en: "View on GitHub" }) }}
+            {{ language("landing_view_on_github") }}
           </a>
         </div>
 
@@ -226,7 +193,7 @@ const openDocs = () => {
 <span class="text-prompt">$(terminal-1:fe)</span> <span class="text-cmd">bun run dev</span>
 <span class="text-prompt">$(terminal-2:be)</span> <span class="text-cmd">air</span>
 
-<span class="text-comment">  VITE v6.x {{ language({ id: "siap dalam", en: "ready in" }) }} 200ms</span>
+<span class="text-comment">  VITE v6.x {{ language("landing_ready_in") }} 200ms</span>
 <span class="text-comment">  ➜ Local: </span><span class="text-prompt">http://localhost:5173/</span></pre>
           </div>
         </div>
@@ -266,26 +233,16 @@ const openDocs = () => {
           :class="{ visible: featuresVisible }"
         >
           <span class="section-tag">{{
-            language({ id: "Fitur", en: "Capabilities" })
+            language("landing_capabilities")
           }}</span>
           <h2
             id="features-title"
             class="section-title"
           >
-            {{
-              language({
-                id: "Semua yang Anda Butuhkan",
-                en: "Everything You Need",
-              })
-            }}
+            {{ language("landing_everything_you_need") }}
           </h2>
           <p class="section-description">
-            {{
-              language({
-                id: "Sudah dikonfigurasi dan siap produksi. Tinggal clone, kustomisasi, dan deploy.",
-                en: "Pre-configured and production-ready. Just clone, customize, and deploy.",
-              })
-            }}
+            {{ language("landing_features_description") }}
           </p>
         </div>
 
@@ -293,7 +250,7 @@ const openDocs = () => {
           <div
             v-for="(feature, index) in features"
             :id="`feature-card-${index}`"
-            :key="language(feature.title)"
+            :key="feature.titleKey"
             class="feature-card"
             :class="{ visible: featuresVisible }"
             :style="{ transitionDelay: `${index * 100 + 200}ms` }"
@@ -309,16 +266,16 @@ const openDocs = () => {
               />
             </div>
             <h3 class="feature-title">
-              {{ language(feature.title) }}
+              {{ language(feature.titleKey) }}
             </h3>
             <p class="feature-description">
-              {{ language(feature.description) }}
+              {{ language(feature.descKey) }}
             </p>
             <a
               href="/doc"
               class="feature-link"
             >
-              {{ language({ id: "Pelajari selengkapnya", en: "Learn more" }) }}
+              {{ language("landing_learn_more") }}
               <svg
                 width="14"
                 height="14"
@@ -356,9 +313,7 @@ const openDocs = () => {
             font-weight: 700;
           "
         >
-          {{
-            language({ id: "Persyaratan Minimum", en: "Minimum Requirements" })
-          }}
+          {{ language("landing_minimum_requirements") }}
         </h2>
         <div
           class="metrics-grid metrics-grid-3"
@@ -404,23 +359,13 @@ const openDocs = () => {
           :class="{ visible: quickStartVisible }"
         >
           <span class="section-tag">{{
-            language({ id: "Langkah-Langkah", en: "Steps" })
+            language("landing_steps")
           }}</span>
           <h2 class="section-title">
-            {{
-              language({
-                id: "Mulai dalam Hitungan Detik",
-                en: "Get Started in Seconds",
-              })
-            }}
+            {{ language("landing_get_started_in_seconds") }}
           </h2>
           <p class="section-description">
-            {{
-              language({
-                id: "Tiga langkah menuju proyek baru Anda.",
-                en: "Three steps to your new project.",
-              })
-            }}
+            {{ language("landing_three_steps") }}
           </p>
         </div>
         <div class="quick-start-grid">
@@ -477,7 +422,7 @@ const openDocs = () => {
               03
             </div>
             <h3 class="quick-start-title">
-              {{ language({ id: "Jalankan", en: "Run" }) }}
+              {{ language("landing_run") }}
             </h3>
             <code class="quick-start-code">bun run dev && air</code>
           </div>
@@ -498,21 +443,16 @@ const openDocs = () => {
           :class="{ visible: ctaVisible }"
         >
           <span class="section-tag">{{
-            language({ id: "Mulai", en: "Get Started" })
+            language("landing_get_started")
           }}</span>
           <h2
             id="cta-title"
             class="cta-title"
           >
-            {{ language({ id: "Siap Membangun?", en: "Ready to Build?" }) }}
+            {{ language("landing_ready_to_build") }}
           </h2>
           <p class="cta-description">
-            {{
-              language({
-                id: "Template ini open source dan gratis digunakan. Beri bintang di GitHub dan mulai kirim proyek berikutnya.",
-                en: "This template is open source and free to use. Star it on GitHub and start shipping your next project.",
-              })
-            }}
+            {{ language("landing_cta_description") }}
           </p>
           <div class="cta-actions">
             <RouterLink
@@ -522,8 +462,8 @@ const openDocs = () => {
             >
               {{
                 authStore.isAuthenticated
-                  ? language({ id: "Buka Dashboard", en: "Open Dashboard" })
-                  : language({ id: "Masuk Sekarang", en: "Login Now" })
+                  ? language("landing_open_dashboard")
+                  : language("landing_login_now")
               }}
               <IconComponent
                 icon-name="Hi/HiOutlineArrowRight"
@@ -535,7 +475,7 @@ const openDocs = () => {
               class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all cursor-pointer"
               @click="openDocs"
             >
-              {{ language({ id: "Baca Dokumentasi", en: "Read Docs" }) }}
+              {{ language("landing_read_docs") }}
             </button>
           </div>
         </div>

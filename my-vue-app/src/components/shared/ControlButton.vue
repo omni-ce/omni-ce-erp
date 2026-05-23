@@ -18,8 +18,8 @@ const languageStore = useLanguageStore();
     class="p-2 rounded-lg text-dark-400 hover:text-foreground hover:bg-dark-800 transition-all cursor-pointer"
     :title="
       themeStore.isDarkMode
-        ? languageStore.language({ id: 'Mode terang', en: 'Switch to light mode' })
-        : languageStore.language({ id: 'Mode gelap', en: 'Switch to dark mode' })
+        ? languageStore.language('shared_light_mode')
+        : languageStore.language('shared_dark_mode')
     "
     @click="themeStore.toggleTheme"
   >

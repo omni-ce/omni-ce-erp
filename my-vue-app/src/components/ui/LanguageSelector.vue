@@ -36,10 +36,7 @@ const currentCountry = computed(() => {
     class="flex items-center gap-1.5 px-3 py-1.5 text-xs text-dark-400 hover:text-foreground hover:bg-dark-800 rounded-lg transition-all"
     :class="className"
     :title="
-      languageStore.language({
-        id: 'Ganti bahasa',
-        en: 'Switch language',
-      })
+      languageStore.language('shared_switch_language')
     "
     @click="languageStore.toggleLanguage"
   >
