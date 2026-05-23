@@ -13,5 +13,9 @@ const flagSrc = computed(() => {
 </script>
 
 <template>
-  <img :src="flagSrc" :alt="typeof code === 'string' ? code : ''" class="flag-icon" />
+  <img
+    :src="flagSrc"
+    :alt="typeof code === 'string' ? code : ''"
+    class="flag-icon"
+  >
 </template>

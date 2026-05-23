@@ -82,7 +82,12 @@ function close() {
       >
         Reload
       </button>
-      <button type="button" @click="close">Close</button>
+      <button
+        type="button"
+        @click="close"
+      >
+        Close
+      </button>
     </div>
   </div>
 </template>
