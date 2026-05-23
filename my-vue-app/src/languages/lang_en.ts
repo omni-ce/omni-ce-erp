@@ -5,7 +5,6 @@ const lang: Language = {
   code: LanguageKey.EN,
   text: {
     // landing - hero
-    landing_badge: "Open Source Starter Template",
     landing_title: "Build Full-Stack Apps",
     landing_subtitle:
       "Clone this project and start coding. Pre-configured with authentication, admin dashboard, dark/light theme, multi-language, and production-ready Docker setup.",

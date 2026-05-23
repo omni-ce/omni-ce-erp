@@ -88,7 +88,9 @@ const handleSubmit = async () => {
 
     <!-- Login Card -->
     <div class="w-full max-w-md">
-      <div class="bg-dark-900 border border-dark-600/40 rounded-3xl p-8 shadow-[0_2px_48px_rgba(205,208,223,0.05)]">
+      <div
+        class="bg-dark-900 border border-dark-600/40 rounded-3xl p-8 shadow-[0_2px_48px_rgba(205,208,223,0.05)]"
+      >
         <!-- Header -->
         <div class="flex items-center gap-2 mb-6">
           <IconComponent
@@ -149,7 +151,7 @@ const handleSubmit = async () => {
           <!-- Forgot Password Link -->
           <div class="text-right">
             <RouterLink
-              to="/auth/forgot-password"
+              to="/forgot-password"
               class="text-xs text-accent-500 hover:text-accent-400 transition-colors"
             >
               {{ language("auth_forgot_password") }}
@@ -163,7 +165,9 @@ const handleSubmit = async () => {
             class="w-full py-3 px-4 bg-accent-500 hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
           >
             <template v-if="isLoading">
-              <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div
+                class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
+              />
               <span>{{ language("auth_connecting") }}</span>
             </template>
             <template v-else>
@@ -184,7 +188,7 @@ const handleSubmit = async () => {
           <p class="text-center text-xs text-dark-400 mt-2">
             {{ language("auth_dont_have_account") }}
             <RouterLink
-              to="/auth/register"
+              to="/register"
               class="text-accent-500 hover:text-accent-400 transition-colors font-medium"
             >
               {{ language("auth_register") }}

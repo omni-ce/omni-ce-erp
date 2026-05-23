@@ -5,7 +5,6 @@ const lang: Language = {
   code: LanguageKey.ID,
   text: {
     // landing - hero
-    landing_badge: "Template Starter Open Source",
     landing_title: "Bangun Aplikasi Full-Stack",
     landing_subtitle:
       "Clone proyek ini dan mulai coding. Sudah dikonfigurasi dengan autentikasi, dasbor admin, tema gelap/terang, multi-bahasa, dan pengaturan Docker siap produksi.",

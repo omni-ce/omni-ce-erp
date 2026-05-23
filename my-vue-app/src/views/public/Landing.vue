@@ -115,13 +115,6 @@ const openDocs = () => {
       <div class="hero-orb hero-orb-2" />
 
       <div class="hero-content" :class="{ visible: heroVisible }">
-        <div class="hero-badge">
-          <span class="badge-dot" />
-          <span class="badge-text">
-            {{ language("landing_badge") }}
-          </span>
-        </div>
-
         <h1 id="hero-title" class="hero-title">
           {{ language("landing_title") }}
           <br />
@@ -150,7 +143,7 @@ const openDocs = () => {
             href="https://github.com/omni-ce/omni-ce-vue-go"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all duration-200"
+            class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all duration-200 dark:border-dark-500 dark:text-dark-300 dark:hover:text-white dark:hover:border-dark-400"
           >
             <IconComponent icon-name="Hi/HiOutlineCode" size="16" />
             {{ language("landing_view_on_github") }}
@@ -397,7 +390,7 @@ const openDocs = () => {
             </RouterLink>
             <button
               id="btn-cta-docs"
-              class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all cursor-pointer"
+              class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all cursor-pointer dark:border-dark-500 dark:text-dark-300 dark:hover:text-white dark:hover:border-dark-400"
               @click="openDocs"
             >
               {{ language("landing_read_docs") }}

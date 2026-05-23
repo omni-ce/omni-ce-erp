@@ -5,9 +5,11 @@
 .arcadia-landing {
   /* Colors */
   --color-evergreen-deep: #104336;
+  --color-evergreen-deep-rgb: 16, 67, 54;
   --color-mid-tone-charcoal: #101f1e;
   --color-electric-violet: #7c18d3;
   --color-verdant-accent: #0fff87;
+  --color-verdant-accent-rgb: 15, 255, 135;
   --color-pale-sage: #afc4bf;
   --gradient-pale-sage: linear-gradient(
     212.12deg,
@@ -58,6 +60,29 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* ========================================
+   DARK MODE OVERRIDES
+   ======================================== */
+:root:not([data-theme="light"]) .arcadia-landing {
+  --color-white-canvas: #090e17;
+  --color-pampas: #121926;
+  --color-mid-tone-charcoal: #f3f4f6;
+  --color-graphite: #9ca3af;
+  --color-evergreen-deep: #00ca72;
+  --color-evergreen-deep-rgb: 0, 202, 114;
+  --color-verdant-accent: #00ca72;
+  --color-verdant-accent-rgb: 0, 202, 114;
+  --color-silver-pine: #1f293d;
+  --color-fog-gray: #6b7280;
+  --color-input-gray: #374151;
+  --gradient-pale-sage: linear-gradient(
+    225deg,
+    #050811 0%,
+    #0e1726 50%,
+    #03050a 100%
+  );
 }
 
 /* ========================================
@@ -356,8 +381,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-8);
-  background: rgba(16, 67, 54, 0.08);
-  border: 1px solid rgba(16, 67, 54, 0.15);
+  background: rgba(var(--color-evergreen-deep-rgb), 0.08);
+  border: 1px solid rgba(var(--color-evergreen-deep-rgb), 0.15);
   border-radius: 100px;
   padding: 6px 18px;
   margin-bottom: var(--spacing-32);
@@ -568,7 +593,7 @@
 .feature-card:hover {
   border-color: var(--color-evergreen-deep);
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(16, 67, 54, 0.08);
+  box-shadow: 0 12px 40px rgba(var(--color-evergreen-deep-rgb), 0.08);
 }
 
 .feature-icon-wrap {
@@ -577,8 +602,8 @@
   border-radius: 12px;
   background: linear-gradient(
     135deg,
-    rgba(15, 255, 135, 0.1),
-    rgba(16, 67, 54, 0.06)
+    rgba(var(--color-verdant-accent-rgb), 0.1),
+    rgba(var(--color-evergreen-deep-rgb), 0.06)
   );
   display: flex;
   align-items: center;
@@ -748,7 +773,7 @@
 
 .cta-input:focus {
   border-color: var(--color-evergreen-deep);
-  box-shadow: 0 0 0 3px rgba(16, 67, 54, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--color-evergreen-deep-rgb), 0.1);
 }
 
 .cta-note {
@@ -990,7 +1015,7 @@
 }
 
 .terminal-box {
-  background: var(--color-mid-tone-charcoal);
+  background: #101f1e; /* terminal is always dark green-charcoal */
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   overflow: hidden;
@@ -1082,13 +1107,13 @@
 .quick-start-card:hover {
   transform: translateY(-2px);
   border-color: var(--color-evergreen-deep);
-  box-shadow: 0 8px 24px rgba(16, 67, 54, 0.05);
+  box-shadow: 0 8px 24px rgba(var(--color-evergreen-deep-rgb), 0.05);
 }
 
 .quick-start-step {
   font-size: 28px;
   font-weight: 800;
-  color: rgba(16, 67, 54, 0.2);
+  color: rgba(var(--color-evergreen-deep-rgb), 0.2);
   margin-bottom: var(--spacing-8);
 }
 
@@ -1104,7 +1129,7 @@
   font-family: monospace;
   font-size: 11px;
   color: var(--color-evergreen-deep);
-  background: rgba(16, 67, 54, 0.05);
+  background: rgba(var(--color-evergreen-deep-rgb), 0.05);
   padding: var(--spacing-8) var(--spacing-16);
   border-radius: 6px;
   word-break: break-all;

@@ -2,7 +2,6 @@ import { LanguageKey } from "@/types/world";
 
 export interface LanguageText {
   // landing - hero
-  landing_badge: string;
   landing_title: string;
   landing_subtitle: string;
   landing_go_to_dashboard: string;

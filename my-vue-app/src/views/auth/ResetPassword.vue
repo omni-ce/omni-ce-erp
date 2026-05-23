@@ -125,7 +125,11 @@ const handleSubmit = async () => {
           </p>
         </div>
 
-        <form v-if="!success" class="space-y-5" @submit.prevent="handleSubmit">
+        <form
+          v-if="!success"
+          class="space-y-5"
+          @submit.prevent="handleSubmit"
+        >
           <!-- New Password -->
           <div>
             <label class="block text-sm font-medium text-dark-300 mb-2">
@@ -139,7 +143,7 @@ const handleSubmit = async () => {
               :disabled="isLoading"
               class="w-full px-4 py-3 bg-dark-800 border border-dark-600/40 rounded-xl text-foreground placeholder-dark-400 focus:outline-none focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/20 transition-all disabled:opacity-50"
               :placeholder="language('auth_new_password')"
-            />
+            >
           </div>
 
           <!-- Confirm Password -->
@@ -155,7 +159,7 @@ const handleSubmit = async () => {
               :disabled="isLoading"
               class="w-full px-4 py-3 bg-dark-800 border border-dark-600/40 rounded-xl text-foreground placeholder-dark-400 focus:outline-none focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/20 transition-all disabled:opacity-50"
               :placeholder="language('auth_confirm_password')"
-            />
+            >
           </div>
 
           <!-- Submit -->

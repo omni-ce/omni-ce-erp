@@ -1,5 +1,6 @@
 import { ref, computed } from "vue";
 import { defineStore } from "pinia";
+
 import { LanguageKey } from "@/types/world";
 import type { LanguageText } from "@/types/language";
 import languages from "@/languages";
@@ -10,6 +11,21 @@ export type LanguageCode = LanguageKey;
 
 export const useLanguageStore = defineStore("language", () => {
   const getInitialLanguage = (): LanguageCode => {
+    try {
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const lang = params.get("lang") as LanguageKey;
+        if (lang && SUPPORTED_LANGUAGES.includes(lang)) {
+          localStorage.setItem(
+            "app-language",
+            JSON.stringify({ state: { languageCode: lang } }),
+          );
+          return lang;
+        }
+      }
+    } catch (e) {
+      // ignore
+    }
     try {
       const saved = localStorage.getItem("app-language");
       if (saved) {
