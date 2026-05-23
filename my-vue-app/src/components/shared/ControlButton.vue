@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useThemeStore } from "@/stores/themeStore";
 import { useLanguageStore } from "@/stores/languageStore";
-import { IconComponent } from "@/components/ui/IconSelector.vue";
-import LanguageSelector from "@/components/ui/LanguageSelector.vue";
+import { IconComponent } from "@/components/shared/IconSelector.vue";
+import LanguageSelector from "@/components/shared/LanguageSelector.vue";
 
 const themeStore = useThemeStore();
 const languageStore = useLanguageStore();
@@ -28,10 +28,6 @@ const languageStore = useLanguageStore();
       icon-name="Ri/RiSunLine"
       class-name="w-4 h-4"
     />
-    <IconComponent
-      v-else
-      icon-name="Ri/RiMoonLine"
-      class-name="w-4 h-4"
-    />
+    <IconComponent v-else icon-name="Ri/RiMoonLine" class-name="w-4 h-4" />
   </button>
 </template>

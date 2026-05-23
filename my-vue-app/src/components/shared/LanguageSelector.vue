@@ -2,7 +2,7 @@
 import { ref, computed } from "vue";
 import { useThemeStore } from "@/stores/themeStore";
 import { useLanguageStore, SUPPORTED_LANGUAGES } from "@/stores/languageStore";
-import { IconComponent } from "./IconSelector.vue";
+import { IconComponent } from "@/components/shared/IconSelector.vue";
 import Flag from "@/components/shared/Flag.vue";
 import { arrayLanguages } from "@/lib/world";
 
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  className: ""
+  className: "",
 });
 
 const themeStore = useThemeStore();
@@ -35,9 +35,7 @@ const currentCountry = computed(() => {
     type="button"
     class="flex items-center gap-1.5 px-3 py-1.5 text-xs text-dark-400 hover:text-foreground hover:bg-dark-800 rounded-lg transition-all"
     :class="className"
-    :title="
-      languageStore.language('shared_switch_language')
-    "
+    :title="languageStore.language('shared_switch_language')"
     @click="languageStore.toggleLanguage"
   >
     <Flag
@@ -50,7 +48,9 @@ const currentCountry = computed(() => {
       icon-name="Ri/RiTranslate2"
       class-name="w-3.5 h-3.5"
     />
-    <span class="uppercase font-medium text-xs">{{ languageStore.languageCode }}</span>
+    <span class="uppercase font-medium text-xs">{{
+      languageStore.languageCode
+    }}</span>
   </button>
 
   <!-- Dropdown layout for 3 or more languages -->
@@ -75,10 +75,7 @@ const currentCountry = computed(() => {
         :code="currentCountry.flag"
         class="h-4 w-6 rounded-xs"
       />
-      <span
-        v-else
-        class="text-sm"
-      >🌐</span>
+      <span v-else class="text-sm">🌐</span>
       <span class="text-sm font-medium">
         {{ languageStore.languageCode.toUpperCase() }}
       </span>
@@ -117,10 +114,7 @@ const currentCountry = computed(() => {
           :code="getCountryForLanguage(langKey)!.flag"
           class="h-4 w-6 rounded-xs"
         />
-        <span
-          v-else
-          class="text-sm"
-        >🌐</span>
+        <span v-else class="text-sm">🌐</span>
 
         <div class="flex flex-col">
           <span class="text-sm font-medium">
