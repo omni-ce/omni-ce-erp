@@ -2,9 +2,13 @@ import AuthLayout from "@/components/layout/AuthLayout.vue";
 
 const routers = [
   {
-    path: "/auth",
+    path: "/",
     component: AuthLayout,
     children: [
+      {
+        path: "",
+        redirect: "/login",
+      },
       {
         path: "login",
         component: () => import("@/views/auth/Login.vue"),

@@ -83,7 +83,9 @@ const handleSubmit = async () => {
 
     <!-- Reset Password Card -->
     <div class="w-full max-w-md">
-      <div class="bg-dark-900 border border-dark-600/40 rounded-3xl p-8 shadow-[0_2px_48px_rgba(205,208,223,0.05)]">
+      <div
+        class="bg-dark-900 border border-dark-600/40 rounded-3xl p-8 shadow-[0_2px_48px_rgba(205,208,223,0.05)]"
+      >
         <!-- Header -->
         <div class="flex items-center gap-2 mb-6">
           <IconComponent
@@ -105,7 +107,7 @@ const handleSubmit = async () => {
           </p>
           <div class="mt-3 text-center">
             <RouterLink
-              to="/auth/login"
+              to="/login"
               class="text-accent-500 hover:text-accent-400 transition-colors font-medium text-sm"
             >
               {{ language("auth_sign_in") }}
@@ -123,11 +125,7 @@ const handleSubmit = async () => {
           </p>
         </div>
 
-        <form
-          v-if="!success"
-          class="space-y-5"
-          @submit.prevent="handleSubmit"
-        >
+        <form v-if="!success" class="space-y-5" @submit.prevent="handleSubmit">
           <!-- New Password -->
           <div>
             <label class="block text-sm font-medium text-dark-300 mb-2">
@@ -141,7 +139,7 @@ const handleSubmit = async () => {
               :disabled="isLoading"
               class="w-full px-4 py-3 bg-dark-800 border border-dark-600/40 rounded-xl text-foreground placeholder-dark-400 focus:outline-none focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/20 transition-all disabled:opacity-50"
               :placeholder="language('auth_new_password')"
-            >
+            />
           </div>
 
           <!-- Confirm Password -->
@@ -157,7 +155,7 @@ const handleSubmit = async () => {
               :disabled="isLoading"
               class="w-full px-4 py-3 bg-dark-800 border border-dark-600/40 rounded-xl text-foreground placeholder-dark-400 focus:outline-none focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/20 transition-all disabled:opacity-50"
               :placeholder="language('auth_confirm_password')"
-            >
+            />
           </div>
 
           <!-- Submit -->
@@ -167,7 +165,9 @@ const handleSubmit = async () => {
             class="w-full py-3 px-4 bg-accent-500 hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
           >
             <template v-if="isLoading">
-              <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div
+                class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
+              />
               <span>{{ language("auth_resetting") }}</span>
             </template>
             <template v-else>
@@ -184,7 +184,7 @@ const handleSubmit = async () => {
         <div class="mt-6 pt-5 border-t border-dark-600/30">
           <p class="text-center text-xs text-dark-400">
             <RouterLink
-              to="/auth/login"
+              to="/login"
               class="text-accent-500 hover:text-accent-400 transition-colors font-medium"
             >
               {{ language("auth_back_to_login") }}

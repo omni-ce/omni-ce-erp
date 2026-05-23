@@ -33,10 +33,12 @@ onUnmounted(() => {
 });
 
 const isLandingPage = computed(() => route.path === "/");
-const isForceLogin = computed(() => settingStore.getBooleanSetting("is_force_login", false));
+const isForceLogin = computed(() =>
+  settingStore.getBooleanSetting("is_force_login", false),
+);
 
 const handleLoginNavigate = () => {
-  router.push(isForceLogin.value ? "/" : "/auth/login");
+  router.push(isForceLogin.value ? "/" : "/login");
 };
 
 const handleDashboardNavigate = () => {
@@ -57,7 +59,9 @@ const handleDashboardNavigate = () => {
             : 'bg-dark-800 border-b border-dark-600/30'
       "
     >
-      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div
+        class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
         <div class="flex items-center gap-3">
           <svg
             width="32"
@@ -80,9 +84,7 @@ const handleDashboardNavigate = () => {
               stroke-linecap="round"
             />
           </svg>
-          <span class="font-bold text-foreground tracking-tight">
-            Vue-Go
-          </span>
+          <span class="font-bold text-foreground tracking-tight"> Vue-Go </span>
           <span class="text-[10px] text-dark-400 ml-1">v{{ version }}</span>
         </div>
 
@@ -94,10 +96,7 @@ const handleDashboardNavigate = () => {
             rel="noopener noreferrer"
             class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs text-dark-400 hover:text-foreground transition-colors"
           >
-            <IconComponent
-              icon-name="Hi/HiOutlineCode"
-              size="14"
-            />
+            <IconComponent icon-name="Hi/HiOutlineCode" size="14" />
             GitHub
           </a>
 
@@ -116,20 +115,24 @@ const handleDashboardNavigate = () => {
               @click="handleDashboardNavigate"
             >
               <div class="text-right hidden sm:block">
-                <p class="text-xs font-bold text-foreground leading-tight group-hover:text-accent-500 transition-colors">
+                <p
+                  class="text-xs font-bold text-foreground leading-tight group-hover:text-accent-500 transition-colors"
+                >
                   {{ authStore.user.name }}
                 </p>
                 <p class="text-[10px] text-dark-400">
                   @{{ authStore.user.username }}
                 </p>
               </div>
-              <div class="w-9 h-9 rounded-xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center overflow-hidden group-hover:border-accent-500/40 transition-all">
+              <div
+                class="w-9 h-9 rounded-xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center overflow-hidden group-hover:border-accent-500/40 transition-all"
+              >
                 <img
                   v-if="authStore.user.avatar"
                   :src="authStore.user.avatar"
                   :alt="authStore.user.username"
                   class="w-full h-full object-cover"
-                >
+                />
                 <IconComponent
                   v-else
                   icon-name="Hi/HiOutlineUser"
@@ -143,10 +146,7 @@ const handleDashboardNavigate = () => {
               :title="languageStore.language('shared_logout')"
               @click="authStore.logout"
             >
-              <IconComponent
-                icon-name="Hi/HiOutlineLogout"
-                size="18"
-              />
+              <IconComponent icon-name="Hi/HiOutlineLogout" size="18" />
             </button>
           </div>
 
@@ -168,7 +168,9 @@ const handleDashboardNavigate = () => {
 
     <!-- ─── Footer ─────────────────────────────────────────────────── -->
     <footer class="py-8 px-6 border-t border-dark-600/20 bg-dark-950">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div
+        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
         <div class="flex items-center gap-2">
           <svg
             width="24"

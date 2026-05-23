@@ -21,7 +21,7 @@ const isForceLogin = settingStore.getBooleanSetting("is_force_login", false);
 onMounted(async () => {
   const { isValid, rules } = await authStore.validateToken();
   if (!isValid) {
-    router.replace(isForceLogin ? "/" : "/auth/login");
+    router.replace(isForceLogin ? "/" : "/login");
     return;
   }
   if (rules) {
@@ -66,7 +66,9 @@ const handleSelectRole = (divisionId: string, roleId: string) => {
 </script>
 
 <template>
-  <div class="relative min-h-screen flex items-center justify-center bg-dark-900 overflow-hidden">
+  <div
+    class="relative min-h-screen flex items-center justify-center bg-dark-900 overflow-hidden"
+  >
     <!-- top right -->
     <div class="absolute top-5 right-5 z-20 flex items-center gap-3">
       <ControlButton />
@@ -83,10 +85,16 @@ const handleSelectRole = (divisionId: string, roleId: string) => {
     />
 
     <!-- Gradient orbs -->
-    <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[120px]" />
-    <div class="absolute bottom-[-20%] right-[-10%] w-[400px] h-[400px] bg-neon-cyan/8 rounded-full blur-[100px]" />
+    <div
+      class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[120px]"
+    />
+    <div
+      class="absolute bottom-[-20%] right-[-10%] w-[400px] h-[400px] bg-neon-cyan/8 rounded-full blur-[100px]"
+    />
 
-    <div class="relative z-10 w-full flex flex-col items-center px-4 animate-fade-in py-10">
+    <div
+      class="relative z-10 w-full flex flex-col items-center px-4 animate-fade-in py-10"
+    >
       <!-- Logo -->
       <div class="flex items-center gap-3 mb-8">
         <svg
@@ -122,7 +130,9 @@ const handleSelectRole = (divisionId: string, roleId: string) => {
 
       <!-- Card -->
       <div class="w-full max-w-md">
-        <div class="bg-dark-800 backdrop-blur-xl border border-dark-600 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/20">
+        <div
+          class="bg-dark-800 backdrop-blur-xl border border-dark-600 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/20"
+        >
           <!-- Header -->
           <div class="flex items-center justify-center gap-2 mb-6">
             <IconComponent
@@ -157,7 +167,9 @@ const handleSelectRole = (divisionId: string, roleId: string) => {
             >
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-sm font-medium text-foreground group-hover:text-accent-500 transition-colors">
+                  <p
+                    class="text-sm font-medium text-foreground group-hover:text-accent-500 transition-colors"
+                  >
                     {{ division.name }}
                   </p>
                 </div>

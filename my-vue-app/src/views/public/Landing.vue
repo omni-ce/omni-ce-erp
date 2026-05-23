@@ -109,18 +109,12 @@ const openDocs = () => {
 <template>
   <div class="arcadia-landing">
     <!-- ========== HERO SECTION ========== -->
-    <section
-      id="hero-section"
-      class="hero-section"
-    >
+    <section id="hero-section" class="hero-section">
       <div class="hero-gradient-bg" />
       <div class="hero-orb hero-orb-1" />
       <div class="hero-orb hero-orb-2" />
 
-      <div
-        class="hero-content"
-        :class="{ visible: heroVisible }"
-      >
+      <div class="hero-content" :class="{ visible: heroVisible }">
         <div class="hero-badge">
           <span class="badge-dot" />
           <span class="badge-text">
@@ -128,26 +122,20 @@ const openDocs = () => {
           </span>
         </div>
 
-        <h1
-          id="hero-title"
-          class="hero-title"
-        >
+        <h1 id="hero-title" class="hero-title">
           {{ language("landing_title") }}
-          <br>
+          <br />
           <span class="title-accent">Vue + Go</span>
         </h1>
 
-        <p
-          id="hero-subtitle"
-          class="hero-subtitle"
-        >
+        <p id="hero-subtitle" class="hero-subtitle">
           {{ language("landing_subtitle") }}
         </p>
 
         <div class="hero-actions">
           <RouterLink
             id="btn-hero-demo"
-            :to="authStore.isAuthenticated ? '/app/dashboard' : '/auth/login'"
+            :to="authStore.isAuthenticated ? '/app/dashboard' : '/login'"
             class="flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 active:scale-[0.98] cursor-pointer"
           >
             {{
@@ -155,10 +143,7 @@ const openDocs = () => {
                 ? language("landing_go_to_dashboard")
                 : language("landing_login_now")
             }}
-            <IconComponent
-              icon-name="Hi/HiOutlineArrowRight"
-              size="16"
-            />
+            <IconComponent icon-name="Hi/HiOutlineArrowRight" size="16" />
           </RouterLink>
           <a
             id="btn-hero-learn"
@@ -167,10 +152,7 @@ const openDocs = () => {
             rel="noopener noreferrer"
             class="flex items-center gap-2 px-6 py-3 text-sm font-semibold border border-dark-600 text-dark-400 hover:text-foreground hover:border-dark-500 rounded-xl transition-all duration-200"
           >
-            <IconComponent
-              icon-name="Hi/HiOutlineCode"
-              size="16"
-            />
+            <IconComponent icon-name="Hi/HiOutlineCode" size="16" />
             {{ language("landing_view_on_github") }}
           </a>
         </div>
@@ -201,10 +183,7 @@ const openDocs = () => {
     </section>
 
     <!-- ========== TECH STACK SECTION ========== -->
-    <section
-      id="tech-stack-section"
-      class="tech-stack-section"
-    >
+    <section id="tech-stack-section" class="tech-stack-section">
       <div class="section-inner">
         <div class="tech-stack-wrap">
           <a
@@ -228,17 +207,11 @@ const openDocs = () => {
       data-section="features"
     >
       <div class="section-inner">
-        <div
-          class="section-header"
-          :class="{ visible: featuresVisible }"
-        >
+        <div class="section-header" :class="{ visible: featuresVisible }">
           <span class="section-tag">{{
             language("landing_capabilities")
           }}</span>
-          <h2
-            id="features-title"
-            class="section-title"
-          >
+          <h2 id="features-title" class="section-title">
             {{ language("landing_everything_you_need") }}
           </h2>
           <p class="section-description">
@@ -271,17 +244,9 @@ const openDocs = () => {
             <p class="feature-description">
               {{ language(feature.descKey) }}
             </p>
-            <a
-              href="/doc"
-              class="feature-link"
-            >
+            <a href="/doc" class="feature-link">
               {{ language("landing_learn_more") }}
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-              >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path
                   d="M3 7h8m0 0L8 4.5M11 7L8 9.5"
                   stroke="currentColor"
@@ -319,27 +284,15 @@ const openDocs = () => {
           class="metrics-grid metrics-grid-3"
           :class="{ visible: metricsVisible }"
         >
-          <div
-            id="req-node"
-            class="metric-card"
-            style="transition-delay: 0ms"
-          >
+          <div id="req-node" class="metric-card" style="transition-delay: 0ms">
             <span class="metric-value">v20.20.2+</span>
             <span class="metric-label">Node.js</span>
           </div>
-          <div
-            id="req-bun"
-            class="metric-card"
-            style="transition-delay: 120ms"
-          >
+          <div id="req-bun" class="metric-card" style="transition-delay: 120ms">
             <span class="metric-value">v1.3.6+</span>
             <span class="metric-label">Bun</span>
           </div>
-          <div
-            id="req-go"
-            class="metric-card"
-            style="transition-delay: 240ms"
-          >
+          <div id="req-go" class="metric-card" style="transition-delay: 240ms">
             <span class="metric-value">v1.25.6+</span>
             <span class="metric-label">Go</span>
           </div>
@@ -354,13 +307,8 @@ const openDocs = () => {
       data-section="quickstart"
     >
       <div class="section-inner">
-        <div
-          class="section-header"
-          :class="{ visible: quickStartVisible }"
-        >
-          <span class="section-tag">{{
-            language("landing_steps")
-          }}</span>
+        <div class="section-header" :class="{ visible: quickStartVisible }">
+          <span class="section-tag">{{ language("landing_steps") }}</span>
           <h2 class="section-title">
             {{ language("landing_get_started_in_seconds") }}
           </h2>
@@ -380,13 +328,11 @@ const openDocs = () => {
               transitionDelay: '100ms',
             }"
           >
-            <div class="quick-start-step">
-              01
-            </div>
-            <h3 class="quick-start-title">
-              Clone
-            </h3>
-            <code class="quick-start-code">git clone https://github.com/omni-ce/omni-ce-vue-go.git .</code>
+            <div class="quick-start-step">01</div>
+            <h3 class="quick-start-title">Clone</h3>
+            <code class="quick-start-code"
+              >git clone https://github.com/omni-ce/omni-ce-vue-go.git .</code
+            >
           </div>
           <div
             class="quick-start-card"
@@ -399,12 +345,8 @@ const openDocs = () => {
               transitionDelay: '200ms',
             }"
           >
-            <div class="quick-start-step">
-              02
-            </div>
-            <h3 class="quick-start-title">
-              Setup
-            </h3>
+            <div class="quick-start-step">02</div>
+            <h3 class="quick-start-title">Setup</h3>
             <code class="quick-start-code">bash initialize.sh</code>
           </div>
           <div
@@ -418,9 +360,7 @@ const openDocs = () => {
               transitionDelay: '300ms',
             }"
           >
-            <div class="quick-start-step">
-              03
-            </div>
+            <div class="quick-start-step">03</div>
             <h3 class="quick-start-title">
               {{ language("landing_run") }}
             </h3>
@@ -431,24 +371,12 @@ const openDocs = () => {
     </section>
 
     <!-- ========== CTA SECTION ========== -->
-    <section
-      id="cta-section"
-      class="cta-section"
-      data-section="cta"
-    >
+    <section id="cta-section" class="cta-section" data-section="cta">
       <div class="cta-gradient-bg" />
       <div class="section-inner">
-        <div
-          class="cta-content"
-          :class="{ visible: ctaVisible }"
-        >
-          <span class="section-tag">{{
-            language("landing_get_started")
-          }}</span>
-          <h2
-            id="cta-title"
-            class="cta-title"
-          >
+        <div class="cta-content" :class="{ visible: ctaVisible }">
+          <span class="section-tag">{{ language("landing_get_started") }}</span>
+          <h2 id="cta-title" class="cta-title">
             {{ language("landing_ready_to_build") }}
           </h2>
           <p class="cta-description">
@@ -457,7 +385,7 @@ const openDocs = () => {
           <div class="cta-actions">
             <RouterLink
               id="btn-cta-demo"
-              :to="authStore.isAuthenticated ? '/app/dashboard' : '/auth/login'"
+              :to="authStore.isAuthenticated ? '/app/dashboard' : '/login'"
               class="flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-accent-500 hover:bg-accent-600 text-white rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent-500/25 cursor-pointer"
             >
               {{
@@ -465,10 +393,7 @@ const openDocs = () => {
                   ? language("landing_open_dashboard")
                   : language("landing_login_now")
               }}
-              <IconComponent
-                icon-name="Hi/HiOutlineArrowRight"
-                size="16"
-              />
+              <IconComponent icon-name="Hi/HiOutlineArrowRight" size="16" />
             </RouterLink>
             <button
               id="btn-cta-docs"
