@@ -5,7 +5,7 @@ import { useLanguageStore } from "@/stores/languageStore";
 import { useAuthStore } from "@/stores/authStore";
 import { useRuleStore } from "@/stores/ruleStore";
 import { useSettingStore } from "@/stores/settingStore";
-import { IconComponent } from "@/components/ui/IconSelector.vue";
+import { IconComponent } from "@/components/shared/IconSelector.vue";
 import ControlButton from "@/components/shared/ControlButton.vue";
 
 const router = useRouter();

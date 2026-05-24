@@ -3,7 +3,7 @@ import { ref } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useLanguageStore } from "@/stores/languageStore";
 import { useSettingStore } from "@/stores/settingStore";
-import { IconComponent } from "@/components/ui/IconSelector.vue";
+import { IconComponent } from "@/components/shared/IconSelector.vue";
 
 const route = useRoute();
 const { language } = useLanguageStore();

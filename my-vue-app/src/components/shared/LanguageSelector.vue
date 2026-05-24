@@ -75,7 +75,10 @@ const currentCountry = computed(() => {
         :code="currentCountry.flag"
         class="h-4 w-6 rounded-xs"
       />
-      <span v-else class="text-sm">🌐</span>
+      <span
+        v-else
+        class="text-sm"
+      >🌐</span>
       <span class="text-sm font-medium">
         {{ languageStore.languageCode.toUpperCase() }}
       </span>
@@ -114,7 +117,10 @@ const currentCountry = computed(() => {
           :code="getCountryForLanguage(langKey)!.flag"
           class="h-4 w-6 rounded-xs"
         />
-        <span v-else class="text-sm">🌐</span>
+        <span
+          v-else
+          class="text-sm"
+        >🌐</span>
 
         <div class="flex flex-col">
           <span class="text-sm font-medium">

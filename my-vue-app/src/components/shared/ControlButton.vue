@@ -28,6 +28,10 @@ const languageStore = useLanguageStore();
       icon-name="Ri/RiSunLine"
       class-name="w-4 h-4"
     />
-    <IconComponent v-else icon-name="Ri/RiMoonLine" class-name="w-4 h-4" />
+    <IconComponent
+      v-else
+      icon-name="Ri/RiMoonLine"
+      class-name="w-4 h-4"
+    />
   </button>
 </template>

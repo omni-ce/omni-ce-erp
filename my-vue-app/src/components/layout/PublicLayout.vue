@@ -96,7 +96,10 @@ const handleDashboardNavigate = () => {
             rel="noopener noreferrer"
             class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs text-dark-400 hover:text-foreground transition-colors dark:text-dark-300 dark:hover:text-white"
           >
-            <IconComponent icon-name="Hi/HiOutlineCode" size="14" />
+            <IconComponent
+              icon-name="Hi/HiOutlineCode"
+              size="14"
+            />
             GitHub
           </a>
 
@@ -132,7 +135,7 @@ const handleDashboardNavigate = () => {
                   :src="authStore.user.avatar"
                   :alt="authStore.user.username"
                   class="w-full h-full object-cover"
-                />
+                >
                 <IconComponent
                   v-else
                   icon-name="Hi/HiOutlineUser"
@@ -146,7 +149,10 @@ const handleDashboardNavigate = () => {
               :title="languageStore.language('shared_logout')"
               @click="authStore.logout"
             >
-              <IconComponent icon-name="Hi/HiOutlineLogout" size="18" />
+              <IconComponent
+                icon-name="Hi/HiOutlineLogout"
+                size="18"
+              />
             </button>
           </div>
 

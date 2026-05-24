@@ -1,7 +1,9 @@
+import type { VNode } from "vue";
+
 export interface Option {
   value: unknown;
   label?: string;
-  render?: React.ReactNode;
+  render?: VNode;
   array?: string[];
   meta?: Record<string, unknown>;
 }
